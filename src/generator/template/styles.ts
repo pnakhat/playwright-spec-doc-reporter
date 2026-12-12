@@ -380,7 +380,7 @@ export function getStyles(): string {
     }
     .tag-btn:hover { border-color: var(--accent); color: var(--text1); }
     .tag-btn.active { background: rgba(129,140,248,0.18); color: var(--accent); border-color: var(--accent); }
-    .tag-btn .tag-count { font-size: 0.6rem; color: var(--text3); margin-left: 3px; opacity: 0.7; }
+    .tag-btn .tag-count { font-size: 0.6rem; color: var(--text3); margin-left: 3px; }
     .tag-btn.active .tag-count { color: var(--accent); opacity: 0.9; }
     .tag-expand-btn {
       padding: 0.18rem 0.45rem; border-radius: 100px;
@@ -533,7 +533,10 @@ export function getStyles(): string {
     .attempts-section code { font-family: var(--font-mono); color: var(--text1); }
     .behaviour-pill { background: rgba(99,102,241,0.13) !important; color: var(--accent) !important; }
     .api-pill { background: rgba(20,184,166,0.13) !important; color: #14b8a6 !important; }
-    .manual-pill { background: rgba(168,85,247,0.13) !important; color: #a855f7 !important; }
+    .manual-pill { background: rgba(168,85,247,0.13) !important; color: #c084fc !important; }
+    [data-theme="light"] .manual-pill { color: #7e22ce !important; }
+    [data-theme="light"] .api-pill { color: #0f766e !important; }
+    [data-theme="light"] .healing-pill-healed { color: #92400e; }
     .feature-description { font-size: 0.74rem; color: var(--text3); font-style: italic; margin-top: 0.1rem; line-height: 1.4; }
     .scenario-description { font-size: 0.77rem; color: var(--text2); font-style: italic; padding: 0.3rem 0.55rem 0.1rem; }
     /* --- API calls --- */
