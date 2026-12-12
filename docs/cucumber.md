@@ -33,7 +33,6 @@ export default defineConfig({
   testDir,
   reporter: [
     ["playwright-spec-doc-reporter/reporter", {
-      outputDir: "glossy-report",
       cucumber: {
         enhancePlaywrightBdd: true,   // auto-detect playwright-bdd tests
         autoTags: ["@cucumber"],      // tag applied to every BDD result
@@ -68,7 +67,7 @@ it follows each generated spec's `// Generated from: <path>` header back to the 
 No configuration needed — enrichment activates whenever `enhancePlaywrightBdd` is on
 (the default) and the `.feature` file referenced by the header exists on disk.
 
-See [`examples/playwright-bdd-demo`](examples/playwright-bdd-demo) for a complete runnable project.
+See [`examples/playwright-bdd-demo`](../examples/playwright-bdd-demo) for a complete runnable project.
 
 **Inline API traffic in playwright-bdd steps** — add `apiRequest` / `apiResponse` fixtures to your custom fixture file:
 
@@ -162,7 +161,7 @@ The embeddings are encoded in the Cucumber JSON report and decoded by the adapte
 
 ## Jira integration with Cucumber
 
-Jira integration works **automatically** for both Cucumber modes — no extra configuration needed beyond what you already set in `jiraConfig`.
+Jira integration works **automatically** for both Cucumber modes — no extra configuration needed beyond what you already set in `jira`.
 
 **How it works:** The Jira integration groups test results by tags matching the pattern `@PROJ-123` (e.g. `@SCRUM-1`, `@ABC-42`). Since the Cucumber adapter preserves all Gherkin tags (feature-level and scenario-level) in `NormalizedTestResult.tags`, any `@JIRAKEY-N` tag placed on a `Feature:` or `Scenario:` block is automatically picked up.
 
@@ -255,6 +254,6 @@ cucumber?: {
 
 | Project | Language | Integration |
 |---------|----------|-------------|
-| [`examples/cucumber-playwright-ts`](examples/cucumber-playwright-ts/) | TypeScript | playwright-bdd, UI + API scenarios |
-| [`examples/cucumber-playwright-js`](examples/cucumber-playwright-js/) | JavaScript | @cucumber/cucumber JSON ingestion + Playwright |
-| [`examples/npm-package-demo`](examples/npm-package-demo/) | TypeScript | Consumes the **published npm** package (`^1.0.0`), not a local path |
+| [`examples/cucumber-playwright-ts`](../examples/cucumber-playwright-ts/) | TypeScript | playwright-bdd, UI + API scenarios |
+| [`examples/cucumber-playwright-js`](../examples/cucumber-playwright-js/) | JavaScript | @cucumber/cucumber JSON ingestion + Playwright |
+| [`examples/npm-package-demo`](../examples/npm-package-demo/) | TypeScript | Consumes the **published npm** package (`^1.0.0`), not a local path |

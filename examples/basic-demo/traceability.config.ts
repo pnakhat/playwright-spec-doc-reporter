@@ -15,7 +15,7 @@ export default defineConfig({
       ai: {
         enabled: true,
         provider: "anthropic",
-        model: "claude-opus-4-5",
+        model: "claude-opus-5-5",
         apiKey: process.env.ANTHROPIC_API_KEY,
         maxFailuresToAnalyze: 5
       },

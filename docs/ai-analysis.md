@@ -4,7 +4,7 @@ Root-cause analysis for failed tests using OpenAI, Anthropic, Azure or your own 
 
 ![AI failure analysis](screenshots/ai-insights.png)
 
-When a test fails, the reporter automatically calls your configured AI provider to analyse the error, stack trace, and screenshot. Results appear inline next to each failing test and summarised on the **AI Insights** tab.
+With `ai.enabled: true`, the reporter sends each failure (test name, error, stack trace, DOM snippet and failed locator) to your AI provider. Screenshots and traces are referenced by path only; the images are not sent. Results appear inline next to each failing test and summarised on the **AI Insights** tab.
 
 ## OpenAI
 
@@ -26,7 +26,7 @@ ai: {
 ai: {
   enabled: true,
   provider: "anthropic",
-  model: "claude-sonnet-4-6",    // or "claude-opus-4-6", "claude-haiku-4-5"
+  model: "claude-sonnet-5-5",    // or "claude-opus-5-5", "claude-haiku-5-5"
   apiKey: process.env.ANTHROPIC_API_KEY,
   maxFailuresToAnalyze: 10,
 }
@@ -40,7 +40,7 @@ For Claude or other models deployed via **Azure AI Foundry / Azure AI Services**
 ai: {
   enabled: true,
   provider: "azure",
-  model: "claude-3-7-sonnet",          // your deployment name
+  model: "my-claude-deployment",       // your deployment name
   baseURL: process.env.AZURE_ENDPOINT, // https://<resource>.services.ai.azure.com
   apiKey: process.env.AZURE_API_KEY,
   apiVersion: "2024-05-01-preview",    // optional, this is the default
@@ -73,7 +73,7 @@ The endpoint called is `{baseURL}/anthropic/v1/messages`. Authentication uses th
 ai: {
   enabled: true,
   provider: "anthropic",
-  model: "claude-sonnet-4-6",
+  model: "claude-sonnet-5-5",
   apiKey: process.env.ANTHROPIC_API_KEY,
   customPrompt: `
     You are an expert in Playwright + React testing.
@@ -121,7 +121,7 @@ Pass the factory to the reporter config:
 // playwright.config.ts
 import { providerFactory } from "./my-ai-provider.js";
 
-reporter: [["playwright-spec-doc-reporter", { ai: { enabled: true }, providerFactory }]]
+reporter: [["playwright-spec-doc-reporter", { ai: { enabled: true, provider: "custom", model: "internal" }, providerFactory }]]
 ```
 
 ## Store the API key safely
@@ -132,7 +132,7 @@ ANTHROPIC_API_KEY=sk-ant-...
 OPENAI_API_KEY=sk-...
 AZURE_API_KEY=...
 AZURE_ENDPOINT=https://<resource>.cognitiveservices.azure.com
-AZURE_CLAUDE_DEPLOYMENT=claude-haiku45-gdf-np-un-001
+AZURE_CLAUDE_DEPLOYMENT=<your-deployment-name>
 ```
 
 Load it without dotenv (Node 20.6+):
