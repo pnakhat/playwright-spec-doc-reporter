@@ -1,11 +1,11 @@
 {
   "title": "Multi-Browser Stress Test Report",
-  "generatedAt": "2026-12-12T08:53:53.779Z",
+  "generatedAt": "2026-12-12T08:57:56.812Z",
   "environment": {
     "nodeVersion": "v20.20.2",
     "platform": "linux",
     "os": "Linux",
-    "osVersion": "7.0.0-1018-aws",
+    "osVersion": "7.0.0-1020-azure",
     "ci": "true",
     "playwrightVersion": "1.58.2",
     "browsers": [
@@ -16,8 +16,8 @@
       "api",
       "chromium"
     ],
-    "startedAt": "2026-12-12T08:53:36.951Z",
-    "finishedAt": "2026-12-12T08:53:53.386Z",
+    "startedAt": "2026-12-12T08:57:39.462Z",
+    "finishedAt": "2026-12-12T08:57:56.415Z",
     "workers": 2
   },
   "summary": {
@@ -28,8 +28,8 @@
     "flaky": 0,
     "timedOut": 0,
     "interrupted": 0,
-    "durationMs": 18521,
-    "averageDurationMs": 234
+    "durationMs": 19883,
+    "averageDurationMs": 252
   },
   "tests": [
     {
@@ -43,7 +43,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 69,
+      "durationMs": 91,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 0,
@@ -93,10 +93,18 @@
         {
           "title": "GET \"/users/1/albums\"",
           "category": "pw:api",
-          "durationMs": 52,
+          "durationMs": 69,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.766Z"
+          "startedAt": "2026-12-12T08:57:40.467Z"
+        },
+        {
+          "title": "Expect \"toBe\"",
+          "category": "expect",
+          "durationMs": 1,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T08:57:40.538Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -104,15 +112,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.821Z"
-        },
-        {
-          "title": "Expect \"toBe\"",
-          "category": "expect",
-          "durationMs": 0,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.822Z"
+          "startedAt": "2026-12-12T08:57:40.540Z"
         },
         {
           "title": "Expect \"toBeGreaterThan\"",
@@ -120,19 +120,19 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.823Z"
+          "startedAt": "2026-12-12T08:57:40.541Z"
         },
         {
           "title": "Expect \"toBe\"",
           "category": "expect",
-          "durationMs": 0,
+          "durationMs": 1,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.824Z"
+          "startedAt": "2026-12-12T08:57:40.542Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:37.740Z",
-      "finishedAt": "2026-12-12T08:53:37.809Z"
+      "startedAt": "2026-12-12T08:57:40.438Z",
+      "finishedAt": "2026-12-12T08:57:40.529Z"
     },
     {
       "id": "e0c4cf3af29a37c19d",
@@ -145,7 +145,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 66,
+      "durationMs": 86,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 1,
@@ -195,18 +195,10 @@
         {
           "title": "GET \"/users/2/albums\"",
           "category": "pw:api",
-          "durationMs": 50,
+          "durationMs": 62,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.768Z"
-        },
-        {
-          "title": "Expect \"toBe\"",
-          "category": "expect",
-          "durationMs": 0,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.820Z"
+          "startedAt": "2026-12-12T08:57:40.489Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -214,15 +206,7 @@
           "durationMs": 1,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.820Z"
-        },
-        {
-          "title": "Expect \"toBeGreaterThan\"",
-          "category": "expect",
-          "durationMs": 0,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.821Z"
+          "startedAt": "2026-12-12T08:57:40.554Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -230,11 +214,27 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.822Z"
+          "startedAt": "2026-12-12T08:57:40.557Z"
+        },
+        {
+          "title": "Expect \"toBeGreaterThan\"",
+          "category": "expect",
+          "durationMs": 0,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T08:57:40.558Z"
+        },
+        {
+          "title": "Expect \"toBe\"",
+          "category": "expect",
+          "durationMs": 0,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T08:57:40.559Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:37.745Z",
-      "finishedAt": "2026-12-12T08:53:37.811Z"
+      "startedAt": "2026-12-12T08:57:40.456Z",
+      "finishedAt": "2026-12-12T08:57:40.542Z"
     },
     {
       "id": "e396633887123e5e07",
@@ -247,7 +247,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 17,
+      "durationMs": 29,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 0,
@@ -297,10 +297,10 @@
         {
           "title": "GET \"/users/3/albums\"",
           "category": "pw:api",
-          "durationMs": 11,
+          "durationMs": 14,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.853Z"
+          "startedAt": "2026-12-12T08:57:40.586Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -308,7 +308,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.864Z"
+          "startedAt": "2026-12-12T08:57:40.601Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -316,7 +316,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.865Z"
+          "startedAt": "2026-12-12T08:57:40.602Z"
         },
         {
           "title": "Expect \"toBeGreaterThan\"",
@@ -324,7 +324,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.865Z"
+          "startedAt": "2026-12-12T08:57:40.602Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -332,11 +332,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.866Z"
+          "startedAt": "2026-12-12T08:57:40.603Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:37.836Z",
-      "finishedAt": "2026-12-12T08:53:37.853Z"
+      "startedAt": "2026-12-12T08:57:40.567Z",
+      "finishedAt": "2026-12-12T08:57:40.596Z"
     },
     {
       "id": "b8291cf9a7f64fb3bd",
@@ -349,7 +349,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 34,
+      "durationMs": 27,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 1,
@@ -402,7 +402,7 @@
           "durationMs": 16,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.858Z"
+          "startedAt": "2026-12-12T08:57:40.599Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -410,7 +410,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.877Z"
+          "startedAt": "2026-12-12T08:57:40.616Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -418,15 +418,15 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.877Z"
+          "startedAt": "2026-12-12T08:57:40.618Z"
         },
         {
           "title": "Expect \"toBeGreaterThan\"",
           "category": "expect",
-          "durationMs": 0,
+          "durationMs": 1,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.878Z"
+          "startedAt": "2026-12-12T08:57:40.618Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -434,11 +434,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.881Z"
+          "startedAt": "2026-12-12T08:57:40.619Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:37.839Z",
-      "finishedAt": "2026-12-12T08:53:37.873Z"
+      "startedAt": "2026-12-12T08:57:40.585Z",
+      "finishedAt": "2026-12-12T08:57:40.612Z"
     },
     {
       "id": "809f74ad3512c3e5bf",
@@ -451,7 +451,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 17,
+      "durationMs": 20,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 0,
@@ -501,10 +501,10 @@
         {
           "title": "GET \"/users/5/albums\"",
           "category": "pw:api",
-          "durationMs": 12,
+          "durationMs": 11,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.887Z"
+          "startedAt": "2026-12-12T08:57:40.633Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -512,7 +512,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.899Z"
+          "startedAt": "2026-12-12T08:57:40.645Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -520,7 +520,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.900Z"
+          "startedAt": "2026-12-12T08:57:40.645Z"
         },
         {
           "title": "Expect \"toBeGreaterThan\"",
@@ -528,7 +528,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.900Z"
+          "startedAt": "2026-12-12T08:57:40.646Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -536,11 +536,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.901Z"
+          "startedAt": "2026-12-12T08:57:40.647Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:37.874Z",
-      "finishedAt": "2026-12-12T08:53:37.891Z"
+      "startedAt": "2026-12-12T08:57:40.620Z",
+      "finishedAt": "2026-12-12T08:57:40.640Z"
     },
     {
       "id": "029468b054a4047149",
@@ -553,7 +553,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 16,
+      "durationMs": 18,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 1,
@@ -603,10 +603,18 @@
         {
           "title": "GET \"/users/6/albums\"",
           "category": "pw:api",
-          "durationMs": 10,
+          "durationMs": 11,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.899Z"
+          "startedAt": "2026-12-12T08:57:40.646Z"
+        },
+        {
+          "title": "Expect \"toBe\"",
+          "category": "expect",
+          "durationMs": 1,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T08:57:40.658Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -614,15 +622,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.910Z"
-        },
-        {
-          "title": "Expect \"toBe\"",
-          "category": "expect",
-          "durationMs": 0,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.910Z"
+          "startedAt": "2026-12-12T08:57:40.659Z"
         },
         {
           "title": "Expect \"toBeGreaterThan\"",
@@ -630,7 +630,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.911Z"
+          "startedAt": "2026-12-12T08:57:40.660Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -638,11 +638,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.912Z"
+          "startedAt": "2026-12-12T08:57:40.660Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:37.891Z",
-      "finishedAt": "2026-12-12T08:53:37.907Z"
+      "startedAt": "2026-12-12T08:57:40.636Z",
+      "finishedAt": "2026-12-12T08:57:40.654Z"
     },
     {
       "id": "79e126c9e5808a2e26",
@@ -705,10 +705,18 @@
         {
           "title": "GET \"/users/7/albums\"",
           "category": "pw:api",
-          "durationMs": 11,
+          "durationMs": 13,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.917Z"
+          "startedAt": "2026-12-12T08:57:40.669Z"
+        },
+        {
+          "title": "Expect \"toBe\"",
+          "category": "expect",
+          "durationMs": 1,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T08:57:40.683Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -716,15 +724,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.929Z"
-        },
-        {
-          "title": "Expect \"toBe\"",
-          "category": "expect",
-          "durationMs": 0,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.930Z"
+          "startedAt": "2026-12-12T08:57:40.684Z"
         },
         {
           "title": "Expect \"toBeGreaterThan\"",
@@ -732,7 +732,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.930Z"
+          "startedAt": "2026-12-12T08:57:40.685Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -740,11 +740,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.931Z"
+          "startedAt": "2026-12-12T08:57:40.686Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:37.905Z",
-      "finishedAt": "2026-12-12T08:53:37.926Z"
+      "startedAt": "2026-12-12T08:57:40.658Z",
+      "finishedAt": "2026-12-12T08:57:40.679Z"
     },
     {
       "id": "ebae78fd8b92ae1d75",
@@ -807,10 +807,10 @@
         {
           "title": "GET \"/users/8/albums\"",
           "category": "pw:api",
-          "durationMs": 11,
+          "durationMs": 12,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.931Z"
+          "startedAt": "2026-12-12T08:57:40.679Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -818,7 +818,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.943Z"
+          "startedAt": "2026-12-12T08:57:40.692Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -826,7 +826,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.943Z"
+          "startedAt": "2026-12-12T08:57:40.693Z"
         },
         {
           "title": "Expect \"toBeGreaterThan\"",
@@ -834,7 +834,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.947Z"
+          "startedAt": "2026-12-12T08:57:40.694Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -842,11 +842,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.947Z"
+          "startedAt": "2026-12-12T08:57:40.694Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:37.922Z",
-      "finishedAt": "2026-12-12T08:53:37.941Z"
+      "startedAt": "2026-12-12T08:57:40.670Z",
+      "finishedAt": "2026-12-12T08:57:40.689Z"
     },
     {
       "id": "0ca707fc70871fdea4",
@@ -909,10 +909,10 @@
         {
           "title": "GET \"/users/9/albums\"",
           "category": "pw:api",
-          "durationMs": 11,
+          "durationMs": 10,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.948Z"
+          "startedAt": "2026-12-12T08:57:40.703Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -920,7 +920,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.960Z"
+          "startedAt": "2026-12-12T08:57:40.714Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -928,7 +928,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.960Z"
+          "startedAt": "2026-12-12T08:57:40.715Z"
         },
         {
           "title": "Expect \"toBeGreaterThan\"",
@@ -936,7 +936,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.960Z"
+          "startedAt": "2026-12-12T08:57:40.715Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -944,11 +944,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.961Z"
+          "startedAt": "2026-12-12T08:57:40.716Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:37.938Z",
-      "finishedAt": "2026-12-12T08:53:37.955Z"
+      "startedAt": "2026-12-12T08:57:40.693Z",
+      "finishedAt": "2026-12-12T08:57:40.710Z"
     },
     {
       "id": "15143e2c4d1c8036f8",
@@ -961,7 +961,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 17,
+      "durationMs": 19,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 1,
@@ -1011,10 +1011,10 @@
         {
           "title": "GET \"/users/10/albums\"",
           "category": "pw:api",
-          "durationMs": 12,
+          "durationMs": 13,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.959Z"
+          "startedAt": "2026-12-12T08:57:40.711Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -1022,15 +1022,15 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.972Z"
+          "startedAt": "2026-12-12T08:57:40.725Z"
         },
         {
           "title": "Expect \"toBe\"",
           "category": "expect",
-          "durationMs": 0,
+          "durationMs": 1,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.972Z"
+          "startedAt": "2026-12-12T08:57:40.725Z"
         },
         {
           "title": "Expect \"toBeGreaterThan\"",
@@ -1038,7 +1038,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.973Z"
+          "startedAt": "2026-12-12T08:57:40.726Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -1046,11 +1046,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.973Z"
+          "startedAt": "2026-12-12T08:57:40.726Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:37.952Z",
-      "finishedAt": "2026-12-12T08:53:37.969Z"
+      "startedAt": "2026-12-12T08:57:40.702Z",
+      "finishedAt": "2026-12-12T08:57:40.721Z"
     },
     {
       "id": "2875d8f36b7e4d31c0",
@@ -1063,7 +1063,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 13,
+      "durationMs": 15,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 0,
@@ -1116,7 +1116,7 @@
           "durationMs": 10,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.971Z"
+          "startedAt": "2026-12-12T08:57:40.728Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -1124,19 +1124,19 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.982Z"
+          "startedAt": "2026-12-12T08:57:40.739Z"
         },
         {
           "title": "Expect \"toHaveLength\"",
           "category": "expect",
-          "durationMs": 0,
+          "durationMs": 1,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.982Z"
+          "startedAt": "2026-12-12T08:57:40.739Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:37.966Z",
-      "finishedAt": "2026-12-12T08:53:37.979Z"
+      "startedAt": "2026-12-12T08:57:40.721Z",
+      "finishedAt": "2026-12-12T08:57:40.736Z"
     },
     {
       "id": "2fd274bc3309fb35f1",
@@ -1149,7 +1149,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 15,
+      "durationMs": 18,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 1,
@@ -1203,10 +1203,18 @@
         {
           "title": "GET \"/albums/1/photos\"",
           "category": "pw:api",
-          "durationMs": 9,
+          "durationMs": 10,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.983Z"
+          "startedAt": "2026-12-12T08:57:40.740Z"
+        },
+        {
+          "title": "Expect \"toBe\"",
+          "category": "expect",
+          "durationMs": 1,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T08:57:40.751Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -1214,23 +1222,15 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.993Z"
+          "startedAt": "2026-12-12T08:57:40.752Z"
         },
         {
           "title": "Expect \"toBe\"",
           "category": "expect",
-          "durationMs": 0,
+          "durationMs": 1,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.993Z"
-        },
-        {
-          "title": "Expect \"toBe\"",
-          "category": "expect",
-          "durationMs": 0,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.994Z"
+          "startedAt": "2026-12-12T08:57:40.752Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -1238,7 +1238,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.994Z"
+          "startedAt": "2026-12-12T08:57:40.753Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -1246,11 +1246,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.994Z"
+          "startedAt": "2026-12-12T08:57:40.754Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:37.977Z",
-      "finishedAt": "2026-12-12T08:53:37.992Z"
+      "startedAt": "2026-12-12T08:57:40.732Z",
+      "finishedAt": "2026-12-12T08:57:40.750Z"
     },
     {
       "id": "e012b126f68e6e946a",
@@ -1263,7 +1263,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 22,
+      "durationMs": 25,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 0,
@@ -1310,18 +1310,18 @@
         {
           "title": "POST \"/albums\"",
           "category": "pw:api",
-          "durationMs": 18,
+          "durationMs": 20,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:37.992Z"
+          "startedAt": "2026-12-12T08:57:40.753Z"
         },
         {
           "title": "Expect \"toBe\"",
           "category": "expect",
-          "durationMs": 0,
+          "durationMs": 1,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.011Z"
+          "startedAt": "2026-12-12T08:57:40.773Z"
         },
         {
           "title": "Expect \"toMatchObject\"",
@@ -1329,7 +1329,7 @@
           "durationMs": 1,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.011Z"
+          "startedAt": "2026-12-12T08:57:40.774Z"
         },
         {
           "title": "Expect \"toBeDefined\"",
@@ -1337,11 +1337,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.012Z"
+          "startedAt": "2026-12-12T08:57:40.775Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:37.986Z",
-      "finishedAt": "2026-12-12T08:53:38.008Z"
+      "startedAt": "2026-12-12T08:57:40.746Z",
+      "finishedAt": "2026-12-12T08:57:40.771Z"
     },
     {
       "id": "6d0ea00ec0925634b9",
@@ -1354,7 +1354,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 20,
+      "durationMs": 18,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 1,
@@ -1408,10 +1408,10 @@
         {
           "title": "GET \"/posts/1/comments\"",
           "category": "pw:api",
-          "durationMs": 14,
+          "durationMs": 12,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.015Z"
+          "startedAt": "2026-12-12T08:57:40.773Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -1419,15 +1419,15 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.030Z"
+          "startedAt": "2026-12-12T08:57:40.786Z"
         },
         {
           "title": "Expect \"toBe\"",
           "category": "expect",
-          "durationMs": 0,
+          "durationMs": 1,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.031Z"
+          "startedAt": "2026-12-12T08:57:40.786Z"
         },
         {
           "title": "Expect \"toBeGreaterThan\"",
@@ -1435,7 +1435,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.031Z"
+          "startedAt": "2026-12-12T08:57:40.787Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -1443,7 +1443,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.032Z"
+          "startedAt": "2026-12-12T08:57:40.787Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -1451,7 +1451,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.032Z"
+          "startedAt": "2026-12-12T08:57:40.788Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -1459,11 +1459,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.032Z"
+          "startedAt": "2026-12-12T08:57:40.789Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:38.009Z",
-      "finishedAt": "2026-12-12T08:53:38.029Z"
+      "startedAt": "2026-12-12T08:57:40.766Z",
+      "finishedAt": "2026-12-12T08:57:40.784Z"
     },
     {
       "id": "f19a6b302223cc16cc",
@@ -1530,10 +1530,10 @@
         {
           "title": "GET \"/posts/2/comments\"",
           "category": "pw:api",
-          "durationMs": 11,
+          "durationMs": 10,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.031Z"
+          "startedAt": "2026-12-12T08:57:40.800Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -1541,7 +1541,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.043Z"
+          "startedAt": "2026-12-12T08:57:40.812Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -1549,7 +1549,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.043Z"
+          "startedAt": "2026-12-12T08:57:40.812Z"
         },
         {
           "title": "Expect \"toBeGreaterThan\"",
@@ -1557,7 +1557,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.043Z"
+          "startedAt": "2026-12-12T08:57:40.813Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -1565,7 +1565,15 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.044Z"
+          "startedAt": "2026-12-12T08:57:40.813Z"
+        },
+        {
+          "title": "Expect \"toHaveProperty\"",
+          "category": "expect",
+          "durationMs": 1,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T08:57:40.813Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -1573,19 +1581,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.044Z"
-        },
-        {
-          "title": "Expect \"toHaveProperty\"",
-          "category": "expect",
-          "durationMs": 0,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.045Z"
+          "startedAt": "2026-12-12T08:57:40.814Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:38.024Z",
-      "finishedAt": "2026-12-12T08:53:38.041Z"
+      "startedAt": "2026-12-12T08:57:40.793Z",
+      "finishedAt": "2026-12-12T08:57:40.810Z"
     },
     {
       "id": "896e3d9dd0b110f100",
@@ -1598,7 +1598,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 16,
+      "durationMs": 17,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 1,
@@ -1652,10 +1652,10 @@
         {
           "title": "GET \"/posts/3/comments\"",
           "category": "pw:api",
-          "durationMs": 11,
+          "durationMs": 12,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.041Z"
+          "startedAt": "2026-12-12T08:57:40.801Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -1663,7 +1663,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.053Z"
+          "startedAt": "2026-12-12T08:57:40.813Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -1671,7 +1671,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.053Z"
+          "startedAt": "2026-12-12T08:57:40.814Z"
         },
         {
           "title": "Expect \"toBeGreaterThan\"",
@@ -1679,7 +1679,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.054Z"
+          "startedAt": "2026-12-12T08:57:40.814Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -1687,7 +1687,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.054Z"
+          "startedAt": "2026-12-12T08:57:40.815Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -1695,7 +1695,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.055Z"
+          "startedAt": "2026-12-12T08:57:40.815Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -1703,11 +1703,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.055Z"
+          "startedAt": "2026-12-12T08:57:40.816Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:38.036Z",
-      "finishedAt": "2026-12-12T08:53:38.052Z"
+      "startedAt": "2026-12-12T08:57:40.795Z",
+      "finishedAt": "2026-12-12T08:57:40.812Z"
     },
     {
       "id": "19ae615ad2e9b174f1",
@@ -1774,10 +1774,10 @@
         {
           "title": "GET \"/posts/4/comments\"",
           "category": "pw:api",
-          "durationMs": 10,
+          "durationMs": 9,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.057Z"
+          "startedAt": "2026-12-12T08:57:40.828Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -1785,7 +1785,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.068Z"
+          "startedAt": "2026-12-12T08:57:40.838Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -1793,7 +1793,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.068Z"
+          "startedAt": "2026-12-12T08:57:40.839Z"
         },
         {
           "title": "Expect \"toBeGreaterThan\"",
@@ -1801,7 +1801,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.068Z"
+          "startedAt": "2026-12-12T08:57:40.839Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -1809,7 +1809,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.068Z"
+          "startedAt": "2026-12-12T08:57:40.840Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -1817,7 +1817,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.069Z"
+          "startedAt": "2026-12-12T08:57:40.840Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -1825,11 +1825,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.069Z"
+          "startedAt": "2026-12-12T08:57:40.841Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:38.048Z",
-      "finishedAt": "2026-12-12T08:53:38.064Z"
+      "startedAt": "2026-12-12T08:57:40.820Z",
+      "finishedAt": "2026-12-12T08:57:40.836Z"
     },
     {
       "id": "ea223882d7bcc6ce0c",
@@ -1842,7 +1842,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 16,
+      "durationMs": 17,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 1,
@@ -1896,10 +1896,10 @@
         {
           "title": "GET \"/posts/5/comments\"",
           "category": "pw:api",
-          "durationMs": 9,
+          "durationMs": 11,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.066Z"
+          "startedAt": "2026-12-12T08:57:40.830Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -1907,7 +1907,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.076Z"
+          "startedAt": "2026-12-12T08:57:40.841Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -1915,7 +1915,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.077Z"
+          "startedAt": "2026-12-12T08:57:40.842Z"
         },
         {
           "title": "Expect \"toBeGreaterThan\"",
@@ -1923,15 +1923,15 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.077Z"
+          "startedAt": "2026-12-12T08:57:40.842Z"
         },
         {
           "title": "Expect \"toBe\"",
           "category": "expect",
-          "durationMs": 0,
+          "durationMs": 1,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.077Z"
+          "startedAt": "2026-12-12T08:57:40.842Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -1939,7 +1939,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.078Z"
+          "startedAt": "2026-12-12T08:57:40.843Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -1947,11 +1947,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.078Z"
+          "startedAt": "2026-12-12T08:57:40.843Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:38.060Z",
-      "finishedAt": "2026-12-12T08:53:38.076Z"
+      "startedAt": "2026-12-12T08:57:40.822Z",
+      "finishedAt": "2026-12-12T08:57:40.839Z"
     },
     {
       "id": "aed2084f3ca5a8f64c",
@@ -1964,7 +1964,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 15,
+      "durationMs": 18,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 0,
@@ -2021,7 +2021,7 @@
           "durationMs": 10,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.082Z"
+          "startedAt": "2026-12-12T08:57:40.856Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -2029,7 +2029,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.093Z"
+          "startedAt": "2026-12-12T08:57:40.867Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -2037,7 +2037,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.093Z"
+          "startedAt": "2026-12-12T08:57:40.867Z"
         },
         {
           "title": "Expect \"toBeGreaterThan\"",
@@ -2045,7 +2045,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.094Z"
+          "startedAt": "2026-12-12T08:57:40.868Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -2053,7 +2053,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.094Z"
+          "startedAt": "2026-12-12T08:57:40.868Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -2061,7 +2061,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.094Z"
+          "startedAt": "2026-12-12T08:57:40.869Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -2069,11 +2069,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.095Z"
+          "startedAt": "2026-12-12T08:57:40.869Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:38.074Z",
-      "finishedAt": "2026-12-12T08:53:38.089Z"
+      "startedAt": "2026-12-12T08:57:40.847Z",
+      "finishedAt": "2026-12-12T08:57:40.865Z"
     },
     {
       "id": "f33c887fd62e60dc3a",
@@ -2086,7 +2086,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 14,
+      "durationMs": 18,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 1,
@@ -2140,10 +2140,10 @@
         {
           "title": "GET \"/posts/15/comments\"",
           "category": "pw:api",
-          "durationMs": 9,
+          "durationMs": 10,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.089Z"
+          "startedAt": "2026-12-12T08:57:40.859Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -2151,7 +2151,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.098Z"
+          "startedAt": "2026-12-12T08:57:40.870Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -2159,7 +2159,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.099Z"
+          "startedAt": "2026-12-12T08:57:40.870Z"
         },
         {
           "title": "Expect \"toBeGreaterThan\"",
@@ -2167,7 +2167,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.099Z"
+          "startedAt": "2026-12-12T08:57:40.870Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -2175,7 +2175,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.099Z"
+          "startedAt": "2026-12-12T08:57:40.871Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -2183,7 +2183,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.100Z"
+          "startedAt": "2026-12-12T08:57:40.871Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -2191,11 +2191,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.100Z"
+          "startedAt": "2026-12-12T08:57:40.872Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:38.084Z",
-      "finishedAt": "2026-12-12T08:53:38.098Z"
+      "startedAt": "2026-12-12T08:57:40.849Z",
+      "finishedAt": "2026-12-12T08:57:40.867Z"
     },
     {
       "id": "7fc4de97840e8f96d8",
@@ -2208,7 +2208,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 15,
+      "durationMs": 17,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 0,
@@ -2265,7 +2265,7 @@
           "durationMs": 10,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.107Z"
+          "startedAt": "2026-12-12T08:57:40.884Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -2273,7 +2273,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.117Z"
+          "startedAt": "2026-12-12T08:57:40.895Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -2281,7 +2281,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.117Z"
+          "startedAt": "2026-12-12T08:57:40.896Z"
         },
         {
           "title": "Expect \"toBeGreaterThan\"",
@@ -2289,7 +2289,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.118Z"
+          "startedAt": "2026-12-12T08:57:40.896Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -2297,7 +2297,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.118Z"
+          "startedAt": "2026-12-12T08:57:40.897Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -2305,7 +2305,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.118Z"
+          "startedAt": "2026-12-12T08:57:40.897Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -2313,11 +2313,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.119Z"
+          "startedAt": "2026-12-12T08:57:40.898Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:38.099Z",
-      "finishedAt": "2026-12-12T08:53:38.114Z"
+      "startedAt": "2026-12-12T08:57:40.877Z",
+      "finishedAt": "2026-12-12T08:57:40.894Z"
     },
     {
       "id": "cd93a3332d9a55b573",
@@ -2330,7 +2330,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 19,
+      "durationMs": 21,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 1,
@@ -2384,10 +2384,10 @@
         {
           "title": "GET \"/posts/30/comments\"",
           "category": "pw:api",
-          "durationMs": 12,
+          "durationMs": 14,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.112Z"
+          "startedAt": "2026-12-12T08:57:40.890Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -2395,7 +2395,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.125Z"
+          "startedAt": "2026-12-12T08:57:40.905Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -2403,7 +2403,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.126Z"
+          "startedAt": "2026-12-12T08:57:40.905Z"
         },
         {
           "title": "Expect \"toBeGreaterThan\"",
@@ -2411,7 +2411,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.126Z"
+          "startedAt": "2026-12-12T08:57:40.906Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -2419,7 +2419,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.127Z"
+          "startedAt": "2026-12-12T08:57:40.906Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -2427,7 +2427,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.127Z"
+          "startedAt": "2026-12-12T08:57:40.907Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -2435,11 +2435,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.128Z"
+          "startedAt": "2026-12-12T08:57:40.907Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:38.105Z",
-      "finishedAt": "2026-12-12T08:53:38.124Z"
+      "startedAt": "2026-12-12T08:57:40.879Z",
+      "finishedAt": "2026-12-12T08:57:40.900Z"
     },
     {
       "id": "e0625e9beb6aeddbe3",
@@ -2452,7 +2452,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 18,
+      "durationMs": 22,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 0,
@@ -2506,10 +2506,10 @@
         {
           "title": "GET \"/posts/50/comments\"",
           "category": "pw:api",
-          "durationMs": 11,
+          "durationMs": 13,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.131Z"
+          "startedAt": "2026-12-12T08:57:40.912Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -2517,7 +2517,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.143Z"
+          "startedAt": "2026-12-12T08:57:40.927Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -2525,7 +2525,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.144Z"
+          "startedAt": "2026-12-12T08:57:40.927Z"
         },
         {
           "title": "Expect \"toBeGreaterThan\"",
@@ -2533,7 +2533,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.144Z"
+          "startedAt": "2026-12-12T08:57:40.928Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -2541,7 +2541,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.144Z"
+          "startedAt": "2026-12-12T08:57:40.929Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -2549,7 +2549,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.145Z"
+          "startedAt": "2026-12-12T08:57:40.929Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -2557,11 +2557,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.145Z"
+          "startedAt": "2026-12-12T08:57:40.930Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:38.122Z",
-      "finishedAt": "2026-12-12T08:53:38.140Z"
+      "startedAt": "2026-12-12T08:57:40.904Z",
+      "finishedAt": "2026-12-12T08:57:40.926Z"
     },
     {
       "id": "8d702c75798f66d61a",
@@ -2574,7 +2574,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 19,
+      "durationMs": 21,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 1,
@@ -2631,7 +2631,7 @@
           "durationMs": 15,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.140Z"
+          "startedAt": "2026-12-12T08:57:40.926Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -2639,7 +2639,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.156Z"
+          "startedAt": "2026-12-12T08:57:40.942Z"
         },
         {
           "title": "Expect \"toHaveLength\"",
@@ -2647,11 +2647,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.156Z"
+          "startedAt": "2026-12-12T08:57:40.943Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:38.134Z",
-      "finishedAt": "2026-12-12T08:53:38.153Z"
+      "startedAt": "2026-12-12T08:57:40.914Z",
+      "finishedAt": "2026-12-12T08:57:40.935Z"
     },
     {
       "id": "8d1c6b723feea4fbd5",
@@ -2664,7 +2664,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 15,
+      "durationMs": 17,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 0,
@@ -2742,7 +2742,7 @@
           "durationMs": 10,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.157Z"
+          "startedAt": "2026-12-12T08:57:40.949Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -2750,7 +2750,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.168Z"
+          "startedAt": "2026-12-12T08:57:40.961Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -2758,19 +2758,19 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.168Z"
+          "startedAt": "2026-12-12T08:57:40.961Z"
         },
         {
           "title": "Expect \"toHaveLength\"",
           "category": "expect",
-          "durationMs": 0,
+          "durationMs": 1,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.169Z"
+          "startedAt": "2026-12-12T08:57:40.961Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:38.151Z",
-      "finishedAt": "2026-12-12T08:53:38.166Z"
+      "startedAt": "2026-12-12T08:57:40.939Z",
+      "finishedAt": "2026-12-12T08:57:40.956Z"
     },
     {
       "id": "e1c60322c93579932d",
@@ -2783,7 +2783,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 26,
+      "durationMs": 20,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 1,
@@ -2893,10 +2893,10 @@
         {
           "title": "GET \"/comments?_limit=10\"",
           "category": "pw:api",
-          "durationMs": 18,
+          "durationMs": 10,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.166Z"
+          "startedAt": "2026-12-12T08:57:40.956Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -2904,7 +2904,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.185Z"
+          "startedAt": "2026-12-12T08:57:40.967Z"
         },
         {
           "title": "Expect \"toMatch\"",
@@ -2912,7 +2912,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.185Z"
+          "startedAt": "2026-12-12T08:57:40.968Z"
         },
         {
           "title": "Expect \"toMatch\"",
@@ -2920,7 +2920,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.186Z"
+          "startedAt": "2026-12-12T08:57:40.969Z"
         },
         {
           "title": "Expect \"toMatch\"",
@@ -2928,7 +2928,15 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.186Z"
+          "startedAt": "2026-12-12T08:57:40.969Z"
+        },
+        {
+          "title": "Expect \"toMatch\"",
+          "category": "expect",
+          "durationMs": 1,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T08:57:40.969Z"
         },
         {
           "title": "Expect \"toMatch\"",
@@ -2936,7 +2944,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.187Z"
+          "startedAt": "2026-12-12T08:57:40.970Z"
         },
         {
           "title": "Expect \"toMatch\"",
@@ -2944,7 +2952,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.187Z"
+          "startedAt": "2026-12-12T08:57:40.970Z"
         },
         {
           "title": "Expect \"toMatch\"",
@@ -2952,7 +2960,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.188Z"
+          "startedAt": "2026-12-12T08:57:40.971Z"
         },
         {
           "title": "Expect \"toMatch\"",
@@ -2960,7 +2968,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.188Z"
+          "startedAt": "2026-12-12T08:57:40.971Z"
         },
         {
           "title": "Expect \"toMatch\"",
@@ -2968,7 +2976,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.188Z"
+          "startedAt": "2026-12-12T08:57:40.972Z"
         },
         {
           "title": "Expect \"toMatch\"",
@@ -2976,19 +2984,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.189Z"
-        },
-        {
-          "title": "Expect \"toMatch\"",
-          "category": "expect",
-          "durationMs": 0,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.189Z"
+          "startedAt": "2026-12-12T08:57:40.972Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:38.160Z",
-      "finishedAt": "2026-12-12T08:53:38.186Z"
+      "startedAt": "2026-12-12T08:57:40.949Z",
+      "finishedAt": "2026-12-12T08:57:40.969Z"
     },
     {
       "id": "e1f7b721b55aabcd32",
@@ -3001,7 +3001,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 17,
+      "durationMs": 19,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 0,
@@ -3059,10 +3059,10 @@
         {
           "title": "GET \"/posts\"",
           "category": "pw:api",
-          "durationMs": 11,
+          "durationMs": 13,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.187Z"
+          "startedAt": "2026-12-12T08:57:40.985Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -3070,7 +3070,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.199Z"
+          "startedAt": "2026-12-12T08:57:40.999Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -3078,7 +3078,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.200Z"
+          "startedAt": "2026-12-12T08:57:41.000Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -3086,7 +3086,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.200Z"
+          "startedAt": "2026-12-12T08:57:41.000Z"
         },
         {
           "title": "Expect \"toMatchObject\"",
@@ -3094,11 +3094,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.201Z"
+          "startedAt": "2026-12-12T08:57:41.001Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:38.180Z",
-      "finishedAt": "2026-12-12T08:53:38.197Z"
+      "startedAt": "2026-12-12T08:57:40.974Z",
+      "finishedAt": "2026-12-12T08:57:40.993Z"
     },
     {
       "id": "fd5759d56f18a270a5",
@@ -3111,7 +3111,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 17,
+      "durationMs": 18,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 1,
@@ -3155,10 +3155,10 @@
         {
           "title": "GET \"/posts/1\"",
           "category": "pw:api",
-          "durationMs": 11,
+          "durationMs": 9,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.210Z"
+          "startedAt": "2026-12-12T08:57:41.000Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -3166,7 +3166,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.222Z"
+          "startedAt": "2026-12-12T08:57:41.010Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -3174,7 +3174,15 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.222Z"
+          "startedAt": "2026-12-12T08:57:41.011Z"
+        },
+        {
+          "title": "Expect \"toHaveProperty\"",
+          "category": "expect",
+          "durationMs": 1,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T08:57:41.011Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -3182,7 +3190,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.222Z"
+          "startedAt": "2026-12-12T08:57:41.012Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -3190,19 +3198,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.222Z"
-        },
-        {
-          "title": "Expect \"toHaveProperty\"",
-          "category": "expect",
-          "durationMs": 0,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.223Z"
+          "startedAt": "2026-12-12T08:57:41.013Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:38.198Z",
-      "finishedAt": "2026-12-12T08:53:38.215Z"
+      "startedAt": "2026-12-12T08:57:40.989Z",
+      "finishedAt": "2026-12-12T08:57:41.007Z"
     },
     {
       "id": "7226e7402101c6e319",
@@ -3215,7 +3215,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 20,
+      "durationMs": 19,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 0,
@@ -3267,10 +3267,10 @@
         {
           "title": "POST \"/posts\"",
           "category": "pw:api",
-          "durationMs": 16,
+          "durationMs": 15,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.214Z"
+          "startedAt": "2026-12-12T08:57:41.014Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -3278,15 +3278,15 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.231Z"
+          "startedAt": "2026-12-12T08:57:41.030Z"
         },
         {
           "title": "Expect \"toMatchObject\"",
           "category": "expect",
-          "durationMs": 0,
+          "durationMs": 1,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.232Z"
+          "startedAt": "2026-12-12T08:57:41.030Z"
         },
         {
           "title": "Expect \"toBeDefined\"",
@@ -3294,11 +3294,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.232Z"
+          "startedAt": "2026-12-12T08:57:41.031Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:38.208Z",
-      "finishedAt": "2026-12-12T08:53:38.228Z"
+      "startedAt": "2026-12-12T08:57:41.007Z",
+      "finishedAt": "2026-12-12T08:57:41.026Z"
     },
     {
       "id": "e9acd76ead4663d4b3",
@@ -3311,7 +3311,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 20,
+      "durationMs": 26,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 1,
@@ -3361,10 +3361,10 @@
         {
           "title": "PUT \"/posts/1\"",
           "category": "pw:api",
-          "durationMs": 16,
+          "durationMs": 21,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.232Z"
+          "startedAt": "2026-12-12T08:57:41.025Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -3372,7 +3372,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.249Z"
+          "startedAt": "2026-12-12T08:57:41.047Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -3380,11 +3380,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.249Z"
+          "startedAt": "2026-12-12T08:57:41.047Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:38.226Z",
-      "finishedAt": "2026-12-12T08:53:38.246Z"
+      "startedAt": "2026-12-12T08:57:41.018Z",
+      "finishedAt": "2026-12-12T08:57:41.044Z"
     },
     {
       "id": "b8ecebaab8447e1a83",
@@ -3436,10 +3436,10 @@
         {
           "title": "DELETE \"/posts/1\"",
           "category": "pw:api",
-          "durationMs": 16,
+          "durationMs": 15,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.242Z"
+          "startedAt": "2026-12-12T08:57:41.044Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -3447,11 +3447,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.258Z"
+          "startedAt": "2026-12-12T08:57:41.060Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:38.236Z",
-      "finishedAt": "2026-12-12T08:53:38.256Z"
+      "startedAt": "2026-12-12T08:57:41.036Z",
+      "finishedAt": "2026-12-12T08:57:41.056Z"
     },
     {
       "id": "8e86cae7d2aa857e0e",
@@ -3464,7 +3464,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 12,
+      "durationMs": 16,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 1,
@@ -3508,10 +3508,18 @@
         {
           "title": "GET \"/todos/1\"",
           "category": "pw:api",
-          "durationMs": 9,
+          "durationMs": 10,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.269Z"
+          "startedAt": "2026-12-12T08:57:41.075Z"
+        },
+        {
+          "title": "Expect \"toBe\"",
+          "category": "expect",
+          "durationMs": 1,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T08:57:41.085Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -3519,15 +3527,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.278Z"
-        },
-        {
-          "title": "Expect \"toBe\"",
-          "category": "expect",
-          "durationMs": 0,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.278Z"
+          "startedAt": "2026-12-12T08:57:41.086Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -3535,7 +3535,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.279Z"
+          "startedAt": "2026-12-12T08:57:41.086Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -3543,7 +3543,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.279Z"
+          "startedAt": "2026-12-12T08:57:41.087Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -3551,11 +3551,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.279Z"
+          "startedAt": "2026-12-12T08:57:41.087Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:38.259Z",
-      "finishedAt": "2026-12-12T08:53:38.271Z"
+      "startedAt": "2026-12-12T08:57:41.064Z",
+      "finishedAt": "2026-12-12T08:57:41.080Z"
     },
     {
       "id": "9dd7abe7e0623f3801",
@@ -3568,7 +3568,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 13,
+      "durationMs": 19,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 0,
@@ -3612,10 +3612,10 @@
         {
           "title": "GET \"/todos/5\"",
           "category": "pw:api",
-          "durationMs": 9,
+          "durationMs": 13,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.276Z"
+          "startedAt": "2026-12-12T08:57:41.089Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -3623,7 +3623,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.285Z"
+          "startedAt": "2026-12-12T08:57:41.103Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -3631,7 +3631,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.286Z"
+          "startedAt": "2026-12-12T08:57:41.103Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -3639,15 +3639,15 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.286Z"
+          "startedAt": "2026-12-12T08:57:41.104Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
           "category": "expect",
-          "durationMs": 1,
+          "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.286Z"
+          "startedAt": "2026-12-12T08:57:41.104Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -3655,11 +3655,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.287Z"
+          "startedAt": "2026-12-12T08:57:41.105Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:38.271Z",
-      "finishedAt": "2026-12-12T08:53:38.284Z"
+      "startedAt": "2026-12-12T08:57:41.079Z",
+      "finishedAt": "2026-12-12T08:57:41.098Z"
     },
     {
       "id": "8b6243a934201158e5",
@@ -3672,7 +3672,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 18,
+      "durationMs": 17,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 1,
@@ -3716,10 +3716,10 @@
         {
           "title": "GET \"/todos/10\"",
           "category": "pw:api",
-          "durationMs": 15,
+          "durationMs": 12,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.288Z"
+          "startedAt": "2026-12-12T08:57:41.100Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -3727,7 +3727,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.303Z"
+          "startedAt": "2026-12-12T08:57:41.113Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -3735,7 +3735,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.303Z"
+          "startedAt": "2026-12-12T08:57:41.113Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -3743,7 +3743,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.304Z"
+          "startedAt": "2026-12-12T08:57:41.114Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -3751,7 +3751,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.304Z"
+          "startedAt": "2026-12-12T08:57:41.114Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -3759,11 +3759,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.304Z"
+          "startedAt": "2026-12-12T08:57:41.114Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:38.283Z",
-      "finishedAt": "2026-12-12T08:53:38.301Z"
+      "startedAt": "2026-12-12T08:57:41.094Z",
+      "finishedAt": "2026-12-12T08:57:41.111Z"
     },
     {
       "id": "618028bd72c316dc5d",
@@ -3776,7 +3776,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 25,
+      "durationMs": 16,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 0,
@@ -3820,10 +3820,10 @@
         {
           "title": "GET \"/todos/25\"",
           "category": "pw:api",
-          "durationMs": 21,
+          "durationMs": 10,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.297Z"
+          "startedAt": "2026-12-12T08:57:41.118Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -3831,7 +3831,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.319Z"
+          "startedAt": "2026-12-12T08:57:41.129Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -3839,7 +3839,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.319Z"
+          "startedAt": "2026-12-12T08:57:41.130Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -3847,7 +3847,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.319Z"
+          "startedAt": "2026-12-12T08:57:41.130Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -3855,19 +3855,19 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.320Z"
+          "startedAt": "2026-12-12T08:57:41.131Z"
         },
         {
           "title": "Expect \"toBe\"",
           "category": "expect",
-          "durationMs": 0,
+          "durationMs": 1,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.320Z"
+          "startedAt": "2026-12-12T08:57:41.131Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:38.292Z",
-      "finishedAt": "2026-12-12T08:53:38.317Z"
+      "startedAt": "2026-12-12T08:57:41.111Z",
+      "finishedAt": "2026-12-12T08:57:41.127Z"
     },
     {
       "id": "3c6adeac95267236d7",
@@ -3880,7 +3880,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 18,
+      "durationMs": 17,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 1,
@@ -3924,10 +3924,10 @@
         {
           "title": "GET \"/todos/50\"",
           "category": "pw:api",
-          "durationMs": 12,
+          "durationMs": 10,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.312Z"
+          "startedAt": "2026-12-12T08:57:41.126Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -3935,7 +3935,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.325Z"
+          "startedAt": "2026-12-12T08:57:41.137Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -3943,7 +3943,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.325Z"
+          "startedAt": "2026-12-12T08:57:41.138Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -3951,7 +3951,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.326Z"
+          "startedAt": "2026-12-12T08:57:41.139Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -3959,7 +3959,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.326Z"
+          "startedAt": "2026-12-12T08:57:41.139Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -3967,11 +3967,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.327Z"
+          "startedAt": "2026-12-12T08:57:41.140Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:38.308Z",
-      "finishedAt": "2026-12-12T08:53:38.326Z"
+      "startedAt": "2026-12-12T08:57:41.119Z",
+      "finishedAt": "2026-12-12T08:57:41.136Z"
     },
     {
       "id": "9c7c32d6f7a615d33f",
@@ -4028,10 +4028,10 @@
         {
           "title": "GET \"/todos/75\"",
           "category": "pw:api",
-          "durationMs": 11,
+          "durationMs": 10,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.332Z"
+          "startedAt": "2026-12-12T08:57:41.147Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -4039,7 +4039,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.344Z"
+          "startedAt": "2026-12-12T08:57:41.158Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -4047,7 +4047,15 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.344Z"
+          "startedAt": "2026-12-12T08:57:41.158Z"
+        },
+        {
+          "title": "Expect \"toHaveProperty\"",
+          "category": "expect",
+          "durationMs": 1,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T08:57:41.158Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -4055,15 +4063,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.344Z"
-        },
-        {
-          "title": "Expect \"toHaveProperty\"",
-          "category": "expect",
-          "durationMs": 0,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.344Z"
+          "startedAt": "2026-12-12T08:57:41.159Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -4071,11 +4071,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.345Z"
+          "startedAt": "2026-12-12T08:57:41.159Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:38.324Z",
-      "finishedAt": "2026-12-12T08:53:38.340Z"
+      "startedAt": "2026-12-12T08:57:41.136Z",
+      "finishedAt": "2026-12-12T08:57:41.152Z"
     },
     {
       "id": "3b4e1abaa8822628c5",
@@ -4088,7 +4088,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 14,
+      "durationMs": 17,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 1,
@@ -4132,10 +4132,10 @@
         {
           "title": "GET \"/todos/100\"",
           "category": "pw:api",
-          "durationMs": 9,
+          "durationMs": 10,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.338Z"
+          "startedAt": "2026-12-12T08:57:41.153Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -4143,7 +4143,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.348Z"
+          "startedAt": "2026-12-12T08:57:41.164Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -4151,7 +4151,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.348Z"
+          "startedAt": "2026-12-12T08:57:41.164Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -4159,7 +4159,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.349Z"
+          "startedAt": "2026-12-12T08:57:41.165Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -4167,7 +4167,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.349Z"
+          "startedAt": "2026-12-12T08:57:41.166Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -4175,11 +4175,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.350Z"
+          "startedAt": "2026-12-12T08:57:41.166Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:38.333Z",
-      "finishedAt": "2026-12-12T08:53:38.347Z"
+      "startedAt": "2026-12-12T08:57:41.147Z",
+      "finishedAt": "2026-12-12T08:57:41.164Z"
     },
     {
       "id": "c62cdb6886e4c4873e",
@@ -4192,7 +4192,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 15,
+      "durationMs": 17,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 0,
@@ -4239,7 +4239,7 @@
           "durationMs": 10,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.360Z"
+          "startedAt": "2026-12-12T08:57:41.175Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -4247,7 +4247,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.371Z"
+          "startedAt": "2026-12-12T08:57:41.186Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -4255,7 +4255,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.371Z"
+          "startedAt": "2026-12-12T08:57:41.186Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -4263,7 +4263,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.371Z"
+          "startedAt": "2026-12-12T08:57:41.187Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -4271,7 +4271,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.371Z"
+          "startedAt": "2026-12-12T08:57:41.187Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -4279,11 +4279,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.372Z"
+          "startedAt": "2026-12-12T08:57:41.188Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:38.350Z",
-      "finishedAt": "2026-12-12T08:53:38.365Z"
+      "startedAt": "2026-12-12T08:57:41.165Z",
+      "finishedAt": "2026-12-12T08:57:41.182Z"
     },
     {
       "id": "b92ae4a5e00c12f96b",
@@ -4296,7 +4296,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 14,
+      "durationMs": 18,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 1,
@@ -4340,10 +4340,10 @@
         {
           "title": "GET \"/todos/180\"",
           "category": "pw:api",
-          "durationMs": 9,
+          "durationMs": 11,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.366Z"
+          "startedAt": "2026-12-12T08:57:41.184Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -4351,7 +4351,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.376Z"
+          "startedAt": "2026-12-12T08:57:41.196Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -4359,7 +4359,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.377Z"
+          "startedAt": "2026-12-12T08:57:41.197Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -4367,7 +4367,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.377Z"
+          "startedAt": "2026-12-12T08:57:41.197Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -4375,7 +4375,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.377Z"
+          "startedAt": "2026-12-12T08:57:41.198Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -4383,11 +4383,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.378Z"
+          "startedAt": "2026-12-12T08:57:41.199Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:38.356Z",
-      "finishedAt": "2026-12-12T08:53:38.370Z"
+      "startedAt": "2026-12-12T08:57:41.177Z",
+      "finishedAt": "2026-12-12T08:57:41.195Z"
     },
     {
       "id": "e2026097cbe8b3e7c0",
@@ -4400,7 +4400,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 14,
+      "durationMs": 17,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 0,
@@ -4447,7 +4447,15 @@
           "durationMs": 10,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.382Z"
+          "startedAt": "2026-12-12T08:57:41.204Z"
+        },
+        {
+          "title": "Expect \"toBe\"",
+          "category": "expect",
+          "durationMs": 1,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T08:57:41.215Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -4455,15 +4463,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.392Z"
-        },
-        {
-          "title": "Expect \"toBe\"",
-          "category": "expect",
-          "durationMs": 0,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.393Z"
+          "startedAt": "2026-12-12T08:57:41.216Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -4471,15 +4471,15 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.393Z"
+          "startedAt": "2026-12-12T08:57:41.217Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
           "category": "expect",
-          "durationMs": 0,
+          "durationMs": 1,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.393Z"
+          "startedAt": "2026-12-12T08:57:41.217Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -4487,11 +4487,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.394Z"
+          "startedAt": "2026-12-12T08:57:41.218Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:38.376Z",
-      "finishedAt": "2026-12-12T08:53:38.390Z"
+      "startedAt": "2026-12-12T08:57:41.194Z",
+      "finishedAt": "2026-12-12T08:57:41.211Z"
     },
     {
       "id": "f5f1810e10b3c3b5d3",
@@ -4504,7 +4504,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 15,
+      "durationMs": 16,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 1,
@@ -4562,10 +4562,10 @@
         {
           "title": "GET \"/todos\"",
           "category": "pw:api",
-          "durationMs": 11,
+          "durationMs": 9,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.389Z"
+          "startedAt": "2026-12-12T08:57:41.217Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -4573,19 +4573,19 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.400Z"
+          "startedAt": "2026-12-12T08:57:41.228Z"
         },
         {
           "title": "Expect \"toHaveLength\"",
           "category": "expect",
-          "durationMs": 0,
+          "durationMs": 1,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.401Z"
+          "startedAt": "2026-12-12T08:57:41.228Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:38.382Z",
-      "finishedAt": "2026-12-12T08:53:38.397Z"
+      "startedAt": "2026-12-12T08:57:41.207Z",
+      "finishedAt": "2026-12-12T08:57:41.223Z"
     },
     {
       "id": "3c8d57c1376b533682",
@@ -4598,7 +4598,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 12,
+      "durationMs": 15,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 0,
@@ -4650,10 +4650,10 @@
         {
           "title": "GET \"/todos?completed=true\"",
           "category": "pw:api",
-          "durationMs": 9,
+          "durationMs": 10,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.402Z"
+          "startedAt": "2026-12-12T08:57:41.234Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -4661,7 +4661,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.412Z"
+          "startedAt": "2026-12-12T08:57:41.245Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -4669,11 +4669,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.412Z"
+          "startedAt": "2026-12-12T08:57:41.245Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:38.398Z",
-      "finishedAt": "2026-12-12T08:53:38.410Z"
+      "startedAt": "2026-12-12T08:57:41.224Z",
+      "finishedAt": "2026-12-12T08:57:41.239Z"
     },
     {
       "id": "f2ffd2c7d05c60a8f8",
@@ -4686,7 +4686,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 12,
+      "durationMs": 16,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 1,
@@ -4741,7 +4741,7 @@
           "durationMs": 8,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.409Z"
+          "startedAt": "2026-12-12T08:57:41.244Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -4749,7 +4749,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.418Z"
+          "startedAt": "2026-12-12T08:57:41.254Z"
         },
         {
           "title": "Expect \"toBeGreaterThan\"",
@@ -4757,7 +4757,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.418Z"
+          "startedAt": "2026-12-12T08:57:41.254Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -4765,11 +4765,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.419Z"
+          "startedAt": "2026-12-12T08:57:41.255Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:38.404Z",
-      "finishedAt": "2026-12-12T08:53:38.416Z"
+      "startedAt": "2026-12-12T08:57:41.236Z",
+      "finishedAt": "2026-12-12T08:57:41.252Z"
     },
     {
       "id": "1ff86073a100b0fe52",
@@ -4782,7 +4782,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 19,
+      "durationMs": 22,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 0,
@@ -4834,7 +4834,7 @@
           "durationMs": 14,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.424Z"
+          "startedAt": "2026-12-12T08:57:41.262Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -4842,7 +4842,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.439Z"
+          "startedAt": "2026-12-12T08:57:41.278Z"
         },
         {
           "title": "Expect \"toMatchObject\"",
@@ -4850,7 +4850,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.439Z"
+          "startedAt": "2026-12-12T08:57:41.278Z"
         },
         {
           "title": "Expect \"toBeDefined\"",
@@ -4858,11 +4858,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.440Z"
+          "startedAt": "2026-12-12T08:57:41.279Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:38.416Z",
-      "finishedAt": "2026-12-12T08:53:38.435Z"
+      "startedAt": "2026-12-12T08:57:41.250Z",
+      "finishedAt": "2026-12-12T08:57:41.272Z"
     },
     {
       "id": "7bb4068bd032ba2549",
@@ -4875,7 +4875,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 13,
+      "durationMs": 22,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 1,
@@ -4961,10 +4961,10 @@
         {
           "title": "GET \"/users\"",
           "category": "pw:api",
-          "durationMs": 7,
+          "durationMs": 14,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.439Z"
+          "startedAt": "2026-12-12T08:57:41.281Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -4972,7 +4972,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.447Z"
+          "startedAt": "2026-12-12T08:57:41.296Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -4980,7 +4980,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.448Z"
+          "startedAt": "2026-12-12T08:57:41.297Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -4988,7 +4988,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.448Z"
+          "startedAt": "2026-12-12T08:57:41.297Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -4996,7 +4996,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.448Z"
+          "startedAt": "2026-12-12T08:57:41.298Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -5004,11 +5004,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.449Z"
+          "startedAt": "2026-12-12T08:57:41.299Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:38.433Z",
-      "finishedAt": "2026-12-12T08:53:38.446Z"
+      "startedAt": "2026-12-12T08:57:41.273Z",
+      "finishedAt": "2026-12-12T08:57:41.295Z"
     },
     {
       "id": "ab11d4c2990f17a765",
@@ -5021,7 +5021,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 14,
+      "durationMs": 18,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 0,
@@ -5082,10 +5082,10 @@
         {
           "title": "GET \"/users/1\"",
           "category": "pw:api",
-          "durationMs": 9,
+          "durationMs": 10,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.454Z"
+          "startedAt": "2026-12-12T08:57:41.300Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -5093,7 +5093,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.463Z"
+          "startedAt": "2026-12-12T08:57:41.311Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -5101,35 +5101,35 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.464Z"
+          "startedAt": "2026-12-12T08:57:41.312Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
-          "category": "expect",
-          "durationMs": 0,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.464Z"
-        },
-        {
-          "title": "Expect \"toHaveProperty\"",
-          "category": "expect",
-          "durationMs": 0,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.464Z"
-        },
-        {
-          "title": "Expect \"toMatch\"",
           "category": "expect",
           "durationMs": 1,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.464Z"
+          "startedAt": "2026-12-12T08:57:41.312Z"
+        },
+        {
+          "title": "Expect \"toHaveProperty\"",
+          "category": "expect",
+          "durationMs": 0,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T08:57:41.313Z"
+        },
+        {
+          "title": "Expect \"toMatch\"",
+          "category": "expect",
+          "durationMs": 0,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T08:57:41.314Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:38.449Z",
-      "finishedAt": "2026-12-12T08:53:38.463Z"
+      "startedAt": "2026-12-12T08:57:41.291Z",
+      "finishedAt": "2026-12-12T08:57:41.309Z"
     },
     {
       "id": "3065590043908ed378",
@@ -5142,7 +5142,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 17,
+      "durationMs": 18,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 1,
@@ -5194,10 +5194,10 @@
         {
           "title": "GET \"/users/1/posts\"",
           "category": "pw:api",
-          "durationMs": 13,
+          "durationMs": 10,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.459Z"
+          "startedAt": "2026-12-12T08:57:41.313Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -5205,7 +5205,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.473Z"
+          "startedAt": "2026-12-12T08:57:41.325Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -5213,7 +5213,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.473Z"
+          "startedAt": "2026-12-12T08:57:41.326Z"
         },
         {
           "title": "Expect \"toBeGreaterThan\"",
@@ -5221,7 +5221,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.473Z"
+          "startedAt": "2026-12-12T08:57:41.326Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -5229,11 +5229,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:38.473Z"
+          "startedAt": "2026-12-12T08:57:41.327Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:38.453Z",
-      "finishedAt": "2026-12-12T08:53:38.470Z"
+      "startedAt": "2026-12-12T08:57:41.305Z",
+      "finishedAt": "2026-12-12T08:57:41.323Z"
     },
     {
       "id": "20eee914fd033a7e31",
@@ -5246,7 +5246,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 842,
+      "durationMs": 840,
       "browser": "chromium",
       "projectName": "chromium",
       "workerIndex": 3,
@@ -5290,96 +5290,96 @@
         {
           "title": "Navigate to \"/\"",
           "category": "pw:api",
-          "durationMs": 124,
+          "durationMs": 156,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:42.489Z"
+          "startedAt": "2026-12-12T08:57:44.789Z"
         },
         {
           "title": "Fill \"standard_user\" getByPlaceholder('Username')",
           "category": "pw:api",
-          "durationMs": 82,
+          "durationMs": 97,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:42.624Z"
+          "startedAt": "2026-12-12T08:57:44.950Z"
         },
         {
           "title": "Fill \"secret_sauce\" getByPlaceholder('Password')",
           "category": "pw:api",
-          "durationMs": 14,
+          "durationMs": 22,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:42.707Z"
+          "startedAt": "2026-12-12T08:57:45.055Z"
         },
         {
           "title": "Click getByRole('button', { name: 'Login' })",
           "category": "pw:api",
-          "durationMs": 62,
+          "durationMs": 40,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:42.722Z"
+          "startedAt": "2026-12-12T08:57:45.079Z"
         },
         {
           "title": "Wait for load state \"load\"",
           "category": "pw:api",
-          "durationMs": 0,
+          "durationMs": 1,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:42.786Z"
+          "startedAt": "2026-12-12T08:57:45.121Z"
         },
         {
           "title": "Expect \"toBeVisible\" locator('.inventory_item').first()",
           "category": "expect",
-          "durationMs": 131,
+          "durationMs": 48,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:42.789Z"
+          "startedAt": "2026-12-12T08:57:45.129Z"
         },
         {
           "title": "Click getByRole('button', { name: 'Add to cart' }).first()",
           "category": "pw:api",
-          "durationMs": 24,
+          "durationMs": 49,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:42.921Z"
+          "startedAt": "2026-12-12T08:57:45.179Z"
         },
         {
           "title": "Click locator('.shopping_cart_link')",
           "category": "pw:api",
-          "durationMs": 31,
+          "durationMs": 34,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:42.946Z"
+          "startedAt": "2026-12-12T08:57:45.229Z"
         },
         {
           "title": "Click getByRole('button', { name: 'Checkout' })",
           "category": "pw:api",
-          "durationMs": 67,
+          "durationMs": 65,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:42.977Z"
+          "startedAt": "2026-12-12T08:57:45.264Z"
         },
         {
           "title": "Click getByRole('button', { name: 'Continue' })",
           "category": "pw:api",
-          "durationMs": 107,
+          "durationMs": 99,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:43.045Z"
+          "startedAt": "2026-12-12T08:57:45.331Z"
         },
         {
           "title": "Expect \"toContainText\" locator('[data-test=\"error\"]')",
           "category": "expect",
-          "durationMs": 2,
+          "durationMs": 4,
           "status": "passed",
           "screenshots": [
             "spec-doc-data/733e1a1b8012148f4ee9.png"
           ],
-          "startedAt": "2026-12-12T08:53:43.153Z"
+          "startedAt": "2026-12-12T08:57:45.432Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:39.282Z",
-      "finishedAt": "2026-12-12T08:53:40.124Z"
+      "startedAt": "2026-12-12T08:57:42.335Z",
+      "finishedAt": "2026-12-12T08:57:43.175Z"
     },
     {
       "id": "43d2a3ef84314cc313",
@@ -5392,7 +5392,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 900,
+      "durationMs": 1078,
       "browser": "chromium",
       "projectName": "chromium",
       "workerIndex": 2,
@@ -5441,34 +5441,34 @@
         {
           "title": "Navigate to \"/\"",
           "category": "pw:api",
-          "durationMs": 120,
+          "durationMs": 158,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:42.497Z"
+          "startedAt": "2026-12-12T08:57:44.791Z"
         },
         {
           "title": "Fill \"standard_user\" getByPlaceholder('Username')",
           "category": "pw:api",
-          "durationMs": 75,
+          "durationMs": 88,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:42.631Z"
+          "startedAt": "2026-12-12T08:57:44.961Z"
         },
         {
           "title": "Fill \"secret_sauce\" getByPlaceholder('Password')",
           "category": "pw:api",
-          "durationMs": 25,
+          "durationMs": 29,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:42.708Z"
+          "startedAt": "2026-12-12T08:57:45.053Z"
         },
         {
           "title": "Click getByRole('button', { name: 'Login' })",
           "category": "pw:api",
-          "durationMs": 49,
+          "durationMs": 34,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:42.735Z"
+          "startedAt": "2026-12-12T08:57:45.084Z"
         },
         {
           "title": "Wait for load state \"load\"",
@@ -5476,23 +5476,23 @@
           "durationMs": 1,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:42.785Z"
+          "startedAt": "2026-12-12T08:57:45.119Z"
         },
         {
           "title": "Expect \"toBeVisible\" locator('.inventory_item').first()",
           "category": "expect",
-          "durationMs": 49,
+          "durationMs": 129,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:42.788Z"
+          "startedAt": "2026-12-12T08:57:45.123Z"
         },
         {
           "title": "Click getByRole('button', { name: 'Add to cart' }).first()",
           "category": "pw:api",
-          "durationMs": 38,
+          "durationMs": 30,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:42.840Z"
+          "startedAt": "2026-12-12T08:57:45.253Z"
         },
         {
           "title": "Expect \"toHaveText\" locator('.shopping_cart_badge')",
@@ -5500,15 +5500,15 @@
           "durationMs": 3,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:42.878Z"
+          "startedAt": "2026-12-12T08:57:45.284Z"
         },
         {
           "title": "Click locator('.shopping_cart_link')",
           "category": "pw:api",
-          "durationMs": 29,
+          "durationMs": 41,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:42.881Z"
+          "startedAt": "2026-12-12T08:57:45.288Z"
         },
         {
           "title": "Expect \"toHaveURL\"",
@@ -5516,47 +5516,47 @@
           "durationMs": 5,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:42.910Z"
+          "startedAt": "2026-12-12T08:57:45.330Z"
         },
         {
           "title": "Expect \"toHaveCount\" locator('.cart_item')",
           "category": "expect",
-          "durationMs": 106,
+          "durationMs": 9,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:42.916Z"
+          "startedAt": "2026-12-12T08:57:45.336Z"
         },
         {
           "title": "Click getByRole('button', { name: 'Checkout' })",
           "category": "pw:api",
-          "durationMs": 21,
+          "durationMs": 46,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:43.023Z"
+          "startedAt": "2026-12-12T08:57:45.346Z"
         },
         {
           "title": "Expect \"toHaveURL\"",
           "category": "expect",
-          "durationMs": 2,
+          "durationMs": 1,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:43.045Z"
+          "startedAt": "2026-12-12T08:57:45.393Z"
         },
         {
           "title": "Fill \"Test\" getByPlaceholder('First Name')",
           "category": "pw:api",
-          "durationMs": 32,
+          "durationMs": 6,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:43.048Z"
+          "startedAt": "2026-12-12T08:57:45.395Z"
         },
         {
           "title": "Fill \"User\" getByPlaceholder('Last Name')",
           "category": "pw:api",
-          "durationMs": 18,
+          "durationMs": 10,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:43.081Z"
+          "startedAt": "2026-12-12T08:57:45.402Z"
         },
         {
           "title": "Fill \"12345\" getByPlaceholder('Zip/Postal Code')",
@@ -5564,53 +5564,53 @@
           "durationMs": 6,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:43.100Z"
+          "startedAt": "2026-12-12T08:57:45.413Z"
         },
         {
           "title": "Click getByRole('button', { name: 'Continue' })",
           "category": "pw:api",
-          "durationMs": 38,
+          "durationMs": 41,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:43.107Z"
+          "startedAt": "2026-12-12T08:57:45.420Z"
         },
         {
           "title": "Expect \"toHaveURL\"",
           "category": "expect",
-          "durationMs": 1,
+          "durationMs": 2,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:43.146Z"
+          "startedAt": "2026-12-12T08:57:45.462Z"
         },
         {
           "title": "Click getByRole('button', { name: 'Finish' })",
           "category": "pw:api",
-          "durationMs": 72,
+          "durationMs": 65,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:43.148Z"
+          "startedAt": "2026-12-12T08:57:45.465Z"
         },
         {
           "title": "Expect \"toHaveURL\"",
           "category": "expect",
-          "durationMs": 1,
+          "durationMs": 2,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:43.221Z"
+          "startedAt": "2026-12-12T08:57:45.531Z"
         },
         {
           "title": "Expect \"toBeVisible\" getByText('Thank you for your order!')",
           "category": "expect",
-          "durationMs": 8,
+          "durationMs": 108,
           "status": "passed",
           "screenshots": [
             "spec-doc-data/7ad90d98d8ebc9777f8c.png"
           ],
-          "startedAt": "2026-12-12T08:53:43.223Z"
+          "startedAt": "2026-12-12T08:57:45.534Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:39.216Z",
-      "finishedAt": "2026-12-12T08:53:40.116Z"
+      "startedAt": "2026-12-12T08:57:42.313Z",
+      "finishedAt": "2026-12-12T08:57:43.391Z"
     },
     {
       "id": "11f57bd10e6375bcf9",
@@ -5623,7 +5623,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 587,
+      "durationMs": 819,
       "browser": "chromium",
       "projectName": "chromium",
       "workerIndex": 3,
@@ -5667,90 +5667,90 @@
         {
           "title": "Navigate to \"/\"",
           "category": "pw:api",
-          "durationMs": 88,
+          "durationMs": 116,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:43.330Z"
+          "startedAt": "2026-12-12T08:57:45.621Z"
         },
         {
           "title": "Fill \"standard_user\" getByPlaceholder('Username')",
           "category": "pw:api",
-          "durationMs": 55,
+          "durationMs": 59,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:43.419Z"
+          "startedAt": "2026-12-12T08:57:45.738Z"
         },
         {
           "title": "Fill \"secret_sauce\" getByPlaceholder('Password')",
           "category": "pw:api",
-          "durationMs": 9,
+          "durationMs": 18,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:43.475Z"
+          "startedAt": "2026-12-12T08:57:45.799Z"
         },
         {
           "title": "Click getByRole('button', { name: 'Login' })",
           "category": "pw:api",
-          "durationMs": 53,
+          "durationMs": 68,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:43.485Z"
+          "startedAt": "2026-12-12T08:57:45.818Z"
         },
         {
           "title": "Wait for load state \"load\"",
           "category": "pw:api",
-          "durationMs": 4,
+          "durationMs": 1,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:43.539Z"
+          "startedAt": "2026-12-12T08:57:45.887Z"
         },
         {
           "title": "Expect \"toBeVisible\" locator('.inventory_item').first()",
           "category": "expect",
-          "durationMs": 27,
+          "durationMs": 126,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:43.546Z"
+          "startedAt": "2026-12-12T08:57:45.890Z"
         },
         {
           "title": "Click getByRole('button', { name: 'Add to cart' }).first()",
           "category": "pw:api",
-          "durationMs": 41,
+          "durationMs": 49,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:43.574Z"
+          "startedAt": "2026-12-12T08:57:46.018Z"
         },
         {
           "title": "Click locator('.shopping_cart_link')",
           "category": "pw:api",
-          "durationMs": 38,
+          "durationMs": 49,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:43.616Z"
+          "startedAt": "2026-12-12T08:57:46.069Z"
         },
         {
           "title": "Click getByRole('button', { name: 'Checkout' })",
           "category": "pw:api",
-          "durationMs": 39,
+          "durationMs": 48,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:43.655Z"
+          "startedAt": "2026-12-12T08:57:46.119Z"
         },
         {
           "title": "Fill \"Test\" getByPlaceholder('First Name')",
           "category": "pw:api",
-          "durationMs": 28,
+          "durationMs": 38,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:43.694Z"
+          "startedAt": "2026-12-12T08:57:46.168Z"
         },
         {
           "title": "Click getByRole('button', { name: 'Continue' })",
           "category": "pw:api",
-          "durationMs": 43,
+          "durationMs": 45,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:43.722Z"
+          "startedAt": "2026-12-12T08:57:46.207Z"
         },
         {
           "title": "Expect \"toContainText\" locator('[data-test=\"error\"]')",
@@ -5760,11 +5760,11 @@
           "screenshots": [
             "spec-doc-data/6ebfd391b084ac8106df.png"
           ],
-          "startedAt": "2026-12-12T08:53:43.766Z"
+          "startedAt": "2026-12-12T08:57:46.253Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:43.303Z",
-      "finishedAt": "2026-12-12T08:53:43.890Z"
+      "startedAt": "2026-12-12T08:57:45.587Z",
+      "finishedAt": "2026-12-12T08:57:46.406Z"
     },
     {
       "id": "42e24ee718a00a7c93",
@@ -5777,7 +5777,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 667,
+      "durationMs": 735,
       "browser": "chromium",
       "projectName": "chromium",
       "workerIndex": 2,
@@ -5821,34 +5821,34 @@
         {
           "title": "Navigate to \"/\"",
           "category": "pw:api",
-          "durationMs": 97,
+          "durationMs": 118,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:43.397Z"
+          "startedAt": "2026-12-12T08:57:45.868Z"
         },
         {
           "title": "Fill \"standard_user\" getByPlaceholder('Username')",
           "category": "pw:api",
-          "durationMs": 52,
+          "durationMs": 56,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:43.497Z"
+          "startedAt": "2026-12-12T08:57:45.987Z"
         },
         {
           "title": "Fill \"secret_sauce\" getByPlaceholder('Password')",
           "category": "pw:api",
-          "durationMs": 9,
+          "durationMs": 7,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:43.550Z"
+          "startedAt": "2026-12-12T08:57:46.044Z"
         },
         {
           "title": "Click getByRole('button', { name: 'Login' })",
           "category": "pw:api",
-          "durationMs": 41,
+          "durationMs": 50,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:43.561Z"
+          "startedAt": "2026-12-12T08:57:46.052Z"
         },
         {
           "title": "Wait for load state \"load\"",
@@ -5856,77 +5856,77 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:43.603Z"
+          "startedAt": "2026-12-12T08:57:46.104Z"
         },
         {
           "title": "Expect \"toBeVisible\" locator('.inventory_item').first()",
           "category": "expect",
-          "durationMs": 124,
+          "durationMs": 122,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:43.604Z"
+          "startedAt": "2026-12-12T08:57:46.106Z"
         },
         {
           "title": "Click getByRole('button', { name: 'Add to cart' }).first()",
           "category": "pw:api",
-          "durationMs": 15,
+          "durationMs": 17,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:43.729Z"
+          "startedAt": "2026-12-12T08:57:46.229Z"
         },
         {
           "title": "Click locator('.shopping_cart_link')",
           "category": "pw:api",
-          "durationMs": 39,
+          "durationMs": 41,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:43.744Z"
+          "startedAt": "2026-12-12T08:57:46.247Z"
         },
         {
           "title": "Click getByRole('button', { name: 'Checkout' })",
           "category": "pw:api",
-          "durationMs": 60,
+          "durationMs": 45,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:43.784Z"
+          "startedAt": "2026-12-12T08:57:46.290Z"
         },
         {
           "title": "Fill \"Test\" getByPlaceholder('First Name')",
           "category": "pw:api",
-          "durationMs": 28,
+          "durationMs": 16,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:43.845Z"
+          "startedAt": "2026-12-12T08:57:46.337Z"
         },
         {
           "title": "Fill \"User\" getByPlaceholder('Last Name')",
           "category": "pw:api",
-          "durationMs": 5,
+          "durationMs": 15,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:43.874Z"
+          "startedAt": "2026-12-12T08:57:46.354Z"
         },
         {
           "title": "Click getByRole('button', { name: 'Continue' })",
           "category": "pw:api",
-          "durationMs": 46,
+          "durationMs": 48,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:43.880Z"
+          "startedAt": "2026-12-12T08:57:46.370Z"
         },
         {
           "title": "Expect \"toContainText\" locator('[data-test=\"error\"]')",
           "category": "expect",
-          "durationMs": 4,
+          "durationMs": 6,
           "status": "passed",
           "screenshots": [
             "spec-doc-data/727c73e30d7e13b1c014.png"
           ],
-          "startedAt": "2026-12-12T08:53:43.927Z"
+          "startedAt": "2026-12-12T08:57:46.419Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:43.364Z",
-      "finishedAt": "2026-12-12T08:53:44.031Z"
+      "startedAt": "2026-12-12T08:57:45.831Z",
+      "finishedAt": "2026-12-12T08:57:46.566Z"
     },
     {
       "id": "07f0339a6de7d099ce",
@@ -5939,7 +5939,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 633,
+      "durationMs": 692,
       "browser": "chromium",
       "projectName": "chromium",
       "workerIndex": 2,
@@ -5983,34 +5983,34 @@
         {
           "title": "Navigate to \"/\"",
           "category": "pw:api",
-          "durationMs": 90,
+          "durationMs": 119,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:44.089Z"
+          "startedAt": "2026-12-12T08:57:46.632Z"
         },
         {
           "title": "Fill \"standard_user\" getByPlaceholder('Username')",
           "category": "pw:api",
-          "durationMs": 48,
+          "durationMs": 59,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:44.180Z"
+          "startedAt": "2026-12-12T08:57:46.752Z"
         },
         {
           "title": "Fill \"secret_sauce\" getByPlaceholder('Password')",
           "category": "pw:api",
-          "durationMs": 6,
+          "durationMs": 8,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:44.229Z"
+          "startedAt": "2026-12-12T08:57:46.812Z"
         },
         {
           "title": "Click getByRole('button', { name: 'Login' })",
           "category": "pw:api",
-          "durationMs": 46,
+          "durationMs": 44,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:44.235Z"
+          "startedAt": "2026-12-12T08:57:46.821Z"
         },
         {
           "title": "Wait for load state \"load\"",
@@ -6018,15 +6018,15 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:44.282Z"
+          "startedAt": "2026-12-12T08:57:46.866Z"
         },
         {
           "title": "Expect \"toBeVisible\" locator('.inventory_item').first()",
           "category": "expect",
-          "durationMs": 105,
+          "durationMs": 107,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:44.283Z"
+          "startedAt": "2026-12-12T08:57:46.867Z"
         },
         {
           "title": "Click getByRole('button', { name: 'Add to cart' }).first()",
@@ -6034,31 +6034,31 @@
           "durationMs": 22,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:44.389Z"
+          "startedAt": "2026-12-12T08:57:46.975Z"
         },
         {
           "title": "Click locator('.shopping_cart_link')",
           "category": "pw:api",
-          "durationMs": 35,
+          "durationMs": 46,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:44.412Z"
+          "startedAt": "2026-12-12T08:57:46.998Z"
         },
         {
           "title": "Click getByRole('button', { name: 'Checkout' })",
           "category": "pw:api",
-          "durationMs": 66,
+          "durationMs": 36,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:44.447Z"
+          "startedAt": "2026-12-12T08:57:47.045Z"
         },
         {
           "title": "Click getByRole('button', { name: 'Cancel' })",
           "category": "pw:api",
-          "durationMs": 63,
+          "durationMs": 66,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:44.514Z"
+          "startedAt": "2026-12-12T08:57:47.082Z"
         },
         {
           "title": "Expect \"toHaveURL\"",
@@ -6068,11 +6068,11 @@
           "screenshots": [
             "spec-doc-data/af7942d245e735cd0f81.png"
           ],
-          "startedAt": "2026-12-12T08:53:44.578Z"
+          "startedAt": "2026-12-12T08:57:47.149Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:44.048Z",
-      "finishedAt": "2026-12-12T08:53:44.681Z"
+      "startedAt": "2026-12-12T08:57:46.583Z",
+      "finishedAt": "2026-12-12T08:57:47.275Z"
     },
     {
       "id": "fd2a6548dbccf297b0",
@@ -6085,7 +6085,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 890,
+      "durationMs": 963,
       "browser": "chromium",
       "projectName": "chromium",
       "workerIndex": 3,
@@ -6129,34 +6129,34 @@
         {
           "title": "Navigate to \"/\"",
           "category": "pw:api",
-          "durationMs": 86,
+          "durationMs": 113,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:43.932Z"
+          "startedAt": "2026-12-12T08:57:46.468Z"
         },
         {
           "title": "Fill \"standard_user\" getByPlaceholder('Username')",
           "category": "pw:api",
-          "durationMs": 56,
+          "durationMs": 79,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:44.020Z"
+          "startedAt": "2026-12-12T08:57:46.582Z"
         },
         {
           "title": "Fill \"secret_sauce\" getByPlaceholder('Password')",
           "category": "pw:api",
-          "durationMs": 17,
+          "durationMs": 20,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:44.078Z"
+          "startedAt": "2026-12-12T08:57:46.663Z"
         },
         {
           "title": "Click getByRole('button', { name: 'Login' })",
           "category": "pw:api",
-          "durationMs": 38,
+          "durationMs": 32,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:44.096Z"
+          "startedAt": "2026-12-12T08:57:46.684Z"
         },
         {
           "title": "Wait for load state \"load\"",
@@ -6164,31 +6164,31 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:44.135Z"
+          "startedAt": "2026-12-12T08:57:46.717Z"
         },
         {
           "title": "Expect \"toBeVisible\" locator('.inventory_item').first()",
           "category": "expect",
-          "durationMs": 110,
+          "durationMs": 111,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:44.136Z"
+          "startedAt": "2026-12-12T08:57:46.718Z"
         },
         {
           "title": "Query count getByRole('button', { name: 'Add to cart' })",
           "category": "pw:api",
-          "durationMs": 3,
+          "durationMs": 5,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:44.247Z"
+          "startedAt": "2026-12-12T08:57:46.831Z"
         },
         {
           "title": "Click getByRole('button', { name: 'Add to cart' }).first()",
           "category": "pw:api",
-          "durationMs": 27,
+          "durationMs": 26,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:44.251Z"
+          "startedAt": "2026-12-12T08:57:46.837Z"
         },
         {
           "title": "Expect \"toHaveCount\" getByRole('button', { name: 'Add to cart' })",
@@ -6196,39 +6196,23 @@
           "durationMs": 4,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:44.279Z"
+          "startedAt": "2026-12-12T08:57:46.863Z"
         },
         {
           "title": "Click getByRole('button', { name: 'Add to cart' }).first()",
           "category": "pw:api",
-          "durationMs": 32,
+          "durationMs": 36,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:44.284Z"
+          "startedAt": "2026-12-12T08:57:46.868Z"
         },
         {
           "title": "Expect \"toHaveCount\" getByRole('button', { name: 'Add to cart' })",
           "category": "expect",
-          "durationMs": 3,
+          "durationMs": 11,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:44.316Z"
-        },
-        {
-          "title": "Click getByRole('button', { name: 'Add to cart' }).first()",
-          "category": "pw:api",
-          "durationMs": 40,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T08:53:44.320Z"
-        },
-        {
-          "title": "Expect \"toHaveCount\" getByRole('button', { name: 'Add to cart' })",
-          "category": "expect",
-          "durationMs": 2,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T08:53:44.361Z"
+          "startedAt": "2026-12-12T08:57:46.905Z"
         },
         {
           "title": "Click getByRole('button', { name: 'Add to cart' }).first()",
@@ -6236,7 +6220,7 @@
           "durationMs": 33,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:44.364Z"
+          "startedAt": "2026-12-12T08:57:46.917Z"
         },
         {
           "title": "Expect \"toHaveCount\" getByRole('button', { name: 'Add to cart' })",
@@ -6244,69 +6228,85 @@
           "durationMs": 2,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:44.398Z"
+          "startedAt": "2026-12-12T08:57:46.951Z"
         },
         {
           "title": "Click getByRole('button', { name: 'Add to cart' }).first()",
           "category": "pw:api",
-          "durationMs": 27,
+          "durationMs": 41,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:44.401Z"
+          "startedAt": "2026-12-12T08:57:46.954Z"
         },
         {
           "title": "Expect \"toHaveCount\" getByRole('button', { name: 'Add to cart' })",
           "category": "expect",
-          "durationMs": 2,
+          "durationMs": 3,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:44.429Z"
+          "startedAt": "2026-12-12T08:57:46.996Z"
         },
         {
           "title": "Click getByRole('button', { name: 'Add to cart' }).first()",
           "category": "pw:api",
-          "durationMs": 30,
+          "durationMs": 33,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:44.432Z"
+          "startedAt": "2026-12-12T08:57:47.000Z"
         },
         {
           "title": "Expect \"toHaveCount\" getByRole('button', { name: 'Add to cart' })",
           "category": "expect",
-          "durationMs": 2,
+          "durationMs": 4,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:44.462Z"
+          "startedAt": "2026-12-12T08:57:47.034Z"
+        },
+        {
+          "title": "Click getByRole('button', { name: 'Add to cart' }).first()",
+          "category": "pw:api",
+          "durationMs": 41,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T08:57:47.039Z"
+        },
+        {
+          "title": "Expect \"toHaveCount\" getByRole('button', { name: 'Add to cart' })",
+          "category": "expect",
+          "durationMs": 3,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T08:57:47.081Z"
         },
         {
           "title": "Expect \"toHaveText\" locator('.shopping_cart_badge')",
           "category": "expect",
-          "durationMs": 2,
+          "durationMs": 3,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:44.465Z"
+          "startedAt": "2026-12-12T08:57:47.085Z"
         },
         {
           "title": "Click locator('.shopping_cart_link')",
           "category": "pw:api",
-          "durationMs": 44,
+          "durationMs": 39,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:44.468Z"
+          "startedAt": "2026-12-12T08:57:47.089Z"
         },
         {
           "title": "Expect \"toHaveCount\" locator('.cart_item')",
           "category": "expect",
-          "durationMs": 109,
+          "durationMs": 104,
           "status": "passed",
           "screenshots": [
             "spec-doc-data/6b8baa0456d1c5e16504.png"
           ],
-          "startedAt": "2026-12-12T08:53:44.512Z"
+          "startedAt": "2026-12-12T08:57:47.129Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:43.899Z",
-      "finishedAt": "2026-12-12T08:53:44.789Z"
+      "startedAt": "2026-12-12T08:57:46.422Z",
+      "finishedAt": "2026-12-12T08:57:47.385Z"
     },
     {
       "id": "373e2ec0b6203a5981",
@@ -6319,7 +6319,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 659,
+      "durationMs": 710,
       "browser": "chromium",
       "projectName": "chromium",
       "workerIndex": 2,
@@ -6362,34 +6362,34 @@
         {
           "title": "Navigate to \"/\"",
           "category": "pw:api",
-          "durationMs": 91,
+          "durationMs": 110,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:44.732Z"
+          "startedAt": "2026-12-12T08:57:47.337Z"
         },
         {
           "title": "Fill \"standard_user\" getByPlaceholder('Username')",
           "category": "pw:api",
-          "durationMs": 51,
+          "durationMs": 74,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:44.824Z"
+          "startedAt": "2026-12-12T08:57:47.449Z"
         },
         {
           "title": "Fill \"secret_sauce\" getByPlaceholder('Password')",
           "category": "pw:api",
-          "durationMs": 8,
+          "durationMs": 9,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:44.876Z"
+          "startedAt": "2026-12-12T08:57:47.524Z"
         },
         {
           "title": "Click getByRole('button', { name: 'Login' })",
           "category": "pw:api",
-          "durationMs": 51,
+          "durationMs": 32,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:44.885Z"
+          "startedAt": "2026-12-12T08:57:47.534Z"
         },
         {
           "title": "Wait for load state \"load\"",
@@ -6397,61 +6397,61 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:44.937Z"
+          "startedAt": "2026-12-12T08:57:47.567Z"
         },
         {
           "title": "Expect \"toBeVisible\" locator('.inventory_item').first()",
           "category": "expect",
-          "durationMs": 123,
+          "durationMs": 118,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:44.938Z"
+          "startedAt": "2026-12-12T08:57:47.568Z"
         },
         {
           "title": "Click locator('.inventory_item_name').first()",
           "category": "pw:api",
-          "durationMs": 16,
+          "durationMs": 26,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:45.062Z"
+          "startedAt": "2026-12-12T08:57:47.687Z"
         },
         {
           "title": "Expect \"toHaveURL\"",
           "category": "expect",
-          "durationMs": 3,
+          "durationMs": 2,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:45.078Z"
+          "startedAt": "2026-12-12T08:57:47.714Z"
         },
         {
           "title": "Expect \"toBeVisible\" locator('.inventory_details_name')",
           "category": "expect",
-          "durationMs": 106,
+          "durationMs": 105,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:45.082Z"
+          "startedAt": "2026-12-12T08:57:47.716Z"
         },
         {
           "title": "Expect \"toBeVisible\" locator('.inventory_details_price')",
           "category": "expect",
-          "durationMs": 3,
+          "durationMs": 2,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:45.189Z"
+          "startedAt": "2026-12-12T08:57:47.822Z"
         },
         {
           "title": "Expect \"toBeVisible\" locator('.inventory_details_desc')",
           "category": "expect",
-          "durationMs": 3,
+          "durationMs": 4,
           "status": "passed",
           "screenshots": [
             "spec-doc-data/0c15c696d5c267ceb08c.png"
           ],
-          "startedAt": "2026-12-12T08:53:45.192Z"
+          "startedAt": "2026-12-12T08:57:47.825Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:44.697Z",
-      "finishedAt": "2026-12-12T08:53:45.356Z"
+      "startedAt": "2026-12-12T08:57:47.300Z",
+      "finishedAt": "2026-12-12T08:57:48.010Z"
     },
     {
       "id": "727a2d29fa5263badf",
@@ -6464,7 +6464,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 598,
+      "durationMs": 697,
       "browser": "chromium",
       "projectName": "chromium",
       "workerIndex": 3,
@@ -6508,34 +6508,34 @@
         {
           "title": "Navigate to \"/\"",
           "category": "pw:api",
-          "durationMs": 93,
+          "durationMs": 127,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:44.838Z"
+          "startedAt": "2026-12-12T08:57:47.441Z"
         },
         {
           "title": "Fill \"standard_user\" getByPlaceholder('Username')",
           "category": "pw:api",
-          "durationMs": 53,
+          "durationMs": 63,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:44.932Z"
+          "startedAt": "2026-12-12T08:57:47.569Z"
         },
         {
           "title": "Fill \"secret_sauce\" getByPlaceholder('Password')",
           "category": "pw:api",
-          "durationMs": 13,
+          "durationMs": 10,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:44.986Z"
+          "startedAt": "2026-12-12T08:57:47.633Z"
         },
         {
           "title": "Click getByRole('button', { name: 'Login' })",
           "category": "pw:api",
-          "durationMs": 32,
+          "durationMs": 36,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:44.999Z"
+          "startedAt": "2026-12-12T08:57:47.644Z"
         },
         {
           "title": "Wait for load state \"load\"",
@@ -6543,53 +6543,53 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:45.032Z"
+          "startedAt": "2026-12-12T08:57:47.681Z"
         },
         {
           "title": "Expect \"toBeVisible\" locator('.inventory_item').first()",
           "category": "expect",
-          "durationMs": 105,
+          "durationMs": 108,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:45.033Z"
+          "startedAt": "2026-12-12T08:57:47.682Z"
         },
         {
           "title": "Click locator('.inventory_item_name').first()",
           "category": "pw:api",
-          "durationMs": 22,
+          "durationMs": 20,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:45.139Z"
+          "startedAt": "2026-12-12T08:57:47.791Z"
         },
         {
           "title": "Expect \"toHaveURL\"",
           "category": "expect",
-          "durationMs": 3,
+          "durationMs": 2,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:45.161Z"
+          "startedAt": "2026-12-12T08:57:47.812Z"
         },
         {
           "title": "Click getByRole('button', { name: 'Back to products' })",
           "category": "pw:api",
-          "durationMs": 63,
+          "durationMs": 64,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:45.164Z"
+          "startedAt": "2026-12-12T08:57:47.814Z"
         },
         {
           "title": "Expect \"toHaveURL\"",
           "category": "expect",
-          "durationMs": 1,
+          "durationMs": 2,
           "status": "passed",
           "screenshots": [
             "spec-doc-data/68ff4ae2bb6ae0b71d8d.png"
           ],
-          "startedAt": "2026-12-12T08:53:45.228Z"
+          "startedAt": "2026-12-12T08:57:47.879Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:44.800Z",
-      "finishedAt": "2026-12-12T08:53:45.398Z"
+      "startedAt": "2026-12-12T08:57:47.400Z",
+      "finishedAt": "2026-12-12T08:57:48.097Z"
     },
     {
       "id": "5af7b0bf576dec09fd",
@@ -6602,7 +6602,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 555,
+      "durationMs": 545,
       "browser": "chromium",
       "projectName": "chromium",
       "workerIndex": 2,
@@ -6646,74 +6646,74 @@
         {
           "title": "Navigate to \"/\"",
           "category": "pw:api",
-          "durationMs": 90,
+          "durationMs": 118,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:45.401Z"
+          "startedAt": "2026-12-12T08:57:48.059Z"
         },
         {
           "title": "Fill \"standard_user\" getByPlaceholder('Username')",
           "category": "pw:api",
-          "durationMs": 51,
+          "durationMs": 66,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:45.492Z"
+          "startedAt": "2026-12-12T08:57:48.178Z"
         },
         {
           "title": "Fill \"secret_sauce\" getByPlaceholder('Password')",
           "category": "pw:api",
-          "durationMs": 11,
+          "durationMs": 7,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:45.544Z"
+          "startedAt": "2026-12-12T08:57:48.245Z"
         },
         {
           "title": "Click getByRole('button', { name: 'Login' })",
           "category": "pw:api",
-          "durationMs": 47,
+          "durationMs": 76,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:45.557Z"
+          "startedAt": "2026-12-12T08:57:48.253Z"
         },
         {
           "title": "Wait for load state \"load\"",
           "category": "pw:api",
-          "durationMs": 0,
+          "durationMs": 1,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:45.605Z"
+          "startedAt": "2026-12-12T08:57:48.330Z"
         },
         {
           "title": "Expect \"toBeVisible\" locator('.inventory_item').first()",
           "category": "expect",
-          "durationMs": 31,
+          "durationMs": 24,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:45.605Z"
+          "startedAt": "2026-12-12T08:57:48.332Z"
         },
         {
           "title": "Click locator('.inventory_item_name').first()",
           "category": "pw:api",
-          "durationMs": 24,
+          "durationMs": 29,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:45.637Z"
+          "startedAt": "2026-12-12T08:57:48.358Z"
         },
         {
           "title": "Expect \"toBeVisible\" locator('.inventory_details_name')",
           "category": "expect",
-          "durationMs": 105,
+          "durationMs": 8,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:45.662Z"
+          "startedAt": "2026-12-12T08:57:48.387Z"
         },
         {
           "title": "Click getByRole('button', { name: 'Add to cart' })",
           "category": "pw:api",
-          "durationMs": 27,
+          "durationMs": 31,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:45.768Z"
+          "startedAt": "2026-12-12T08:57:48.396Z"
         },
         {
           "title": "Expect \"toHaveText\" locator('.shopping_cart_badge')",
@@ -6723,11 +6723,11 @@
           "screenshots": [
             "spec-doc-data/7feb988159ad0ba9e528.png"
           ],
-          "startedAt": "2026-12-12T08:53:45.796Z"
+          "startedAt": "2026-12-12T08:57:48.428Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:45.367Z",
-      "finishedAt": "2026-12-12T08:53:45.922Z"
+      "startedAt": "2026-12-12T08:57:48.022Z",
+      "finishedAt": "2026-12-12T08:57:48.567Z"
     },
     {
       "id": "e79246489167f4fba3",
@@ -6740,7 +6740,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 564,
+      "durationMs": 647,
       "browser": "chromium",
       "projectName": "chromium",
       "workerIndex": 2,
@@ -6794,34 +6794,34 @@
         {
           "title": "Navigate to \"/\"",
           "category": "pw:api",
-          "durationMs": 79,
+          "durationMs": 86,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:45.970Z"
+          "startedAt": "2026-12-12T08:57:48.619Z"
         },
         {
           "title": "Fill \"standard_user\" getByPlaceholder('Username')",
           "category": "pw:api",
-          "durationMs": 40,
+          "durationMs": 49,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:46.050Z"
+          "startedAt": "2026-12-12T08:57:48.706Z"
         },
         {
           "title": "Fill \"secret_sauce\" getByPlaceholder('Password')",
           "category": "pw:api",
-          "durationMs": 7,
+          "durationMs": 6,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:46.091Z"
+          "startedAt": "2026-12-12T08:57:48.756Z"
         },
         {
           "title": "Click getByRole('button', { name: 'Login' })",
           "category": "pw:api",
-          "durationMs": 31,
+          "durationMs": 34,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:46.099Z"
+          "startedAt": "2026-12-12T08:57:48.763Z"
         },
         {
           "title": "Expect \"toHaveURL\"",
@@ -6829,7 +6829,7 @@
           "durationMs": 1,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:46.131Z"
+          "startedAt": "2026-12-12T08:57:48.798Z"
         },
         {
           "title": "Expect \"toBeVisible\" getByText('Products')",
@@ -6837,15 +6837,15 @@
           "durationMs": 105,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:46.133Z"
+          "startedAt": "2026-12-12T08:57:48.800Z"
         },
         {
           "title": "Screenshot",
           "category": "pw:api",
-          "durationMs": 43,
+          "durationMs": 68,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:46.238Z"
+          "startedAt": "2026-12-12T08:57:48.905Z"
         },
         {
           "title": "Attach \"products-page\"",
@@ -6853,15 +6853,15 @@
           "durationMs": 1,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:46.281Z"
+          "startedAt": "2026-12-12T08:57:48.973Z"
         },
         {
           "title": "Click getByRole('button', { name: 'Add to cart' }).first()",
           "category": "pw:api",
-          "durationMs": 28,
+          "durationMs": 19,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:46.283Z"
+          "startedAt": "2026-12-12T08:57:48.975Z"
         },
         {
           "title": "Expect \"toHaveText\" locator('.shopping_cart_badge')",
@@ -6869,29 +6869,29 @@
           "durationMs": 2,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:46.311Z"
+          "startedAt": "2026-12-12T08:57:48.995Z"
         },
         {
           "title": "Screenshot",
           "category": "pw:api",
-          "durationMs": 53,
+          "durationMs": 58,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:46.313Z"
+          "startedAt": "2026-12-12T08:57:48.998Z"
         },
         {
           "title": "Attach \"cart-badge-visible\"",
           "category": "test.attach",
-          "durationMs": 1,
+          "durationMs": 2,
           "status": "passed",
           "screenshots": [
             "spec-doc-data/c7daf57fb2272de6db44.png"
           ],
-          "startedAt": "2026-12-12T08:53:46.366Z"
+          "startedAt": "2026-12-12T08:57:49.056Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:45.941Z",
-      "finishedAt": "2026-12-12T08:53:46.505Z"
+      "startedAt": "2026-12-12T08:57:48.586Z",
+      "finishedAt": "2026-12-12T08:57:49.233Z"
     },
     {
       "id": "d90e8a065ec4ed2162",
@@ -6904,7 +6904,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 456,
+      "durationMs": 494,
       "browser": "chromium",
       "projectName": "chromium",
       "workerIndex": 2,
@@ -6948,34 +6948,34 @@
         {
           "title": "Navigate to \"/\"",
           "category": "pw:api",
-          "durationMs": 73,
+          "durationMs": 91,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:46.545Z"
+          "startedAt": "2026-12-12T08:57:49.275Z"
         },
         {
           "title": "Fill \"standard_user\" getByPlaceholder('Username')",
           "category": "pw:api",
-          "durationMs": 40,
+          "durationMs": 49,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:46.619Z"
+          "startedAt": "2026-12-12T08:57:49.367Z"
         },
         {
           "title": "Fill \"secret_sauce\" getByPlaceholder('Password')",
           "category": "pw:api",
-          "durationMs": 6,
+          "durationMs": 8,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:46.661Z"
+          "startedAt": "2026-12-12T08:57:49.417Z"
         },
         {
           "title": "Click getByRole('button', { name: 'Login' })",
           "category": "pw:api",
-          "durationMs": 44,
+          "durationMs": 38,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:46.668Z"
+          "startedAt": "2026-12-12T08:57:49.426Z"
         },
         {
           "title": "Expect \"toHaveURL\"",
@@ -6983,45 +6983,45 @@
           "durationMs": 2,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:46.713Z"
+          "startedAt": "2026-12-12T08:57:49.464Z"
         },
         {
           "title": "Click getByRole('button', { name: 'Add to cart' }).first()",
           "category": "pw:api",
-          "durationMs": 67,
+          "durationMs": 63,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:46.715Z"
+          "startedAt": "2026-12-12T08:57:49.466Z"
         },
         {
           "title": "Expect \"toHaveText\" locator('.shopping_cart_badge')",
           "category": "expect",
-          "durationMs": 4,
+          "durationMs": 3,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:46.783Z"
+          "startedAt": "2026-12-12T08:57:49.530Z"
         },
         {
           "title": "Click getByRole('button', { name: 'Remove' }).first()",
           "category": "pw:api",
-          "durationMs": 41,
+          "durationMs": 27,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:46.787Z"
+          "startedAt": "2026-12-12T08:57:49.534Z"
         },
         {
           "title": "Expect \"not toBeVisible\" locator('.shopping_cart_badge')",
           "category": "expect",
-          "durationMs": 1,
+          "durationMs": 2,
           "status": "passed",
           "screenshots": [
             "spec-doc-data/9b5755e2541b530990f6.png"
           ],
-          "startedAt": "2026-12-12T08:53:46.829Z"
+          "startedAt": "2026-12-12T08:57:49.562Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:46.519Z",
-      "finishedAt": "2026-12-12T08:53:46.975Z"
+      "startedAt": "2026-12-12T08:57:49.243Z",
+      "finishedAt": "2026-12-12T08:57:49.737Z"
     },
     {
       "id": "35bab596ed092a9293",
@@ -7034,7 +7034,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 431,
+      "durationMs": 478,
       "browser": "chromium",
       "projectName": "chromium",
       "workerIndex": 2,
@@ -7078,34 +7078,34 @@
         {
           "title": "Navigate to \"/\"",
           "category": "pw:api",
-          "durationMs": 73,
+          "durationMs": 93,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:47.008Z"
+          "startedAt": "2026-12-12T08:57:49.780Z"
         },
         {
           "title": "Fill \"standard_user\" getByPlaceholder('Username')",
           "category": "pw:api",
-          "durationMs": 34,
+          "durationMs": 49,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:47.082Z"
+          "startedAt": "2026-12-12T08:57:49.874Z"
         },
         {
           "title": "Fill \"secret_sauce\" getByPlaceholder('Password')",
           "category": "pw:api",
-          "durationMs": 5,
+          "durationMs": 7,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:47.117Z"
+          "startedAt": "2026-12-12T08:57:49.924Z"
         },
         {
           "title": "Click getByRole('button', { name: 'Login' })",
           "category": "pw:api",
-          "durationMs": 40,
+          "durationMs": 33,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:47.123Z"
+          "startedAt": "2026-12-12T08:57:49.931Z"
         },
         {
           "title": "Expect \"toHaveURL\"",
@@ -7113,37 +7113,37 @@
           "durationMs": 2,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:47.163Z"
+          "startedAt": "2026-12-12T08:57:49.964Z"
         },
         {
           "title": "Select option locator('.product_sort_container')",
           "category": "pw:api",
-          "durationMs": 60,
+          "durationMs": 49,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:47.166Z"
+          "startedAt": "2026-12-12T08:57:49.967Z"
         },
         {
           "title": "Evaluate locator('.inventory_item_price')",
           "category": "pw:api",
-          "durationMs": 19,
+          "durationMs": 24,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:47.227Z"
+          "startedAt": "2026-12-12T08:57:50.017Z"
         },
         {
           "title": "Expect \"toBeLessThanOrEqual\"",
           "category": "expect",
-          "durationMs": 1,
+          "durationMs": 0,
           "status": "passed",
           "screenshots": [
             "spec-doc-data/83c9fcfd03bb225b2440.png"
           ],
-          "startedAt": "2026-12-12T08:53:47.246Z"
+          "startedAt": "2026-12-12T08:57:50.042Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:46.984Z",
-      "finishedAt": "2026-12-12T08:53:47.415Z"
+      "startedAt": "2026-12-12T08:57:49.747Z",
+      "finishedAt": "2026-12-12T08:57:50.225Z"
     },
     {
       "id": "c228c04c9c2a38eb08",
@@ -7156,7 +7156,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 308,
+      "durationMs": 381,
       "browser": "chromium",
       "projectName": "chromium",
       "workerIndex": 2,
@@ -7200,48 +7200,48 @@
         {
           "title": "Navigate to \"/\"",
           "category": "pw:api",
-          "durationMs": 80,
+          "durationMs": 90,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:47.451Z"
+          "startedAt": "2026-12-12T08:57:50.292Z"
         },
         {
           "title": "Fill \"locked_out_user\" getByPlaceholder('Username')",
           "category": "pw:api",
-          "durationMs": 39,
+          "durationMs": 44,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:47.532Z"
+          "startedAt": "2026-12-12T08:57:50.383Z"
         },
         {
           "title": "Fill \"secret_sauce\" getByPlaceholder('Password')",
           "category": "pw:api",
-          "durationMs": 6,
+          "durationMs": 5,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:47.571Z"
+          "startedAt": "2026-12-12T08:57:50.428Z"
         },
         {
           "title": "Click getByRole('button', { name: 'Login' })",
           "category": "pw:api",
-          "durationMs": 39,
+          "durationMs": 52,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:47.578Z"
+          "startedAt": "2026-12-12T08:57:50.434Z"
         },
         {
           "title": "Expect \"toContainText\" locator('h3[data-test=\"error\"]')",
           "category": "expect",
-          "durationMs": 3,
+          "durationMs": 4,
           "status": "passed",
           "screenshots": [
             "spec-doc-data/2795bb42841ead716be8.png"
           ],
-          "startedAt": "2026-12-12T08:53:47.618Z"
+          "startedAt": "2026-12-12T08:57:50.487Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:47.423Z",
-      "finishedAt": "2026-12-12T08:53:47.731Z"
+      "startedAt": "2026-12-12T08:57:50.236Z",
+      "finishedAt": "2026-12-12T08:57:50.617Z"
     },
     {
       "id": "e188c6b2cdcddd200d",
@@ -7254,7 +7254,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 3393,
+      "durationMs": 3455,
       "browser": "chromium",
       "projectName": "chromium",
       "workerIndex": 3,
@@ -7346,25 +7346,25 @@
         {
           "title": "Navigate to \"/\"",
           "category": "pw:api",
-          "durationMs": 104,
+          "durationMs": 115,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:45.452Z"
+          "startedAt": "2026-12-12T08:57:48.148Z"
         },
         {
           "title": "Expect \"toBeVisible\" locator('#this-element-does-not-exist')",
           "category": "expect",
-          "durationMs": 3002,
+          "durationMs": 3003,
           "status": "failed",
           "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: locator('#this-element-does-not-exist')\nExpected: visible\nTimeout: 3000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" with timeout 3000ms\n  - waiting for locator('#this-element-does-not-exist')\n",
           "screenshots": [
             "spec-doc-data/415e58f43c16aa6216a6.png"
           ],
-          "startedAt": "2026-12-12T08:53:45.557Z"
+          "startedAt": "2026-12-12T08:57:48.264Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:45.416Z",
-      "finishedAt": "2026-12-12T08:53:48.809Z"
+      "startedAt": "2026-12-12T08:57:48.113Z",
+      "finishedAt": "2026-12-12T08:57:51.568Z"
     },
     {
       "id": "c419f0672bff1ecbb1",
@@ -7377,7 +7377,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 381,
+      "durationMs": 420,
       "browser": "chromium",
       "projectName": "chromium",
       "workerIndex": 3,
@@ -7422,34 +7422,34 @@
         {
           "title": "Navigate to \"/\"",
           "category": "pw:api",
-          "durationMs": 73,
+          "durationMs": 90,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:48.853Z"
+          "startedAt": "2026-12-12T08:57:51.619Z"
         },
         {
           "title": "Fill \"standard_user\" getByPlaceholder('Username')",
           "category": "pw:api",
-          "durationMs": 35,
+          "durationMs": 44,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:48.927Z"
+          "startedAt": "2026-12-12T08:57:51.710Z"
         },
         {
           "title": "Fill \"secret_sauce\" getByPlaceholder('Password')",
           "category": "pw:api",
-          "durationMs": 7,
+          "durationMs": 10,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:48.963Z"
+          "startedAt": "2026-12-12T08:57:51.755Z"
         },
         {
           "title": "Click getByRole('button', { name: 'Login' })",
           "category": "pw:api",
-          "durationMs": 44,
+          "durationMs": 32,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:48.970Z"
+          "startedAt": "2026-12-12T08:57:51.765Z"
         },
         {
           "title": "Expect \"toHaveURL\"",
@@ -7457,15 +7457,15 @@
           "durationMs": 2,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:49.014Z"
+          "startedAt": "2026-12-12T08:57:51.798Z"
         },
         {
           "title": "Click locator('.shopping_cart_link')",
           "category": "pw:api",
-          "durationMs": 61,
+          "durationMs": 68,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:49.016Z"
+          "startedAt": "2026-12-12T08:57:51.800Z"
         },
         {
           "title": "Expect \"toHaveURL\"",
@@ -7475,11 +7475,11 @@
           "screenshots": [
             "spec-doc-data/1ff1387b88a72b1c156e.png"
           ],
-          "startedAt": "2026-12-12T08:53:49.077Z"
+          "startedAt": "2026-12-12T08:57:51.869Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:48.828Z",
-      "finishedAt": "2026-12-12T08:53:49.209Z",
+      "startedAt": "2026-12-12T08:57:51.589Z",
+      "finishedAt": "2026-12-12T08:57:52.009Z",
       "healingEvent": {
         "outcome": "auto-healed",
         "reason": "page.locator('.shopping_cart_link') was stale after app update. Healer matched page.getByRole('link', { name: /cart/i }) with 94% confidence. Patched automatically."
@@ -7496,7 +7496,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 131,
+      "durationMs": 148,
       "browser": "chromium",
       "projectName": "chromium",
       "workerIndex": 3,
@@ -7532,8 +7532,8 @@
       "scenarioDescription": "Verifies that the Proceed to Checkout button is visible on the cart page",
       "consoleLogs": [],
       "steps": [],
-      "startedAt": "2026-12-12T08:53:49.217Z",
-      "finishedAt": "2026-12-12T08:53:49.348Z",
+      "startedAt": "2026-12-12T08:57:52.019Z",
+      "finishedAt": "2026-12-12T08:57:52.167Z",
       "healingEvent": {
         "outcome": "skipped-app-broken",
         "reason": "page.getByRole('button', { name: 'Proceed to Checkout' }) — element not found after redesign. Healer could not match with sufficient confidence. Skipped for manual review."
@@ -7550,7 +7550,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 5602,
+      "durationMs": 5738,
       "browser": "chromium",
       "projectName": "chromium",
       "workerIndex": 2,
@@ -7642,34 +7642,34 @@
         {
           "title": "Navigate to \"/\"",
           "category": "pw:api",
-          "durationMs": 74,
+          "durationMs": 112,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:47.767Z"
+          "startedAt": "2026-12-12T08:57:50.660Z"
         },
         {
           "title": "Fill \"standard_user\" getByPlaceholder('Username')",
           "category": "pw:api",
-          "durationMs": 55,
+          "durationMs": 48,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:47.842Z"
+          "startedAt": "2026-12-12T08:57:50.773Z"
         },
         {
           "title": "Fill \"secret_sauce\" getByPlaceholder('Password')",
           "category": "pw:api",
-          "durationMs": 7,
+          "durationMs": 6,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:47.897Z"
+          "startedAt": "2026-12-12T08:57:50.822Z"
         },
         {
           "title": "Click getByRole('button', { name: 'Login' })",
           "category": "pw:api",
-          "durationMs": 42,
+          "durationMs": 35,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T08:53:47.904Z"
+          "startedAt": "2026-12-12T08:57:50.829Z"
         },
         {
           "title": "Expect \"toBeVisible\" getByRole('heading', { name: 'Non Existing Header' })",
@@ -7680,11 +7680,11 @@
           "screenshots": [
             "spec-doc-data/bd11db7f7146605475f3.png"
           ],
-          "startedAt": "2026-12-12T08:53:47.947Z"
+          "startedAt": "2026-12-12T08:57:50.864Z"
         }
       ],
-      "startedAt": "2026-12-12T08:53:47.742Z",
-      "finishedAt": "2026-12-12T08:53:53.344Z"
+      "startedAt": "2026-12-12T08:57:50.628Z",
+      "finishedAt": "2026-12-12T08:57:56.366Z"
     },
     {
       "id": "1ccb9a952719",
@@ -8486,7 +8486,7 @@
       "testName": "Shopping Cart › Cart persists items after page refresh",
       "file": "tests/manual-results.md",
       "summary": "AI analysis unavailable for this test.",
-      "likelyRootCause": "Anthropic request failed (400): {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"`temperature` is deprecated for this model.\"},\"request_id\":\"req_011ChwYqNwKp9AfFs43QtaG1\"}",
+      "likelyRootCause": "Anthropic request failed (400): {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"`temperature` is deprecated for this model.\"},\"request_id\":\"req_011ChwZ9J3tVnE4MAahxJ92g\"}",
       "confidence": 0,
       "suggestedRemediation": "Inspect test logs and rerun with trace enabled.",
       "issueCategory": "unknown",
@@ -8499,7 +8499,7 @@
       "testName": "Authentication › Login error clears when user starts retyping",
       "file": "tests/manual-results.md",
       "summary": "AI analysis unavailable for this test.",
-      "likelyRootCause": "Anthropic request failed (400): {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"`temperature` is deprecated for this model.\"},\"request_id\":\"req_011ChwYqPZmkeimcy52MpUmS\"}",
+      "likelyRootCause": "Anthropic request failed (400): {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"`temperature` is deprecated for this model.\"},\"request_id\":\"req_011ChwZ9Jbsn9hfejRrgV4C9\"}",
       "confidence": 0,
       "suggestedRemediation": "Inspect test logs and rerun with trace enabled.",
       "issueCategory": "unknown",
@@ -8512,7 +8512,7 @@
       "testName": "Product Detail › Checkout cancel on step 2 returns to inventory",
       "file": "tests/manual-results.md",
       "summary": "AI analysis unavailable for this test.",
-      "likelyRootCause": "Anthropic request failed (400): {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"`temperature` is deprecated for this model.\"},\"request_id\":\"req_011ChwYqPyaY2BvifmBzZa3n\"}",
+      "likelyRootCause": "Anthropic request failed (400): {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"`temperature` is deprecated for this model.\"},\"request_id\":\"req_011ChwZ9K2vVeqx2AkJKr5FE\"}",
       "confidence": 0,
       "suggestedRemediation": "Inspect test logs and rerun with trace enabled.",
       "issueCategory": "unknown",
@@ -8617,9 +8617,9 @@
     "tests/ui/saucedemo.spec.js::user can remove item from cart @smoke": 0,
     "tests/ui/saucedemo.spec.js::user can sort products by price @regression": 0,
     "tests/ui/saucedemo.spec.js::locked out user sees expected error @smoke @auth": 0,
-    "tests/ui/dedup-demo.spec.js::broken selector always fails — dedup demo @regression": 50,
+    "tests/ui/dedup-demo.spec.js::broken selector always fails — dedup demo @regression": 33,
     "tests/ui/saucedemo.spec.js::cart icon navigates to cart page (auto-healed) @smoke @critical": 0,
-    "tests/ui/saucedemo.spec.js::intentional failure for AI analysis demo @regression": 50,
+    "tests/ui/saucedemo.spec.js::intentional failure for AI analysis demo @regression": 33,
     "tests/manual-results.md::Standard user can view the product catalogue": 0,
     "tests/manual-results.md::Product images load correctly on inventory page": 0,
     "tests/manual-results.md::Cart persists items after page refresh": 0,
