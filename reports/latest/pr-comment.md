@@ -1,5 +1,5 @@
-## 🎭 Test Report · Run #112
-commit `14a15720`
+## 🎭 Test Report · Run #116
+commit `bc8b6281`
 
 | | Result |
 |---|---|
@@ -7,7 +7,7 @@ commit `14a15720`
 | ❌ Failed | 5 |
 | ⏭️ Skipped | 2 |
 | 📊 Total | 79 |
-| ⏱️ Duration | 22s |
+| ⏱️ Duration | 21s |
 
 ### ❌ Failed Tests
 - ❌ `chromium › ui/dedup-demo.spec.js › Dedup Demo › broken selector always fails — dedup demo @regression` — *Error: expect(locator).toBeVisible() failed*
@@ -16,6 +16,6 @@ commit `14a15720`
 - ❌ `Authentication › Login error clears when user starts retyping` — *Error message persists even after the user clears the username field — no auto-dismiss*
 - ❌ `Product Detail › Checkout cancel on step 2 returns to inventory` — *Cancel on step 2 navigates to /cart.html instead of /inventory.html — unexpected destination*
 
-> 🤖 **AI Analysis** (5 failures analysed) (97% confidence): The test 'broken selector always fails — dedup demo' intentionally uses a non-existent CSS selector '#this-element-does-not-exist' and asserts it is visible, causing a guaranteed failure. The locator  [View full analysis →](https://pnakhat.github.io/playwright-spec-doc-reporter/reports/latest/)
+> 🤖 **AI Analysis** (5 failures analysed) (0% confidence): AI analysis unavailable for this test. [View full analysis →](https://pnakhat.github.io/playwright-spec-doc-reporter/reports/latest/)
 
 [📊 Full Report →](https://pnakhat.github.io/playwright-spec-doc-reporter/reports/latest/)
