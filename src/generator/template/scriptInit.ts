@@ -47,7 +47,8 @@ export function getScriptInit(): string {
   (function initTheme() {
     var html = document.documentElement;
     var btn = document.getElementById('btnThemeToggle');
-    var THEMES = ['dark-glossy', 'dark', 'light'];
+    // 'dark' looks the same as 'dark-glossy'; it stays valid in config but the toggle skips it.
+    var THEMES = ['dark-glossy', 'light'];
     var ICONS  = { 'dark-glossy': '\\u2728', 'dark': '\\u{1F319}', 'light': '\\u2600\\uFE0F' };
     var stored = localStorage.getItem('glossy-theme');
     if (stored && THEMES.indexOf(stored) >= 0) html.setAttribute('data-theme', stored);

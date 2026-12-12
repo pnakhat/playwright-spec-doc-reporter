@@ -33,8 +33,6 @@ test.describe("Topbar", () => {
 
     await expect(html).toHaveAttribute("data-theme", "dark-glossy");
     await btn.click();
-    await expect(html).toHaveAttribute("data-theme", "dark");
-    await btn.click();
     await expect(html).toHaveAttribute("data-theme", "light");
     await btn.click();
     await expect(html).toHaveAttribute("data-theme", "dark-glossy");
