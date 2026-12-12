@@ -73,7 +73,8 @@ jobs:
   # ─── JS ES6 example — UI tests (no AI key needed) ───────────────────────────
   example-js-ui:
     name: JS ES6 Demo — UI Tests (SauceDemo)
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest is 26.04, where Playwright 1.58 (examples lock) cannot install Chromium.
+    runs-on: ubuntu-24.04
     needs: unit-tests
     permissions:
       pull-requests: write
@@ -170,7 +171,8 @@ jobs:
   # ─── E2E report UI tests ─────────────────────────────────────────────────────
   e2e-report-tests:
     name: E2E Report UI Tests
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest is 26.04, where Playwright 1.58 (examples lock) cannot install Chromium.
+    runs-on: ubuntu-24.04
     needs: example-js-ui
     steps:
       - uses: actions/checkout@v4
