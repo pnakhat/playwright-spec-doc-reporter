@@ -97,6 +97,8 @@ The full option list is in the [configuration reference](https://github.com/pnak
 | `index.html` | The interactive report |
 | `results.json` | Normalized results for scripts and dashboards |
 | `ctrf.json` | Results in [CTRF](https://ctrf.io) format |
+| `junit.xml` | JUnit XML for CI and test managers; tests tagged `@PROJ-123` carry an Xray `requirements` property |
+| `spec-doc-data/` | Copies of screenshots, videos and traces, so the folder works on its own |
 | `spec-doc-history.json` | Run history for trend charts (keep it between CI runs) |
 | `healing.json` | Playwright Healer changes found in `git diff` |
 | `pr-comment.md` | PR comment Markdown (when `prComment.enabled`) |

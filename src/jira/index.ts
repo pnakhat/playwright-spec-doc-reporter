@@ -73,7 +73,7 @@ function resolveRunMeta(): JiraRunMeta {
 }
 
 /** Extract Jira issue keys from a test's tags array. */
-function extractIssueKeys(tags: string[]): string[] {
+export function extractIssueKeys(tags: string[]): string[] {
   const keys: string[] = [];
   for (const tag of tags) {
     const m = tag.match(ISSUE_KEY_RE);

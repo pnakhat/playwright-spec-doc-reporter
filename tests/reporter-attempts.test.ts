@@ -2,7 +2,8 @@ import { describe, it, expect, beforeEach } from "vitest";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import type { TestCase, TestResult } from "@playwright/test/reporter";
+import vm from "node:vm";
+import type { FullResult, TestCase, TestResult } from "@playwright/test/reporter";
 import { GlossyPlaywrightReporter } from "../src/reporter/glossyReporter.js";
 import type { NormalizedTestResult } from "../src/types/index.js";
 
@@ -87,5 +88,19 @@ describe("reporter: retries, test.fail() and attachments", () => {
       expect(fs.existsSync(path.join(outputDir, shot))).toBe(true);
     }
     expect(fs.readFileSync(path.join(outputDir, entry.artifacts.screenshots[0]), "utf8")).toBe("png-0");
+  });
+
+  it("writes an index.html whose scripts compile, plus junit.xml, with secrets masked", async () => {
+    const result = fakeResult("failed", 0);
+    (result as unknown as { stdout: string[] }).stdout = ["token=supersecretvalue\n"];
+    reporter.onTestEnd(fakeTest("leaky"), result);
+    await reporter.onEnd({ status: "failed" } as FullResult);
+
+    const html = fs.readFileSync(path.join(outputDir, "index.html"), "utf8");
+    const scripts = [...html.matchAll(/<script(?![^>]*\b(?:src|type)=)[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+    expect(scripts.length).toBeGreaterThan(0);
+    for (const code of scripts) expect(() => new vm.Script(code)).not.toThrow();
+    expect(html).not.toContain("supersecretvalue");
+    expect(fs.readFileSync(path.join(outputDir, "junit.xml"), "utf8")).toContain('<failure message="boom on try 0"');
   });
 });

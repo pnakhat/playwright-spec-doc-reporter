@@ -22,6 +22,21 @@ type GlossyReporterConfig = { // import type { GlossyReporterConfig } from "play
   /** Write ctrf.json (https://ctrf.io). Default: true */
   ctrf?: boolean;
 
+  /** Write junit.xml (CI, Xray, Zephyr, TestRail). Default: true */
+  junit?: boolean;
+
+  /**
+   * Mask secrets in errors, code snippets, steps, console output and API traffic
+   * before anything is written or sent to AI/Jira: Bearer/Basic values, JWTs,
+   * OpenAI/Anthropic/GitHub/AWS/Slack/Google keys, passwords in URLs, key=value
+   * secrets, auth headers, and the values of env vars named like *TOKEN*,
+   * *SECRET*, *PASSWORD*, *API_KEY*. Default: true
+   */
+  redact?: boolean;
+
+  /** Extra patterns to mask, e.g. [/ACME-[0-9]{6}/]. */
+  redactPatterns?: RegExp[];
+
   /** Append a summary to $GITHUB_STEP_SUMMARY when set. Default: true */
   githubSummary?: boolean;
 
@@ -34,7 +49,7 @@ type GlossyReporterConfig = { // import type { GlossyReporterConfig } from "play
     baseURL?: string;
     maxTokens?: number;
     rateLimitPerMinute?: number;
-    maxFailuresToAnalyze?: number;
+    maxFailuresToAnalyze?: number; // default 10
     customPrompt?: string;
   };
 

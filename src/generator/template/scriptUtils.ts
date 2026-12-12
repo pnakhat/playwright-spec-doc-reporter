@@ -295,14 +295,50 @@ export function getScriptUtils(): string {
   function sortByDurationDesc(arr) { return arr.slice().sort((a, b) => (b.durationMs || 0) - (a.durationMs || 0)); }
 
   function copyToClipboard(text, btn) {
+    var label = btn.getAttribute('data-label') || btn.textContent;
+    btn.setAttribute('data-label', label);
     navigator.clipboard.writeText(text).then(function() {
       btn.textContent = 'Copied!'; btn.classList.add('copied');
-      setTimeout(function() { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1800);
+      setTimeout(function() { btn.textContent = label; btn.classList.remove('copied'); }, 1800);
     }).catch(function() {
-      btn.textContent = 'Failed'; setTimeout(function() { btn.textContent = 'Copy'; }, 1500);
+      btn.textContent = 'Failed'; setTimeout(function() { btn.textContent = label; }, 1500);
     });
   }
   window.copyToClipboard = copyToClipboard;
+
+  // A self-contained prompt for any AI chat: no API key needed, nothing leaves the page until the user pastes it.
+  window.copyFailurePrompt = function(id, btn) {
+    var t = tests.find(function(x) { return x.id === id; });
+    if (!t) return;
+    var parts = [
+      'My Playwright test fails. Explain the most likely root cause and the fix (test code or app), with code.',
+      '',
+      'Test: ' + t.fullName.split(' \\u203a ').filter(function(x) { return x.trim(); }).join(' \\u203a '),
+      'File: ' + t.file + (t.errorSnippet ? ':' + t.errorSnippet.line : '') + (t.projectName ? '  (project: ' + t.projectName + ')' : ''),
+      '',
+      'Error:',
+      '\\x60\\x60\\x60',
+      (t.errorMessage || '').trim(),
+      '\\x60\\x60\\x60'
+    ];
+    if (t.errorSnippet && t.errorSnippet.lines) {
+      parts.push('', 'Code (line ' + t.errorSnippet.line + ' failed):', '\\x60\\x60\\x60ts');
+      t.errorSnippet.lines.forEach(function(l) { parts.push((l.isError ? '> ' : '  ') + l.num + ' | ' + l.text); });
+      parts.push('\\x60\\x60\\x60');
+    }
+    var steps = (t.steps || []).filter(function(s) { return s.category === 'test.step' || s.category === 'expect' || s.status === 'failed'; }).slice(-15);
+    if (steps.length) {
+      parts.push('', 'Last steps:');
+      steps.forEach(function(s) { parts.push('- ' + (s.status === 'failed' ? '[FAILED] ' : '') + s.title); });
+    }
+    if (t.attempts && t.attempts.length) {
+      parts.push('', 'Earlier attempts:');
+      t.attempts.forEach(function(a) { parts.push('- attempt ' + (a.retry + 1) + ': ' + a.status + (a.errorMessage ? ' \\u2014 ' + a.errorMessage : '')); });
+    }
+    var logs = (t.consoleLogs || []).map(function(l) { return l.message; }).join('').trim();
+    if (logs) parts.push('', 'Console output (last lines):', '\\x60\\x60\\x60', logs.split('\\n').slice(-20).join('\\n'), '\\x60\\x60\\x60');
+    copyToClipboard(parts.join('\\n'), btn);
+  };
 
   function countAllScreenshots() {
     var count = 0;

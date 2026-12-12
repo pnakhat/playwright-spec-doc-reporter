@@ -18,6 +18,8 @@ import { generateReport } from "../generator/reportGenerator.js";
 import { createHealingPayloads } from "../healing/payload.js";
 import { writePrComment, writeGithubSummary } from "../prComment/generator.js";
 import { buildCtrfReport } from "../ctrf.js";
+import { buildJUnitXml } from "../junit.js";
+import { createRedactor, type Redactor } from "../redact.js";
 import { postJiraTestResults, createJiraBugs } from "../jira/index.js";
 import { generateAutofixPR } from "../autofix/prGenerator.js";
 import { parseManualResults } from "../manual/parser.js";
@@ -29,7 +31,7 @@ import { TraceabilityIndex } from "../traceability/TraceabilityIndex.js";
 import { parseDiff, type HealingDiff } from "../healing/diffParser.js";
 import { detectHealingEvent } from "../healing/healingDetector.js";
 import { HealingIndex } from "../healing/HealingIndex.js";
-import { writeJson } from "../utils/fs.js";
+import { writeJson, writeText } from "../utils/fs.js";
 import { extractCucumberMeta, parseGherkinStepTitle, gherkinStepCategory } from "../cucumber/cucumberDetector.js";
 import { enrichBddTest } from "../cucumber/bddEnricher.js";
 import { parseCucumberJsonReports } from "../cucumber/adapter.js";
@@ -259,6 +261,8 @@ export class GlossyPlaywrightReporter implements Reporter {
   private diffIndex: Map<string, HealingDiff> = new Map();
   private healingIndex: HealingIndex = new HealingIndex();
 
+  private readonly redact?: Redactor;
+
   constructor(config: GlossyReporterConfig = {}) {
     this.config = {
       ...defaultConfig,
@@ -267,6 +271,7 @@ export class GlossyPlaywrightReporter implements Reporter {
       healing: config.healing,
       providerFactory: config.providerFactory
     };
+    this.redact = this.config.redact === false ? undefined : createRedactor(this.config.redactPatterns);
   }
 
   onBegin(config: FullConfig, suite: Suite): void {
@@ -430,6 +435,10 @@ export class GlossyPlaywrightReporter implements Reporter {
         normalized.artifacts[kind] = [...previous.artifacts[kind], ...normalized.artifacts[kind]];
       }
     }
+    if (this.redact) {
+      const { errorMessage, stackTrace, errorSnippet, steps, consoleLogs, apiEntries, attempts } = normalized;
+      Object.assign(normalized, this.redact({ errorMessage, stackTrace, errorSnippet, steps, consoleLogs, apiEntries, attempts }));
+    }
     this.tests.set(normalized.id, normalized);
   }
 
@@ -488,7 +497,7 @@ export class GlossyPlaywrightReporter implements Reporter {
 
     let analyses: AIAnalysisResult[] = [];
     if (this.config.ai?.enabled) {
-      const slice = failedTests.slice(0, this.config.ai.maxFailuresToAnalyze ?? failedTests.length);
+      const slice = failedTests.slice(0, this.config.ai.maxFailuresToAnalyze ?? 10);
       analyses = await analyzeFailures(slice, this.config.ai, this.config.providerFactory);
     }
 
@@ -552,6 +561,9 @@ export class GlossyPlaywrightReporter implements Reporter {
         `${outputDir}/ctrf.json`,
         buildCtrfReport(finalizedTests, { startedAt: this.runStartedAt, finishedAt: this.runFinishedAt })
       );
+    }
+    if (this.config.junit !== false) {
+      await writeText(`${outputDir}/junit.xml`, buildJUnitXml(finalizedTests, report.title, this.runStartedAt));
     }
     await postJiraTestResults(finalizedTests, this.config);
 

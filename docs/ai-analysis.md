@@ -4,7 +4,9 @@ Root-cause analysis for failed tests using OpenAI, Anthropic, Azure or your own 
 
 ![AI failure analysis](screenshots/ai-insights.png)
 
-With `ai.enabled: true`, the reporter sends each failure (test name, error, stack trace, DOM snippet and failed locator) to your AI provider. Screenshots and traces are referenced by path only; the images are not sent. Results appear inline next to each failing test and summarised on the **AI Insights** tab.
+With `ai.enabled: true`, the reporter sends each failure (test name, error, stack trace, DOM snippet and failed locator) to your AI provider. Screenshots and traces are referenced by path only; the images are not sent. Results appear inline next to each failing test and summarised on the **AI Insights** tab. At most `maxFailuresToAnalyze` failures (default 10) are sent per run, and secrets are masked first (see `redact` in [configuration](configuration.md)).
+
+**No API key?** Every failure in the report has a **Copy prompt for AI** button. It copies the test, error, failing code, last steps, earlier attempts and console output as one prompt, ready to paste into ChatGPT, Claude or Copilot. Nothing is sent anywhere until you paste it.
 
 ## OpenAI
 
