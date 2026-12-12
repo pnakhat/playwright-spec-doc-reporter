@@ -12,13 +12,19 @@ export function getStyles(): string {
       --text: #eef0f8;
       --text1: #d8dcee;
       --text2: #9299b4;
-      --text3: #636b84;
+      --text3: #8a91aa;
+      --pass-text: #34d399;
+      --fail-text: #ff6b6b;
+      --skip-text: #8b8ff7;
+      --flaky-text: #f4a20a;
+      --on-accent: #0c0f17;
+      --err-text: #fca5a5;
       --pass: #0fba81;
       --fail: #f04040;
       --skip: #5b5ff0;
       --flaky: #f4a20a;
       --accent: #b0b8ff;
-      --accent2: #7f87f7;
+      --accent2: #5b5ff0;
       --accent-glow: rgba(127,135,247,0.24);
       --radius: 16px;
       --radius-sm: 11px;
@@ -67,7 +73,7 @@ export function getStyles(): string {
     }
     .topbar-brand { display: flex; align-items: center; gap: 11px; }
     .topbar-brand-text { display: flex; flex-direction: column; gap: 1px; }
-    .topbar-brand-text #brand-title { font-weight: 800; font-size: 0.92rem; letter-spacing: -0.025em; line-height: 1.2; }
+    .topbar-brand-text #brand-title { margin: 0; font-weight: 800; font-size: 0.92rem; letter-spacing: -0.025em; line-height: 1.2; }
     .topbar-brand-subtitle { font-size: 0.67rem; color: var(--text3); font-weight: 500; letter-spacing: 0.01em; line-height: 1; }
     .topbar-logo {
       width: 32px; height: 32px;
@@ -113,11 +119,11 @@ export function getStyles(): string {
     }
     @keyframes bannerSlideDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
     .failure-banner.visible { display: flex; }
-    .failure-banner-msg { color: #fca5a5; display: flex; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 600; }
+    .failure-banner-msg { color: var(--err-text); display: flex; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 600; }
     .failure-banner-btn {
       display: inline-flex; align-items: center; gap: 4px;
       padding: 4px 13px; border-radius: 999px;
-      background: rgba(240,64,64,0.16); color: #fca5a5;
+      background: rgba(240,64,64,0.16); color: var(--err-text);
       border: 1px solid rgba(240,64,64,0.28);
       font-size: 0.73rem; font-weight: 700; cursor: pointer;
       transition: all var(--ease); font-family: var(--font);
@@ -158,6 +164,11 @@ export function getStyles(): string {
       pointer-events: none;
     }
     .hero-left { position: relative; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
     .hero-title {
       font-size: 1.9rem; font-weight: 900; letter-spacing: -0.045em; line-height: 1.12;
       background: linear-gradient(135deg, #eceff8 15%, #9da8ff 65%, #818cf8 100%);
@@ -333,18 +344,18 @@ export function getStyles(): string {
     .filter-btn.active { background: var(--accent2); color: #fff; border-color: transparent; box-shadow: 0 2px 8px rgba(127,135,247,0.3); }
 
     /* Status filter — solid colored by default, brighter when active */
-    .filter-btn-pass { background: var(--pass); color: #fff; border-color: transparent; opacity: 0.7; }
-    .filter-btn-pass:hover { opacity: 1; background: var(--pass); color: #fff; box-shadow: 0 2px 10px rgba(15,186,129,0.4); }
-    .filter-btn-pass.active { background: var(--pass); color: #fff; border-color: transparent; opacity: 1; box-shadow: 0 2px 10px rgba(15,186,129,0.5); }
-    .filter-btn-fail { background: var(--fail); color: #fff; border-color: transparent; opacity: 0.7; }
-    .filter-btn-fail:hover { opacity: 1; background: var(--fail); color: #fff; box-shadow: 0 2px 10px rgba(240,64,64,0.4); }
-    .filter-btn-fail.active { background: var(--fail); color: #fff; border-color: transparent; opacity: 1; box-shadow: 0 2px 10px rgba(240,64,64,0.5); }
-    .filter-btn-skip { background: var(--skip); color: #fff; border-color: transparent; opacity: 0.7; }
-    .filter-btn-skip:hover { opacity: 1; background: var(--skip); color: #fff; box-shadow: 0 2px 10px rgba(91,95,240,0.4); }
-    .filter-btn-skip.active { background: var(--skip); color: #fff; border-color: transparent; opacity: 1; box-shadow: 0 2px 10px rgba(91,95,240,0.5); }
-    .filter-btn-flaky { background: var(--flaky); color: #fff; border-color: transparent; opacity: 0.7; }
-    .filter-btn-flaky:hover { opacity: 1; background: var(--flaky); color: #fff; box-shadow: 0 2px 10px rgba(244,162,10,0.4); }
-    .filter-btn-flaky.active { background: var(--flaky); color: #fff; border-color: transparent; opacity: 1; box-shadow: 0 2px 10px rgba(244,162,10,0.5); }
+    .filter-btn-pass { background: color-mix(in srgb, var(--pass) 14%, var(--bg3)); color: var(--pass-text); border-color: color-mix(in srgb, var(--pass) 35%, transparent); }
+    .filter-btn-pass:hover { background: color-mix(in srgb, var(--pass) 24%, var(--bg3)); color: var(--pass-text); }
+    .filter-btn-pass.active { background: var(--pass); color: var(--on-accent); border-color: transparent; }
+    .filter-btn-fail { background: color-mix(in srgb, var(--fail) 14%, var(--bg3)); color: var(--fail-text); border-color: color-mix(in srgb, var(--fail) 35%, transparent); }
+    .filter-btn-fail:hover { background: color-mix(in srgb, var(--fail) 24%, var(--bg3)); color: var(--fail-text); }
+    .filter-btn-fail.active { background: var(--fail); color: var(--on-accent); border-color: transparent; }
+    .filter-btn-skip { background: color-mix(in srgb, var(--skip) 14%, var(--bg3)); color: var(--skip-text); border-color: color-mix(in srgb, var(--skip) 35%, transparent); }
+    .filter-btn-skip:hover { background: color-mix(in srgb, var(--skip) 24%, var(--bg3)); color: var(--skip-text); }
+    .filter-btn-skip.active { background: var(--skip); color: #fff; border-color: transparent; }
+    .filter-btn-flaky { background: color-mix(in srgb, var(--flaky) 14%, var(--bg3)); color: var(--flaky-text); border-color: color-mix(in srgb, var(--flaky) 35%, transparent); }
+    .filter-btn-flaky:hover { background: color-mix(in srgb, var(--flaky) 24%, var(--bg3)); color: var(--flaky-text); }
+    .filter-btn-flaky.active { background: var(--flaky); color: var(--on-accent); border-color: transparent; }
     .filter-divider { width: 1px; background: var(--border); margin: 0 4px; align-self: stretch; }
 
     /* --- Type filter --- */
@@ -427,10 +438,10 @@ export function getStyles(): string {
 
     /* --- Badges --- */
     .badge { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 100px; font-size: 0.66rem; font-weight: 700; white-space: nowrap; }
-    .badge-pass { background: rgba(15,186,129,0.13); color: var(--pass); border: 1px solid rgba(15,186,129,0.2); }
-    .badge-fail { background: rgba(240,64,64,0.13); color: var(--fail); border: 1px solid rgba(240,64,64,0.2); }
-    .badge-skip { background: rgba(91,95,240,0.13); color: var(--skip); border: 1px solid rgba(91,95,240,0.2); }
-    .badge-flaky { background: rgba(244,162,10,0.13); color: var(--flaky); border: 1px solid rgba(244,162,10,0.2); }
+    .badge-pass { background: rgba(15,186,129,0.13); color: var(--pass-text); border: 1px solid rgba(15,186,129,0.2); }
+    .badge-fail { background: rgba(240,64,64,0.13); color: var(--fail-text); border: 1px solid rgba(240,64,64,0.2); }
+    .badge-skip { background: rgba(91,95,240,0.13); color: var(--skip-text); border: 1px solid rgba(91,95,240,0.2); }
+    .badge-flaky { background: rgba(244,162,10,0.13); color: var(--flaky-text); border: 1px solid rgba(244,162,10,0.2); }
     .badge-neutral { background: var(--bg4); color: var(--text2); border: 1px solid var(--border2); }
 
     /* --- Status icons --- */
@@ -458,12 +469,12 @@ export function getStyles(): string {
       border-left: 2px solid var(--fail); position: relative;
       border: 1px solid rgba(240,64,64,0.14); border-left: 3px solid var(--fail);
     }
-    .test-error pre { font-size: 0.71rem; color: #fca5a5; white-space: pre-wrap; word-break: break-word; font-family: var(--font-mono); line-height: 1.65; }
+    .test-error pre { font-size: 0.71rem; color: var(--err-text); white-space: pre-wrap; word-break: break-word; font-family: var(--font-mono); line-height: 1.65; }
     .copy-btn {
       position: absolute; top: 0.38rem; right: 0.38rem;
       padding: 2px 9px; border-radius: 5px;
       border: 1px solid rgba(240,64,64,0.26); background: rgba(240,64,64,0.1);
-      color: #fca5a5; font-size: 0.62rem; font-weight: 700; cursor: pointer;
+      color: var(--err-text); font-size: 0.62rem; font-weight: 700; cursor: pointer;
       transition: all var(--ease); font-family: var(--font);
     }
     .copy-btn:hover { background: rgba(240,64,64,0.2); border-color: rgba(240,64,64,0.42); }
@@ -476,11 +487,11 @@ export function getStyles(): string {
       overflow-x: auto; font-family: var(--font-mono); font-size: 0.72rem; line-height: 1.7;
       border: 1px solid var(--border2);
     }
-    .code-snippet-file { padding: 0.28rem 0.75rem; font-size: 0.66rem; color: var(--text3); border-bottom: 1px solid var(--border); background: rgba(255,255,255,0.02); }
+    .code-snippet-file { padding: 0.28rem 0.75rem; font-size: 0.66rem; border-bottom: 1px solid var(--border); background: rgba(255,255,255,0.02); color: #8a91aa; }
     .code-snippet-lines { padding: 0.2rem 0; }
     .code-line { display: flex; padding: 0 0.75rem; }
     .code-line.error-line { background: rgba(239,68,68,0.11); }
-    .code-line-num { width: 38px; flex-shrink: 0; text-align: right; padding-right: 12px; color: var(--text3); user-select: none; }
+    .code-line-num { width: 38px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #8a91aa; user-select: none; }
     .code-line-marker { width: 16px; flex-shrink: 0; color: var(--fail); font-weight: 700; }
     .code-line-text { flex: 1; white-space: pre; color: #c9d7e8; }
 
@@ -553,8 +564,8 @@ export function getStyles(): string {
     .steps-table td { padding: 0.3rem 0.55rem; border-bottom: 1px solid var(--border); vertical-align: top; }
     .step-status { display: inline-flex; align-items: center; justify-content: center; width: 17px; height: 17px; border-radius: 50%; font-size: 0.57rem; font-weight: 800; }
     .step-title-text { display: block; }
-    .step-category { display: inline-block; font-size: 0.63rem; color: var(--text3); padding: 0 5px; border-radius: 3px; background: var(--border); margin-left: 5px; }
-    .step-error { margin-top: 0.28rem; padding: 0.26rem 0.45rem; background: rgba(239,68,68,0.07); border-radius: 4px; border-left: 2px solid var(--fail); font-size: 0.7rem; color: #fca5a5; white-space: pre-wrap; word-break: break-word; font-family: var(--font-mono); }
+    .step-category { display: inline-block; font-size: 0.63rem; color: var(--text); padding: 0 5px; border-radius: 3px; background: var(--border); margin-left: 5px; }
+    .step-error { margin-top: 0.28rem; padding: 0.26rem 0.45rem; background: rgba(239,68,68,0.07); border-radius: 4px; border-left: 2px solid var(--fail); font-size: 0.7rem; color: var(--err-text); white-space: pre-wrap; word-break: break-word; font-family: var(--font-mono); }
     .step-screenshot { margin-top: 0.28rem; max-width: 180px; border-radius: 4px; border: 1px solid var(--border2); cursor: zoom-in; }
 
     /* --- AI section --- */
@@ -821,7 +832,7 @@ export function getStyles(): string {
     @media (max-width: 900px) { .trends-tables-row { grid-template-columns: 1fr; } }
     .trends-table-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.9rem 1.05rem; }
     .trends-card-title { font-size: 0.82rem; font-weight: 700; color: var(--text2); letter-spacing: -0.01em; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 6px; }
-    .trends-card-title-fail { color: var(--fail); }
+    .trends-card-title-fail { color: var(--fail-text); }
     .trends-card-title-warn { color: var(--flaky); }
     .trends-regression-item { display: flex; flex-direction: column; gap: 0.15rem; padding: 0.55rem 0; border-bottom: 1px solid var(--border); }
     .trends-regression-item:last-child { border-bottom: none; }
@@ -1010,7 +1021,7 @@ export function getStyles(): string {
     .gallery-head { display: flex; align-items: center; justify-content: space-between; gap: 0.7rem; padding: 0.65rem 1rem; border-bottom: 1px solid var(--border); background: var(--bg2); }
     .gallery-head-left { display: flex; align-items: center; gap: 0.75rem; font-size: 0.78rem; color: var(--text2); }
     .gallery-close-btn { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border2); background: var(--bg3); color: var(--text2); font-size: 0.82rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all var(--ease); }
-    .gallery-close-btn:hover { border-color: rgba(240,64,64,0.4); color: #fca5a5; background: rgba(240,64,64,0.1); }
+    .gallery-close-btn:hover { border-color: rgba(240,64,64,0.4); color: var(--err-text); background: rgba(240,64,64,0.1); }
     .gallery-body { min-height: 300px; display: flex; align-items: center; justify-content: center; background: #04060b; padding: 0.75rem; }
     .gallery-image { max-width: 100%; max-height: 70vh; object-fit: contain; border-radius: 6px; box-shadow: 0 8px 32px rgba(0,0,0,0.5); }
     .gallery-video { max-width: 100%; max-height: 70vh; display: none; background: #000; border-radius: 6px; }
@@ -1081,12 +1092,18 @@ export function getStyles(): string {
       --border3: rgba(0,0,0,0.22);
       --text: #0f1729;
       --text1: #1e2640;
-      --text2: #4a5270;
-      --text3: #697090;
-      --pass: #079668;
-      --fail: #d92626;
+      --text2: #3f4660;
+      --text3: #5a6180;
+      --pass-text: #065f46;
+      --fail-text: #991b1b;
+      --skip-text: #4a42e0;
+      --flaky-text: #92400e;
+      --on-accent: #fff;
+      --err-text: #b91c1c;
+      --pass: #047857;
+      --fail: #b91c1c;
       --skip: #4a42e0;
-      --flaky: #d08a06;
+      --flaky: #92400e;
       --accent: #4a42e0;
       --accent2: #3d36c4;
       --accent-glow: rgba(74,66,224,0.13);

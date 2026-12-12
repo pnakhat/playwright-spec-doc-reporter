@@ -27,6 +27,7 @@ export function getScriptInit(): string {
   renderTraceability();
   initPageNav();
   renderFooter();
+  openFromLocationHash();
 
   document.getElementById('btnExportPdf').addEventListener('click', function() { window.print(); });
 
