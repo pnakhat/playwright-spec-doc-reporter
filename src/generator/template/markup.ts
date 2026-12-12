@@ -155,86 +155,74 @@ export function getMarkup(): string {
     </div>
   </div>
 
-  <!-- Docs Page -->
+  <!-- Docs Page ("Docs Studio": tree + search + filters + live export preview) -->
   <div class="page-panel" id="page-docs">
-    <!-- Docs toolbar: features count + format + view toggle -->
-    <div class="docs-new-toolbar">
-      <div class="docs-new-toolbar-left">
-        <span class="docs-toolbar-section-label">FEATURES</span>
-        <span class="docs-features-badge" id="docsFeatureCount">0 selected</span>
-        <div class="docs-toolbar-sep"></div>
-        <span class="docs-toolbar-section-label">FORMAT</span>
-        <div class="docs-format-group" id="docsFormatGroup">
-          <button class="docs-fmt-btn active" data-doc-tab="md">&#128196; Markdown</button>
-          <button class="docs-fmt-btn" data-doc-tab="html">&#127760; HTML</button>
-          <button class="docs-fmt-btn" data-doc-tab="json" style="display:none">&#123;&#125; JSON</button>
+    <div class="ds-toolbar">
+      <label class="ds-search">
+        <span class="ds-search-icon" aria-hidden="true">&#9906;</span>
+        <input id="dsSearch" type="search" placeholder="Search features, scenarios, steps, tags&#8230;" aria-label="Search documentation" autocomplete="off">
+        <kbd>/</kbd>
+      </label>
+      <div class="ds-chips" id="dsStatus" role="group" aria-label="Status"></div>
+      <details class="ds-pop" id="dsTagsPop">
+        <summary class="ds-chip"><span id="dsTagsLabel">Tags</span> &#9662;</summary>
+        <div class="ds-pop-body">
+          <div class="ds-seg-ctl" role="group" aria-label="Tag matching">
+            <button data-ds-tagmode="any" aria-pressed="true">Any tag</button>
+            <button data-ds-tagmode="all" aria-pressed="false">All tags</button>
+          </div>
+          <div class="ds-tag-list" id="dsTagList"></div>
         </div>
-        <div class="docs-toolbar-sep"></div>
-        <div class="docs-view-group">
-          <button class="docs-view-btn active" data-doc-view="source">&#60;/&#62; Source</button>
-          <button class="docs-view-btn" data-doc-view="preview">&#128065; Preview</button>
+      </details>
+    </div>
+
+    <div class="ds-studio">
+      <aside class="ds-side" aria-label="Features and scenarios">
+        <div class="ds-side-head">
+          <label class="ds-all"><input type="checkbox" id="dsAll" class="ds-cb" checked> <span id="dsTreeMeta"></span></label>
+          <span class="ds-side-actions">
+            <button class="ds-link" data-ds-action="expand">Expand</button>
+            <button class="ds-link" data-ds-action="collapse">Collapse</button>
+          </span>
         </div>
-      </div>
-      <!-- Hidden elements for JS compatibility -->
-      <div style="display:none">
-        <div class="doc-view-tabs">
-          <button class="doc-tab-btn active" data-doc-tab="md">Markdown</button>
-          <button class="doc-tab-btn" data-doc-tab="html">Preview</button>
-        </div>
-        <button id="docCopyBtn"></button>
-        <button id="docDownloadMdBtn"></button>
-        <button id="docDownloadHtmlBtn"></button>
-        <button id="docExportPdfBtn"></button>
-        <div id="docs-header-actions"></div>
-        <div id="docs-format-actions"></div>
-        <div class="docs-feature-dropdown" id="docsFeatureDropdownWrap">
-          <button class="btn-sm docs-feature-trigger" id="docsFeatureTrigger"></button>
-          <div class="docs-feature-panel" id="docsFeaturePanel">
-            <div class="docs-feature-panel-hdr">
-              <div style="display:flex;gap:4px">
-                <button class="btn-sm" id="docSelectAll">All</button>
-                <button class="btn-sm" id="docSelectNone">None</button>
+        <div class="ds-tree" id="dsTree" role="tree" aria-label="Features" aria-multiselectable="true"></div>
+      </aside>
+
+      <section class="ds-main" aria-label="Document preview">
+        <div class="ds-main-head">
+          <div class="ds-seg-ctl" role="group" aria-label="Preview format">
+            <button data-ds-view="doc" aria-pressed="true">Document</button>
+            <button data-ds-view="md" aria-pressed="false">Markdown</button>
+          </div>
+          <span class="ds-export-count" id="dsExportCount" aria-live="polite"></span>
+          <details class="ds-pop ds-pop-right">
+            <summary class="ds-btn">&#9881; Options</summary>
+            <div class="ds-pop-body ds-opts">
+              <label class="ds-field">Document title<input id="dsOptTitle" type="text"></label>
+              <label class="ds-switch"><input type="checkbox" data-ds-opt="status" checked><span></span>Test status</label>
+              <label class="ds-switch"><input type="checkbox" data-ds-opt="steps" checked><span></span>Steps</label>
+              <label class="ds-switch"><input type="checkbox" data-ds-opt="tags" checked><span></span>Tags</label>
+              <label class="ds-switch"><input type="checkbox" data-ds-opt="durations"><span></span>Durations</label>
+              <label class="ds-switch"><input type="checkbox" data-ds-opt="screenshots" checked><span></span>Screenshots</label>
+            </div>
+          </details>
+          <div class="ds-split">
+            <button class="ds-btn ds-btn-primary" data-ds-dl="html">&#11015; Download HTML</button>
+            <details class="ds-pop ds-pop-right">
+              <summary class="ds-btn ds-btn-primary ds-split-more" aria-label="More export formats">&#9662;</summary>
+              <div class="ds-pop-body ds-menu">
+                <button data-ds-dl="html">HTML document</button>
+                <button data-ds-dl="md">Markdown (.md)</button>
+                <button data-ds-dl="pdf">Print / PDF</button>
               </div>
-            </div>
-            <div class="doc-feature-checks" id="docFeatureFilter"></div>
+            </details>
           </div>
         </div>
-        <div class="docs-toolbar">
-          <div class="docs-toolbar-left">
-            <div class="filter-group">
-              <button class="filter-btn active" data-doc-status="all">All</button>
-              <button class="filter-btn" data-doc-status="passed">Passed</button>
-              <button class="filter-btn" data-doc-status="failed">Failed</button>
-            </div>
-          </div>
+        <div class="ds-canvas">
+          <iframe id="dsPreview" class="ds-preview" title="Documentation preview"></iframe>
+          <pre id="dsMarkdown" class="ds-markdown" tabindex="0" hidden></pre>
         </div>
-      </div>
-    </div>
-
-    <!-- Document area -->
-    <div class="docs-doc-area">
-      <div class="docs-doc-header">
-        <div class="docs-doc-header-left">
-          <span class="docs-doc-format-badge" id="docsDocFormatBadge">&#128196; MARKDOWN Document</span>
-        </div>
-        <button class="btn-sm btn-export" id="docDownloadMdBtnHdr">&#11014; Export</button>
-        <button class="btn-sm" id="docDownloadHtmlBtnHdr" style="display:none">&#11014; Export HTML</button>
-      </div>
-      <div class="doc-tab-panel active" id="doc-tab-md">
-        <pre id="docMarkdownContent" class="doc-pre docs-pre-new" tabindex="0"></pre>
-      </div>
-      <div class="doc-tab-panel" id="doc-tab-html">
-        <iframe id="docHtmlPreview" class="doc-iframe" title="HTML Documentation Preview"></iframe>
-      </div>
-    </div>
-
-    <!-- Feature Selection -->
-    <div class="docs-feature-selection">
-      <div class="docs-feature-selection-header">
-        <div class="docs-feature-sel-title">Feature Selection</div>
-        <div class="docs-feature-sel-subtitle">Choose which features to include in the export</div>
-      </div>
-      <div class="docs-feature-grid" id="docsFeatureGrid"></div>
+      </section>
     </div>
   </div>
 
