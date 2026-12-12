@@ -3,10 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Playwright Glossy AI Report — Glossy Test Report</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..900;1,14..32,300..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <title>Playwright Glossy AI Report</title>
   <style>
     :root {
       --bg: #0c0f17;
@@ -20,13 +17,19 @@
       --text: #eef0f8;
       --text1: #d8dcee;
       --text2: #9299b4;
-      --text3: #636b84;
+      --text3: #8a91aa;
+      --pass-text: #34d399;
+      --fail-text: #ff6b6b;
+      --skip-text: #8b8ff7;
+      --flaky-text: #f4a20a;
+      --on-accent: #0c0f17;
+      --err-text: #fca5a5;
       --pass: #0fba81;
-      --fail: #f04040;
+      --fail: #f45a5a;
       --skip: #5b5ff0;
       --flaky: #f4a20a;
       --accent: #b0b8ff;
-      --accent2: #7f87f7;
+      --accent2: #5b5ff0;
       --accent-glow: rgba(127,135,247,0.24);
       --radius: 16px;
       --radius-sm: 11px;
@@ -75,7 +78,7 @@
     }
     .topbar-brand { display: flex; align-items: center; gap: 11px; }
     .topbar-brand-text { display: flex; flex-direction: column; gap: 1px; }
-    .topbar-brand-text #brand-title { font-weight: 800; font-size: 0.92rem; letter-spacing: -0.025em; line-height: 1.2; }
+    .topbar-brand-text #brand-title { margin: 0; font-weight: 800; font-size: 0.92rem; letter-spacing: -0.025em; line-height: 1.2; }
     .topbar-brand-subtitle { font-size: 0.67rem; color: var(--text3); font-weight: 500; letter-spacing: 0.01em; line-height: 1; }
     .topbar-logo {
       width: 32px; height: 32px;
@@ -121,11 +124,11 @@
     }
     @keyframes bannerSlideDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
     .failure-banner.visible { display: flex; }
-    .failure-banner-msg { color: #fca5a5; display: flex; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 600; }
+    .failure-banner-msg { color: var(--err-text); display: flex; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 600; }
     .failure-banner-btn {
       display: inline-flex; align-items: center; gap: 4px;
       padding: 4px 13px; border-radius: 999px;
-      background: rgba(240,64,64,0.16); color: #fca5a5;
+      background: rgba(240,64,64,0.16); color: var(--err-text);
       border: 1px solid rgba(240,64,64,0.28);
       font-size: 0.73rem; font-weight: 700; cursor: pointer;
       transition: all var(--ease); font-family: var(--font);
@@ -166,6 +169,11 @@
       pointer-events: none;
     }
     .hero-left { position: relative; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
     .hero-title {
       font-size: 1.9rem; font-weight: 900; letter-spacing: -0.045em; line-height: 1.12;
       background: linear-gradient(135deg, #eceff8 15%, #9da8ff 65%, #818cf8 100%);
@@ -341,18 +349,18 @@
     .filter-btn.active { background: var(--accent2); color: #fff; border-color: transparent; box-shadow: 0 2px 8px rgba(127,135,247,0.3); }
 
     /* Status filter — solid colored by default, brighter when active */
-    .filter-btn-pass { background: var(--pass); color: #fff; border-color: transparent; opacity: 0.7; }
-    .filter-btn-pass:hover { opacity: 1; background: var(--pass); color: #fff; box-shadow: 0 2px 10px rgba(15,186,129,0.4); }
-    .filter-btn-pass.active { background: var(--pass); color: #fff; border-color: transparent; opacity: 1; box-shadow: 0 2px 10px rgba(15,186,129,0.5); }
-    .filter-btn-fail { background: var(--fail); color: #fff; border-color: transparent; opacity: 0.7; }
-    .filter-btn-fail:hover { opacity: 1; background: var(--fail); color: #fff; box-shadow: 0 2px 10px rgba(240,64,64,0.4); }
-    .filter-btn-fail.active { background: var(--fail); color: #fff; border-color: transparent; opacity: 1; box-shadow: 0 2px 10px rgba(240,64,64,0.5); }
-    .filter-btn-skip { background: var(--skip); color: #fff; border-color: transparent; opacity: 0.7; }
-    .filter-btn-skip:hover { opacity: 1; background: var(--skip); color: #fff; box-shadow: 0 2px 10px rgba(91,95,240,0.4); }
-    .filter-btn-skip.active { background: var(--skip); color: #fff; border-color: transparent; opacity: 1; box-shadow: 0 2px 10px rgba(91,95,240,0.5); }
-    .filter-btn-flaky { background: var(--flaky); color: #fff; border-color: transparent; opacity: 0.7; }
-    .filter-btn-flaky:hover { opacity: 1; background: var(--flaky); color: #fff; box-shadow: 0 2px 10px rgba(244,162,10,0.4); }
-    .filter-btn-flaky.active { background: var(--flaky); color: #fff; border-color: transparent; opacity: 1; box-shadow: 0 2px 10px rgba(244,162,10,0.5); }
+    .filter-btn-pass { background: color-mix(in srgb, var(--pass) 14%, var(--bg3)); color: var(--pass-text); border-color: color-mix(in srgb, var(--pass) 35%, transparent); }
+    .filter-btn-pass:hover { background: color-mix(in srgb, var(--pass) 24%, var(--bg3)); color: var(--pass-text); }
+    .filter-btn-pass.active { background: var(--pass); color: var(--on-accent); border-color: transparent; }
+    .filter-btn-fail { background: color-mix(in srgb, var(--fail) 14%, var(--bg3)); color: var(--fail-text); border-color: color-mix(in srgb, var(--fail) 35%, transparent); }
+    .filter-btn-fail:hover { background: color-mix(in srgb, var(--fail) 24%, var(--bg3)); color: var(--fail-text); }
+    .filter-btn-fail.active { background: var(--fail); color: var(--on-accent); border-color: transparent; }
+    .filter-btn-skip { background: color-mix(in srgb, var(--skip) 14%, var(--bg3)); color: var(--skip-text); border-color: color-mix(in srgb, var(--skip) 35%, transparent); }
+    .filter-btn-skip:hover { background: color-mix(in srgb, var(--skip) 24%, var(--bg3)); color: var(--skip-text); }
+    .filter-btn-skip.active { background: var(--skip); color: #fff; border-color: transparent; }
+    .filter-btn-flaky { background: color-mix(in srgb, var(--flaky) 14%, var(--bg3)); color: var(--flaky-text); border-color: color-mix(in srgb, var(--flaky) 35%, transparent); }
+    .filter-btn-flaky:hover { background: color-mix(in srgb, var(--flaky) 24%, var(--bg3)); color: var(--flaky-text); }
+    .filter-btn-flaky.active { background: var(--flaky); color: var(--on-accent); border-color: transparent; }
     .filter-divider { width: 1px; background: var(--border); margin: 0 4px; align-self: stretch; }
 
     /* --- Type filter --- */
@@ -377,8 +385,8 @@
     }
     .tag-btn:hover { border-color: var(--accent); color: var(--text1); }
     .tag-btn.active { background: rgba(129,140,248,0.18); color: var(--accent); border-color: var(--accent); }
-    .tag-btn .tag-count { font-size: 0.6rem; color: var(--text3); margin-left: 3px; opacity: 0.7; }
-    .tag-btn.active .tag-count { color: var(--accent); opacity: 0.9; }
+    .tag-btn .tag-count { font-size: 0.6rem; color: var(--text3); margin-left: 3px; }
+    .tag-btn.active .tag-count { color: var(--accent); }
     .tag-expand-btn {
       padding: 0.18rem 0.45rem; border-radius: 100px;
       border: 1px solid var(--border); background: none; color: var(--text3);
@@ -435,10 +443,10 @@
 
     /* --- Badges --- */
     .badge { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 100px; font-size: 0.66rem; font-weight: 700; white-space: nowrap; }
-    .badge-pass { background: rgba(15,186,129,0.13); color: var(--pass); border: 1px solid rgba(15,186,129,0.2); }
-    .badge-fail { background: rgba(240,64,64,0.13); color: var(--fail); border: 1px solid rgba(240,64,64,0.2); }
-    .badge-skip { background: rgba(91,95,240,0.13); color: var(--skip); border: 1px solid rgba(91,95,240,0.2); }
-    .badge-flaky { background: rgba(244,162,10,0.13); color: var(--flaky); border: 1px solid rgba(244,162,10,0.2); }
+    .badge-pass { background: rgba(15,186,129,0.13); color: var(--pass-text); border: 1px solid rgba(15,186,129,0.2); }
+    .badge-fail { background: rgba(240,64,64,0.13); color: var(--fail-text); border: 1px solid rgba(240,64,64,0.2); }
+    .badge-skip { background: rgba(91,95,240,0.13); color: var(--skip-text); border: 1px solid rgba(91,95,240,0.2); }
+    .badge-flaky { background: rgba(244,162,10,0.13); color: var(--flaky-text); border: 1px solid rgba(244,162,10,0.2); }
     .badge-neutral { background: var(--bg4); color: var(--text2); border: 1px solid var(--border2); }
 
     /* --- Status icons --- */
@@ -466,12 +474,12 @@
       border-left: 2px solid var(--fail); position: relative;
       border: 1px solid rgba(240,64,64,0.14); border-left: 3px solid var(--fail);
     }
-    .test-error pre { font-size: 0.71rem; color: #fca5a5; white-space: pre-wrap; word-break: break-word; font-family: var(--font-mono); line-height: 1.65; }
+    .test-error pre { font-size: 0.71rem; color: var(--err-text); white-space: pre-wrap; word-break: break-word; font-family: var(--font-mono); line-height: 1.65; }
     .copy-btn {
       position: absolute; top: 0.38rem; right: 0.38rem;
       padding: 2px 9px; border-radius: 5px;
       border: 1px solid rgba(240,64,64,0.26); background: rgba(240,64,64,0.1);
-      color: #fca5a5; font-size: 0.62rem; font-weight: 700; cursor: pointer;
+      color: var(--err-text); font-size: 0.62rem; font-weight: 700; cursor: pointer;
       transition: all var(--ease); font-family: var(--font);
     }
     .copy-btn:hover { background: rgba(240,64,64,0.2); border-color: rgba(240,64,64,0.42); }
@@ -484,11 +492,11 @@
       overflow-x: auto; font-family: var(--font-mono); font-size: 0.72rem; line-height: 1.7;
       border: 1px solid var(--border2);
     }
-    .code-snippet-file { padding: 0.28rem 0.75rem; font-size: 0.66rem; color: var(--text3); border-bottom: 1px solid var(--border); background: rgba(255,255,255,0.02); }
+    .code-snippet-file { padding: 0.28rem 0.75rem; font-size: 0.66rem; border-bottom: 1px solid var(--border); background: rgba(255,255,255,0.02); color: #8a91aa; }
     .code-snippet-lines { padding: 0.2rem 0; }
     .code-line { display: flex; padding: 0 0.75rem; }
     .code-line.error-line { background: rgba(239,68,68,0.11); }
-    .code-line-num { width: 38px; flex-shrink: 0; text-align: right; padding-right: 12px; color: var(--text3); user-select: none; }
+    .code-line-num { width: 38px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #8a91aa; user-select: none; }
     .code-line-marker { width: 16px; flex-shrink: 0; color: var(--fail); font-weight: 700; }
     .code-line-text { flex: 1; white-space: pre; color: #c9d7e8; }
 
@@ -508,7 +516,7 @@
     .spec-pill { background: rgba(99,102,241,0.14); color: #818cf8; text-decoration: none; }
     .spec-pill:hover { background: rgba(99,102,241,0.28); }
     .healing-pill-healed { background: rgba(245,158,11,0.15); color: #f59e0b; }
-    .healing-pill-broken { background: rgba(239,68,68,0.13); color: var(--fail); }
+    .healing-pill-broken { background: rgba(239,68,68,0.13); color: var(--fail-text); }
     .screenshot-toggle { margin-top: 0.4rem; font-size: 0.72rem; padding: 0.26rem 0.65rem; border-radius: 999px; border: 1px solid var(--border2); background: transparent; color: var(--text2); cursor: pointer; transition: all var(--ease); font-family: var(--font); }
     .screenshot-toggle:hover { border-color: var(--accent); color: var(--accent); }
     .screenshot-gallery { display: none; margin-top: 0.45rem; }
@@ -519,9 +527,21 @@
     .behaviours-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.22rem; }
     .behaviour-item { display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.8rem; color: var(--text1); padding: 0.3rem 0.55rem; border-radius: 5px; background: var(--bg3); }
     .behaviour-item::before { content: "\2713"; color: var(--pass); font-weight: 800; flex-shrink: 0; font-size: 0.72rem; margin-top: 1px; }
+    .behaviour-failed::before { content: "\2717"; color: var(--fail); }
+    .prompt-btn { margin: 0.45rem 0 0.2rem; }
+    .console-section { margin-top: 0.6rem; font-size: 0.75rem; }
+    .console-section summary { cursor: pointer; font-weight: 700; color: var(--text2); }
+    .console-section pre { margin-top: 0.35rem; max-height: 320px; overflow: auto; padding: 0.5rem 0.65rem; background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; font-family: var(--font-mono); font-size: 0.7rem; color: var(--text1); white-space: pre-wrap; word-break: break-word; }
+    .attempts-section { margin-top: 0.6rem; font-size: 0.75rem; color: var(--text2); }
+    .attempts-title { font-weight: 700; margin-bottom: 0.3rem; }
+    .attempts-section ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.25rem; }
+    .attempts-section code { font-family: var(--font-mono); color: var(--text1); }
     .behaviour-pill { background: rgba(99,102,241,0.13) !important; color: var(--accent) !important; }
     .api-pill { background: rgba(20,184,166,0.13) !important; color: #14b8a6 !important; }
-    .manual-pill { background: rgba(168,85,247,0.13) !important; color: #a855f7 !important; }
+    .manual-pill { background: rgba(168,85,247,0.13) !important; color: #c084fc !important; }
+    [data-theme="light"] .manual-pill { color: #7e22ce !important; }
+    [data-theme="light"] .api-pill { color: #0f766e !important; }
+    [data-theme="light"] .healing-pill-healed { color: #92400e; }
     .feature-description { font-size: 0.74rem; color: var(--text3); font-style: italic; margin-top: 0.1rem; line-height: 1.4; }
     .scenario-description { font-size: 0.77rem; color: var(--text2); font-style: italic; padding: 0.3rem 0.55rem 0.1rem; }
     /* --- API calls --- */
@@ -530,15 +550,26 @@
     .api-call-row { display: flex; align-items: center; gap: 0.6rem; padding: 0.4rem 0.65rem; border-bottom: 1px solid var(--border); background: var(--bg3); }
     .api-method { font-size: 0.65rem; font-weight: 800; font-family: var(--font-mono); padding: 2px 7px; border-radius: 4px; letter-spacing: 0.05em; text-transform: uppercase; }
     .api-method-get  { background: rgba(34,197,94,0.15); color: #22c55e; }
-    .api-method-post { background: rgba(59,130,246,0.15); color: #3b82f6; }
+    .api-method-post { background: rgba(59,130,246,0.15); color: #60a5fa; }
     .api-method-put  { background: rgba(234,179,8,0.15);  color: #eab308; }
     .api-method-patch{ background: rgba(249,115,22,0.15); color: #f97316; }
-    .api-method-delete{background: rgba(239,68,68,0.15);  color: #ef4444; }
+    .api-method-delete{background: rgba(239,68,68,0.15);  color: #f87171; }
     .api-url { font-size: 0.76rem; font-family: var(--font-mono); color: var(--text1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .api-response-row { display: flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.65rem; border-top: 1px solid var(--border); background: var(--bg3); }
     .api-status { font-size: 0.65rem; font-weight: 800; font-family: var(--font-mono); padding: 2px 7px; border-radius: 4px; }
     .api-status-ok  { background: rgba(34,197,94,0.15); color: #22c55e; }
-    .api-status-err { background: rgba(239,68,68,0.15); color: #ef4444; }
+    .api-status-err { background: rgba(239,68,68,0.15); color: #f87171; }
+    /* Light theme: the pastel pill colours above are for dark backgrounds. */
+    [data-theme="light"] .test-type-ui { color: #5b21b6; }
+    [data-theme="light"] .test-type-api { color: #075985; }
+    [data-theme="light"] .test-type-e2e { color: #065f46; }
+    [data-theme="light"] .test-type-unit { color: #92400e; }
+    [data-theme="light"] .api-method-get, [data-theme="light"] .api-status-ok { color: #166534; }
+    [data-theme="light"] .api-method-post { color: #1e40af; }
+    [data-theme="light"] .api-method-put { color: #854d0e; }
+    [data-theme="light"] .api-method-patch { color: #9a3412; }
+    [data-theme="light"] .api-method-delete, [data-theme="light"] .api-status-err { color: #991b1b; }
+    [data-theme="light"] .browser-pill { color: var(--text) !important; }
     .api-response-label { font-size: 0.68rem; color: var(--text3); font-weight: 600; }
     .api-body-label { font-size: 0.65rem; font-weight: 700; color: var(--text3); text-transform: uppercase; letter-spacing: 0.06em; padding: 0.35rem 0.65rem 0.1rem; }
     .api-json-block { margin: 0; padding: 0.4rem 0.65rem 0.5rem; font-size: 0.73rem; font-family: var(--font-mono); line-height: 1.55; color: var(--text1); white-space: pre-wrap; word-break: break-all; max-height: 280px; overflow-y: auto; background: transparent; }
@@ -556,8 +587,8 @@
     .steps-table td { padding: 0.3rem 0.55rem; border-bottom: 1px solid var(--border); vertical-align: top; }
     .step-status { display: inline-flex; align-items: center; justify-content: center; width: 17px; height: 17px; border-radius: 50%; font-size: 0.57rem; font-weight: 800; }
     .step-title-text { display: block; }
-    .step-category { display: inline-block; font-size: 0.63rem; color: var(--text3); padding: 0 5px; border-radius: 3px; background: var(--border); margin-left: 5px; }
-    .step-error { margin-top: 0.28rem; padding: 0.26rem 0.45rem; background: rgba(239,68,68,0.07); border-radius: 4px; border-left: 2px solid var(--fail); font-size: 0.7rem; color: #fca5a5; white-space: pre-wrap; word-break: break-word; font-family: var(--font-mono); }
+    .step-category { display: inline-block; font-size: 0.63rem; color: var(--text); padding: 0 5px; border-radius: 3px; background: var(--border); margin-left: 5px; }
+    .step-error { margin-top: 0.28rem; padding: 0.26rem 0.45rem; background: rgba(239,68,68,0.07); border-radius: 4px; border-left: 2px solid var(--fail); font-size: 0.7rem; color: var(--err-text); white-space: pre-wrap; word-break: break-word; font-family: var(--font-mono); }
     .step-screenshot { margin-top: 0.28rem; max-width: 180px; border-radius: 4px; border: 1px solid var(--border2); cursor: zoom-in; }
 
     /* --- AI section --- */
@@ -599,7 +630,7 @@
     /* --- BDD --- */
     .bdd-label { display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 4px; font-size: 0.6rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; flex-shrink: 0; }
     .bdd-feature { background: rgba(99,102,241,0.12); color: var(--accent); }
-    .bdd-scenario { background: rgba(16,185,129,0.12); color: var(--pass); }
+    .bdd-scenario { background: rgba(16,185,129,0.12); color: var(--pass-text); }
     .bdd-step { background: rgba(139,144,160,0.12); color: var(--text2); }
     .bdd-summary-bar { display: flex; gap: 1.3rem; flex-wrap: wrap; padding: 0.75rem 1.1rem; background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 1rem; box-shadow: var(--shadow); align-items: center; }
     .bdd-summary-item { display: flex; align-items: center; gap: 6px; font-size: 0.76rem; color: var(--text2); }
@@ -757,42 +788,6 @@
     .page-panel { display: none; }
     .page-panel.active { display: block; }
 
-    /* --- Doc generation modal --- */
-    .doc-modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: none; align-items: center; justify-content: center; z-index: 300; padding: 1rem; }
-    .doc-modal-overlay.open { display: flex; }
-    .doc-modal { width: min(780px, 95vw); height: min(80vh, 700px); background: var(--bg2); border: 1px solid var(--border2); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-lg); }
-    .doc-modal-head { padding: 0.7rem 1rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
-    .doc-modal-title { font-size: 0.88rem; font-weight: 700; }
-    .doc-modal-tabs { display: flex; padding: 0 1rem; background: var(--bg3); border-bottom: 1px solid var(--border); flex-shrink: 0; }
-    .doc-tab-btn {
-      padding: 0.55rem 0.9rem;
-      font-size: 0.78rem; font-weight: 600;
-      color: var(--text3);
-      background: none; border: none;
-      border-bottom: 2px solid transparent;
-      cursor: pointer; white-space: nowrap;
-      margin-bottom: -1px;
-      transition: color var(--ease);
-      font-family: var(--font);
-    }
-    .doc-tab-btn:hover { color: var(--text2); }
-    .doc-tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
-    .doc-modal-body { flex: 1; overflow: hidden; position: relative; }
-    .doc-tab-panel { display: none; height: 100%; overflow-y: auto; }
-    .doc-tab-panel.active { display: block; }
-    .doc-tab-panel pre { margin: 0; padding: 1rem; font-size: 0.75rem; line-height: 1.6; font-family: var(--font-mono); color: var(--text1); white-space: pre-wrap; word-break: break-word; background: var(--bg); min-height: 100%; }
-    #docHtmlPreview { width: 100%; height: calc(100vh - 175px); min-height: 400px; border: none; display: block; background: #fff; }
-    .doc-modal-footer { padding: 0.55rem 1rem; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 0.4rem; flex-shrink: 0; }
-
-    /* --- Docs page header --- */
-    .docs-page-header {
-      display: flex; align-items: flex-start; justify-content: space-between;
-      gap: 1rem; padding: 1.5rem 0 0.75rem;
-    }
-    .docs-page-header-left { display: flex; flex-direction: column; gap: 0.2rem; }
-    .docs-page-title { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 0.4rem; }
-    .docs-page-subtitle { font-size: 0.77rem; color: var(--text3); }
-
     /* --- Empty state --- */
     .empty-state { padding: 3rem 1rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.45rem; }
     .empty-state-icon { font-size: 2rem; opacity: 0.45; }
@@ -824,7 +819,7 @@
     @media (max-width: 900px) { .trends-tables-row { grid-template-columns: 1fr; } }
     .trends-table-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.9rem 1.05rem; }
     .trends-card-title { font-size: 0.82rem; font-weight: 700; color: var(--text2); letter-spacing: -0.01em; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 6px; }
-    .trends-card-title-fail { color: var(--fail); }
+    .trends-card-title-fail { color: var(--fail-text); }
     .trends-card-title-warn { color: var(--flaky); }
     .trends-regression-item { display: flex; flex-direction: column; gap: 0.15rem; padding: 0.55rem 0; border-bottom: 1px solid var(--border); }
     .trends-regression-item:last-child { border-bottom: none; }
@@ -881,82 +876,6 @@
     .trends-page-title { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.03em; color: var(--text); }
     .trends-page-subtitle { font-size: 0.78rem; color: var(--text3); margin-top: 0.2rem; }
 
-    /* --- Docs New Layout --- */
-    .docs-new-toolbar {
-      background: var(--bg2); border: 1px solid var(--border);
-      border-radius: var(--radius-sm); padding: 0.55rem 1rem;
-      display: flex; align-items: center; gap: 0.75rem;
-      margin-bottom: 0.75rem; flex-wrap: wrap;
-    }
-    .docs-new-toolbar-left { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; flex: 1; }
-    .docs-toolbar-section-label { font-size: 0.65rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text3); }
-    .docs-features-badge {
-      font-size: 0.7rem; font-weight: 700; color: var(--accent);
-      background: rgba(127,135,247,0.12); border: 1px solid rgba(127,135,247,0.22);
-      padding: 1px 9px; border-radius: 999px;
-    }
-    .docs-toolbar-sep { width: 1px; height: 18px; background: var(--border2); flex-shrink: 0; }
-    .docs-format-group, .docs-view-group { display: flex; gap: 2px; }
-    .docs-fmt-btn, .docs-view-btn {
-      padding: 0.3rem 0.75rem; border-radius: 6px;
-      border: 1px solid transparent;
-      background: none; color: var(--text3);
-      font-size: 0.73rem; font-weight: 600; cursor: pointer;
-      transition: all var(--ease); font-family: var(--font);
-    }
-    .docs-fmt-btn:hover, .docs-view-btn:hover { color: var(--text2); background: rgba(255,255,255,0.04); }
-    .docs-fmt-btn.active { background: var(--accent2); color: #fff; border-color: transparent; }
-    .docs-view-btn.active { background: var(--bg3); color: var(--text); border-color: var(--border2); }
-
-    /* Doc area */
-    .docs-doc-area {
-      background: var(--bg2); border: 1px solid var(--border);
-      border-radius: var(--radius-sm); margin-bottom: 1rem; overflow: hidden;
-    }
-    .docs-doc-header {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0.7rem 1rem; border-bottom: 1px solid var(--border);
-      background: linear-gradient(180deg, rgba(255,255,255,0.025) 0%, transparent 100%);
-    }
-    .docs-doc-header-left { display: flex; align-items: center; gap: 0.5rem; }
-    .docs-doc-format-badge { font-size: 0.8rem; font-weight: 700; color: var(--text); }
-    .docs-pre-new {
-      margin: 0; padding: 1.25rem 1.5rem;
-      font-size: 0.78rem; line-height: 1.7;
-      font-family: var(--font-mono); color: var(--text1);
-      white-space: pre-wrap; word-break: break-word;
-      max-height: 480px; overflow-y: auto;
-    }
-
-    /* Feature Selection cards */
-    .docs-feature-selection {
-      background: var(--bg2); border: 1px solid var(--border);
-      border-radius: var(--radius-sm); padding: 1rem 1.25rem;
-    }
-    .docs-feature-selection-header { margin-bottom: 0.75rem; }
-    .docs-feature-sel-title { font-size: 0.92rem; font-weight: 700; color: var(--text); }
-    .docs-feature-sel-subtitle { font-size: 0.73rem; color: var(--text3); margin-top: 0.15rem; }
-    .docs-feature-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.5rem;
-    }
-    .docs-feature-card {
-      display: flex; align-items: flex-start; gap: 10px;
-      background: var(--bg3); border: 1px solid var(--border);
-      border-radius: var(--radius-xs); padding: 0.7rem 0.85rem;
-      cursor: pointer; transition: border-color var(--ease), background var(--ease);
-    }
-    .docs-feature-card:hover { border-color: var(--border2); }
-    .docs-feature-card.selected { border-color: var(--accent2); background: rgba(127,135,247,0.06); }
-    .docs-feature-card-check {
-      width: 16px; height: 16px; border-radius: 4px; flex-shrink: 0; margin-top: 1px;
-      border: 1.5px solid var(--border3); background: var(--bg4);
-      display: flex; align-items: center; justify-content: center;
-      transition: all var(--ease); font-size: 0.6rem; color: #fff;
-    }
-    .docs-feature-card.selected .docs-feature-card-check { background: var(--accent2); border-color: var(--accent2); }
-    .docs-feature-card-name { font-size: 0.82rem; font-weight: 700; color: var(--text1); line-height: 1.2; }
-    .docs-feature-card-count { font-size: 0.7rem; color: var(--text3); margin-top: 2px; }
-
     /* --- Traceability Page --- */
     .treq-page-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
     .treq-page-title { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.03em; color: var(--text); }
@@ -996,9 +915,9 @@
     .treq-circle-skip { background: var(--text3); }
     .treq-test-name { flex: 1; font-size: 0.8rem; color: var(--text1); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .treq-test-badge { font-size: 0.65rem; font-weight: 700; padding: 1px 8px; border-radius: 4px; flex-shrink: 0; }
-    .treq-test-passed { background: rgba(15,186,129,0.12); color: var(--pass); }
-    .treq-test-failed { background: rgba(240,64,64,0.12); color: var(--fail); }
-    .treq-test-skip { background: rgba(100,100,120,0.12); color: var(--text3); }
+    .treq-test-passed { background: rgba(15,186,129,0.12); color: var(--pass-text); }
+    .treq-test-failed { background: rgba(240,64,64,0.12); color: var(--fail-text); }
+    .treq-test-skip { background: rgba(100,100,120,0.12); color: var(--text2); }
 
     /* --- Footer --- */
     .footer { text-align: center; padding: 2rem 1.5rem 2.5rem; color: var(--text3); font-size: 0.7rem; display: flex; flex-direction: column; gap: 5px; align-items: center; border-top: 1px solid var(--border); margin-top: 0.5rem; }
@@ -1013,7 +932,7 @@
     .gallery-head { display: flex; align-items: center; justify-content: space-between; gap: 0.7rem; padding: 0.65rem 1rem; border-bottom: 1px solid var(--border); background: var(--bg2); }
     .gallery-head-left { display: flex; align-items: center; gap: 0.75rem; font-size: 0.78rem; color: var(--text2); }
     .gallery-close-btn { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border2); background: var(--bg3); color: var(--text2); font-size: 0.82rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all var(--ease); }
-    .gallery-close-btn:hover { border-color: rgba(240,64,64,0.4); color: #fca5a5; background: rgba(240,64,64,0.1); }
+    .gallery-close-btn:hover { border-color: rgba(240,64,64,0.4); color: var(--err-text); background: rgba(240,64,64,0.1); }
     .gallery-body { min-height: 300px; display: flex; align-items: center; justify-content: center; background: #04060b; padding: 0.75rem; }
     .gallery-image { max-width: 100%; max-height: 70vh; object-fit: contain; border-radius: 6px; box-shadow: 0 8px 32px rgba(0,0,0,0.5); }
     .gallery-video { max-width: 100%; max-height: 70vh; display: none; background: #000; border-radius: 6px; }
@@ -1047,30 +966,117 @@
       .hero-title { font-size: 1.55rem; }
     }
 
-    /* --- Docs Page --- */
-    .docs-toolbar { display:flex; align-items:center; justify-content:space-between; gap:0.75rem; flex-wrap:wrap; padding:0.6rem 0.9rem; background:var(--bg2); border:1px solid var(--border); border-radius:10px; margin-bottom:0.75rem; }
-    .docs-toolbar-left  { display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap; }
-    .docs-toolbar-right { display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap; }
-    .docs-toolbar-label { font-size:0.7rem; font-weight:700; color:var(--text3); text-transform:uppercase; letter-spacing:0.05em; white-space:nowrap; }
-    .docs-feature-dropdown { position:relative; }
-    .docs-feature-trigger { display:inline-flex; align-items:center; gap:5px; }
-    .docs-feature-count { display:inline-flex; align-items:center; justify-content:center; background:var(--accent2); color:#fff; font-size:0.62rem; font-weight:700; min-width:17px; height:17px; padding:0 4px; border-radius:99px; }
-    .docs-feature-panel { display:none; position:absolute; top:calc(100% + 6px); left:0; z-index:100; background:var(--bg2); border:1px solid var(--border2); border-radius:10px; box-shadow:var(--shadow-lg); padding:0.7rem; min-width:220px; max-width:320px; }
-    .docs-feature-panel.open { display:block; }
-    .docs-feature-panel-hdr { display:flex; align-items:center; justify-content:space-between; margin-bottom:0.5rem; }
-    .doc-feature-checks { display:flex; flex-direction:column; gap:3px; max-height:220px; overflow-y:auto; }
-    .doc-feature-check { display:flex; align-items:center; gap:0.4rem; font-size:0.78rem; color:var(--text2); padding:4px 6px; border-radius:5px; cursor:pointer; transition:background var(--ease); }
-    .doc-feature-check:hover { background:var(--bg3); }
-    .doc-feature-check input { accent-color:var(--accent); cursor:pointer; flex-shrink:0; }
-    .doc-view-tabs { display:flex; gap:2px; background:var(--bg3); border-radius:7px; padding:2px; }
-    .doc-tab-btn { background:none; border:none; color:var(--text3); padding:4px 12px; border-radius:5px; cursor:pointer; font-size:0.75rem; font-weight:600; transition:all 0.12s; font-family:var(--font); white-space:nowrap; }
-    .doc-tab-btn.active { background:var(--bg2); color:var(--text); box-shadow:0 1px 4px rgba(0,0,0,0.12); }
-    .doc-tab-btn:hover:not(.active) { color:var(--text2); }
-    .doc-tab-panel { display:none; }
-    .doc-tab-panel.active { display:block; }
-    .doc-page-body { min-height:400px; }
-    .doc-pre { background:var(--bg2); color:var(--text1); padding:1.2rem 1.4rem; border-radius:8px; font-size:0.8rem; font-family:var(--font-mono); white-space:pre-wrap; word-break:break-word; border:1px solid var(--border); height:calc(100vh - 175px); min-height:400px; overflow-y:auto; margin:0; }
-    .doc-iframe { width:100%; height:calc(100vh - 175px); min-height:400px; border:1px solid var(--border); border-radius:8px; background:#fff; }
+    /* --- Docs Studio --- */
+    .ds-toolbar { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin: 1.25rem 0 0.9rem; }
+    .ds-search { flex: 1 1 320px; display: flex; align-items: center; gap: 0.55rem; height: 42px; padding: 0 0.85rem; background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; transition: border-color var(--ease), box-shadow var(--ease); }
+    .ds-search:focus-within { border-color: var(--accent2); box-shadow: 0 0 0 3px var(--accent-glow); }
+    .ds-search-icon { color: var(--text3); font-size: 1rem; transform: rotate(-45deg); }
+    .ds-search input { flex: 1; min-width: 0; background: none; border: none; outline: none; color: var(--text); font: inherit; font-size: 0.88rem; }
+    .ds-search kbd { font-family: var(--font-mono); font-size: 0.68rem; color: var(--text3); border: 1px solid var(--border2); border-radius: 5px; padding: 1px 6px; }
+    .ds-chips { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .ds-chip { display: inline-flex; align-items: center; gap: 0.45rem; height: 34px; padding: 0 0.8rem; border-radius: 999px; border: 1px solid var(--border); background: var(--bg2); color: var(--text2); font: inherit; font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: all var(--ease); list-style: none; user-select: none; }
+    .ds-chip::-webkit-details-marker { display: none; }
+    .ds-chip:hover { border-color: var(--border3); color: var(--text); }
+    .ds-chip-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text3); }
+    .ds-chip-passed .ds-chip-dot { background: var(--pass); } .ds-chip-failed .ds-chip-dot { background: var(--fail); }
+    .ds-chip-skipped .ds-chip-dot { background: var(--skip); } .ds-chip-flaky .ds-chip-dot { background: var(--flaky); }
+    .ds-chip-n { font-size: 0.7rem; color: var(--text3); background: var(--bg3); border-radius: 999px; padding: 0 6px; min-width: 20px; text-align: center; }
+    .ds-chip[aria-pressed="true"], .ds-pop.ds-on > .ds-chip { color: var(--text); border-color: var(--accent2); background: var(--accent-glow); }
+    .ds-chip[aria-pressed="true"] .ds-chip-n { background: var(--accent2); color: #fff; }
+    .ds-pop { position: relative; }
+    .ds-pop > summary { list-style: none; }
+    .ds-pop > summary::-webkit-details-marker { display: none; }
+    .ds-pop-body { position: absolute; top: calc(100% + 8px); left: 0; z-index: 60; min-width: 240px; background: var(--bg2); border: 1px solid var(--border2); border-radius: 14px; box-shadow: var(--shadow-lg); padding: 0.6rem; animation: dsPop 0.14s ease-out; }
+    .ds-pop-right .ds-pop-body { left: auto; right: 0; }
+    @keyframes dsPop { from { opacity: 0; transform: translateY(-4px) scale(0.98); } to { opacity: 1; transform: none; } }
+    .ds-tag-list { display: flex; flex-direction: column; gap: 2px; max-height: 280px; overflow: auto; margin-top: 0.5rem; }
+    .ds-tag-opt { display: flex; align-items: center; gap: 0.5rem; padding: 6px 8px; border-radius: 8px; cursor: pointer; font-size: 0.8rem; }
+    .ds-tag-opt:hover { background: var(--bg3); }
+    .ds-tag-opt .ds-chip-n { margin-left: auto; }
+    .ds-tag-opt input, .ds-cb, .ds-all input { accent-color: var(--accent2); width: 15px; height: 15px; cursor: pointer; flex: none; }
+    .ds-seg-ctl { display: inline-flex; padding: 3px; gap: 2px; background: var(--bg3); border: 1px solid var(--border); border-radius: 10px; }
+    .ds-seg-ctl button { border: none; background: none; color: var(--text3); font: inherit; font-size: 0.76rem; font-weight: 600; padding: 5px 12px; border-radius: 7px; cursor: pointer; transition: all var(--ease); }
+    .ds-seg-ctl button:hover { color: var(--text); }
+    .ds-seg-ctl button[aria-pressed="true"] { background: var(--bg2); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,0.18); }
+
+    .ds-studio { display: grid; grid-template-columns: minmax(300px, 360px) minmax(0, 1fr); gap: 1rem; align-items: start; }
+    .ds-side { position: sticky; top: 64px; background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; max-height: calc(100vh - 88px); }
+    .ds-side-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--border); font-size: 0.76rem; color: var(--text3); }
+    .ds-all { display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-weight: 600; }
+    .ds-side-actions { display: flex; gap: 0.6rem; }
+    .ds-link { background: none; border: none; color: var(--accent); font: inherit; font-size: 0.74rem; font-weight: 600; cursor: pointer; padding: 0; }
+    .ds-link:hover { text-decoration: underline; }
+    .ds-tree { overflow: auto; padding: 0.4rem; flex: 1; }
+    .ds-row { display: flex; align-items: center; gap: 0.45rem; padding: 0.42rem 0.5rem; border-radius: 9px; cursor: pointer; outline: none; min-width: 0; transition: background var(--ease); }
+    .ds-row:hover { background: var(--bg3); }
+    .ds-row:focus-visible { box-shadow: inset 0 0 0 2px var(--accent2); }
+    .ds-row-feat { padding-top: 0.55rem; padding-bottom: 0.55rem; }
+    .ds-row-sc { padding-left: 1.55rem; }
+    .ds-feat + .ds-feat { border-top: 1px solid var(--border); margin-top: 2px; padding-top: 2px; }
+    .ds-caret { flex: none; width: 18px; height: 18px; display: grid; place-items: center; background: none; border: none; color: var(--text3); font-size: 0.68rem; cursor: pointer; border-radius: 5px; transition: transform var(--ease), color var(--ease); }
+    .ds-caret:hover { color: var(--text); background: var(--bg4); }
+    .ds-caret.open { transform: rotate(90deg); }
+    .ds-caret-sp { flex: none; width: 18px; }
+    .ds-feat-main { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+    .ds-name { font-size: 0.82rem; color: var(--text1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1; }
+    .ds-feat-name { font-weight: 700; color: var(--text); flex: none; }
+    .ds-file { font-family: var(--font-mono); font-size: 0.66rem; color: var(--text3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ds-bar { display: flex; gap: 2px; flex: none; max-width: 64px; overflow: hidden; }
+    .ds-seg { width: 5px; height: 14px; border-radius: 2px; background: var(--text3); flex: none; }
+    .ds-seg-passed { background: var(--pass); } .ds-seg-failed { background: var(--fail); } .ds-seg-skipped { background: var(--skip); opacity: 0.6; } .ds-seg-flaky { background: var(--flaky); }
+    .ds-count { flex: none; font-size: 0.68rem; color: var(--text3); font-variant-numeric: tabular-nums; min-width: 34px; text-align: right; }
+    .ds-st { flex: none; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; font-size: 0.62rem; font-weight: 800; }
+    .ds-st-passed { color: var(--pass-text); background: rgba(15,186,129,0.14); }
+    .ds-st-failed { color: var(--fail-text); background: rgba(244,90,90,0.14); }
+    .ds-st-skipped { color: var(--text3); background: var(--bg3); }
+    .ds-st-flaky { color: var(--flaky-text); background: rgba(244,162,10,0.14); }
+    .ds-row-sc { align-items: flex-start; }
+    .ds-row-sc > .ds-caret, .ds-row-sc > .ds-caret-sp, .ds-row-sc > .ds-cb, .ds-row-sc > .ds-st { margin-top: 1px; }
+    .ds-sc-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+    .ds-sc-name { white-space: normal; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .ds-sc-meta { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+    .ds-tag { font-family: var(--font-mono); font-size: 0.64rem; color: var(--accent); background: var(--accent-glow); padding: 1px 6px; border-radius: 5px; white-space: nowrap; }
+    .ds-shots { flex: none; font-size: 0.66rem; color: var(--text3); white-space: nowrap; }
+    .ds-steps { list-style: none; margin: 0.1rem 0 0.45rem 3.6rem; padding: 0 0 0 0.8rem; border-left: 1px dashed var(--border2); counter-reset: dss; }
+    .ds-steps li { counter-increment: dss; font-size: 0.75rem; color: var(--text2); padding: 3px 0; position: relative; }
+    .ds-steps li::before { content: counter(dss) "."; color: var(--text3); margin-right: 0.45rem; font-variant-numeric: tabular-nums; }
+    .ds-step-failed { color: var(--fail-text) !important; }
+    .ds-tree mark { background: rgba(245,158,11,0.32); color: inherit; border-radius: 3px; padding: 0 1px; }
+    .ds-empty { padding: 2.5rem 1rem; text-align: center; color: var(--text3); font-size: 0.82rem; display: flex; flex-direction: column; gap: 0.5rem; align-items: center; }
+    .ds-empty-icon { font-size: 1.8rem; opacity: 0.5; }
+
+    .ds-main { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); min-width: 0; }
+    .ds-main-head { display: flex; align-items: center; gap: 0.6rem; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+    .ds-export-count { font-size: 0.78rem; color: var(--text3); margin-right: auto; }
+    .ds-export-count b { color: var(--text); font-weight: 700; }
+    .ds-btn { display: inline-flex; align-items: center; gap: 0.4rem; height: 34px; padding: 0 0.85rem; border-radius: 10px; border: 1px solid var(--border2); background: var(--bg3); color: var(--text1); font: inherit; font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: all var(--ease); }
+    .ds-btn:hover { border-color: var(--border3); color: var(--text); }
+    .ds-btn-primary { background: linear-gradient(135deg, #6366f1, #8b5cf6); border-color: transparent; color: #fff; box-shadow: 0 4px 14px rgba(99,102,241,0.35); }
+    .ds-btn-primary:hover { color: #fff; filter: brightness(1.08); }
+    .ds-btn:disabled { opacity: 0.45; cursor: not-allowed; filter: none; }
+    .ds-split { display: inline-flex; }
+    .ds-split > .ds-btn { border-radius: 10px 0 0 10px; }
+    .ds-split-more { border-radius: 0 10px 10px 0; padding: 0 0.6rem; border-left: 1px solid rgba(255,255,255,0.25); }
+    .ds-menu { min-width: 190px; display: flex; flex-direction: column; }
+    .ds-menu button { text-align: left; background: none; border: none; color: var(--text1); font: inherit; font-size: 0.8rem; padding: 8px 10px; border-radius: 8px; cursor: pointer; }
+    .ds-menu button:hover { background: var(--bg3); color: var(--text); }
+    .ds-menu button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .ds-opts { min-width: 250px; display: flex; flex-direction: column; gap: 0.25rem; padding: 0.75rem; }
+    .ds-field { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text3); margin-bottom: 0.4rem; }
+    .ds-field input { font: inherit; font-size: 0.84rem; text-transform: none; letter-spacing: 0; font-weight: 500; color: var(--text); background: var(--bg3); border: 1px solid var(--border2); border-radius: 8px; padding: 7px 10px; outline: none; }
+    .ds-field input:focus { border-color: var(--accent2); }
+    .ds-switch { display: flex; align-items: center; gap: 0.6rem; font-size: 0.82rem; color: var(--text1); padding: 5px 2px; cursor: pointer; position: relative; }
+    .ds-switch input { position: absolute; opacity: 0; pointer-events: none; }
+    .ds-switch span { width: 30px; height: 18px; border-radius: 999px; background: var(--bg4); border: 1px solid var(--border2); position: relative; transition: background var(--ease); flex: none; }
+    .ds-switch span::after { content: ''; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--text3); transition: transform var(--ease), background var(--ease); }
+    .ds-switch input:checked + span { background: var(--accent2); border-color: transparent; }
+    .ds-switch input:checked + span::after { transform: translateX(12px); background: #fff; }
+    .ds-switch input:focus-visible + span { box-shadow: 0 0 0 3px var(--accent-glow); }
+    .ds-canvas { background: var(--bg4); padding: 0.75rem; border-radius: 0 0 var(--radius) var(--radius); }
+    .ds-preview { display: block; width: 100%; height: calc(100vh - 210px); min-height: 520px; border: none; border-radius: 12px; background: #fbfbfd; box-shadow: 0 1px 3px rgba(0,0,0,0.25), 0 10px 40px rgba(0,0,0,0.22); }
+    .ds-markdown { margin: 0; height: calc(100vh - 210px); min-height: 520px; overflow: auto; padding: 1.25rem 1.5rem; border-radius: 12px; background: var(--bg2); border: 1px solid var(--border); font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.7; color: var(--text1); white-space: pre-wrap; }
+    .ds-preview[hidden], .ds-markdown[hidden] { display: none; }
+    @media (max-width: 980px) { .ds-studio { grid-template-columns: 1fr; } .ds-side { position: static; max-height: 60vh; } }
 
     /* --- Light theme --- */
     [data-theme="light"] {
@@ -1084,12 +1090,18 @@
       --border3: rgba(0,0,0,0.22);
       --text: #0f1729;
       --text1: #1e2640;
-      --text2: #4a5270;
-      --text3: #697090;
-      --pass: #079668;
-      --fail: #d92626;
+      --text2: #3f4660;
+      --text3: #5a6180;
+      --pass-text: #065f46;
+      --fail-text: #991b1b;
+      --skip-text: #4a42e0;
+      --flaky-text: #92400e;
+      --on-accent: #fff;
+      --err-text: #b91c1c;
+      --pass: #047857;
+      --fail: #b91c1c;
       --skip: #4a42e0;
-      --flaky: #d08a06;
+      --flaky: #92400e;
       --accent: #4a42e0;
       --accent2: #3d36c4;
       --accent-glow: rgba(74,66,224,0.13);
@@ -1179,11 +1191,11 @@
 </head>
 <body>
 
-<div class="topbar">
+<header class="topbar">
   <div class="topbar-brand">
     <div class="topbar-logo">&#127917;</div>
     <div class="topbar-brand-text">
-      <span id="brand-title"></span>
+      <h1 id="brand-title"></h1>
       <span class="topbar-brand-subtitle">Spec Documentation</span>
     </div>
   </div>
@@ -1193,19 +1205,19 @@
       <span class="topbar-meta-sep"></span>
       <span class="topbar-meta-item" id="meta-duration"></span>
     </div>
-    <button class="btn-theme-toggle" id="btnThemeToggle" title="Toggle light/dark theme">&#9728;&#65039;</button>
+    <button class="btn-theme-toggle" id="btnThemeToggle" title="Change theme" aria-label="Change theme">&#9728;&#65039;</button>
     <button class="btn-sm btn-share" id="btnShare">&#128279; Share</button>
     <button class="btn-sm btn-export" id="btnExportPdf">&#11014; Export</button>
   </div>
-</div>
+</header>
 
-<div id="failure-banner" class="failure-banner">
+<section id="failure-banner" class="failure-banner" aria-label="Failures">
   <div class="failure-banner-msg" id="banner-msg"></div>
   <button class="failure-banner-btn" onclick="jumpToFailed()">View failures &#8594;</button>
-</div>
+</section>
 
-<nav class="page-nav" id="pageNav">
-  <button class="page-nav-btn active" data-page="overview">&#128202; Overview</button>
+<nav class="page-nav" id="pageNav" aria-label="Report sections">
+  <button class="page-nav-btn active" data-page="overview" aria-current="page">&#128202; Overview</button>
   <button class="page-nav-btn" data-page="tests">&#129514; Tests</button>
   <button class="page-nav-btn" data-page="ai">&#129302; AI Insights</button>
   <button class="page-nav-btn" data-page="trends">&#128200; Trends</button>
@@ -1213,7 +1225,7 @@
   <button class="page-nav-btn" id="navTraceability" data-page="traceability">&#128279; Traceability</button>
 </nav>
 
-<div class="container">
+<main class="container">
 
   <!-- Overview Page -->
   <div class="page-panel active" id="page-overview">
@@ -1250,6 +1262,8 @@
     <section class="section" id="healer-activity-section"></section>
 
     <section class="section" id="exec-summary-section"></section>
+
+    <section class="section" id="agentic-insights-section" style="display:none"></section>
   </div>
 
   <!-- Tests Page -->
@@ -1309,9 +1323,7 @@
         <div class="trends-page-title">Run History &amp; Trends</div>
         <div class="trends-page-subtitle" id="trends-subtitle">Analyzing patterns across recent test runs</div>
       </div>
-      <div class="trends-header-right" id="trends-header-actions">
-        <button class="btn-sm" id="btnExportTrends">&#11014; Export Report</button>
-      </div>
+      <div class="trends-header-right" id="trends-header-actions"></div>
     </div>
     <div class="trends-charts-row" id="trends-charts-row"></div>
     <div class="trends-history-card" id="trends-rootcause-card">
@@ -1334,86 +1346,74 @@
     </div>
   </div>
 
-  <!-- Docs Page -->
+  <!-- Docs Page ("Docs Studio": tree + search + filters + live export preview) -->
   <div class="page-panel" id="page-docs">
-    <!-- Docs toolbar: features count + format + view toggle -->
-    <div class="docs-new-toolbar">
-      <div class="docs-new-toolbar-left">
-        <span class="docs-toolbar-section-label">FEATURES</span>
-        <span class="docs-features-badge" id="docsFeatureCount">0 selected</span>
-        <div class="docs-toolbar-sep"></div>
-        <span class="docs-toolbar-section-label">FORMAT</span>
-        <div class="docs-format-group" id="docsFormatGroup">
-          <button class="docs-fmt-btn active" data-doc-tab="md">&#128196; Markdown</button>
-          <button class="docs-fmt-btn" data-doc-tab="html">&#127760; HTML</button>
-          <button class="docs-fmt-btn" data-doc-tab="json" style="display:none">&#123;&#125; JSON</button>
+    <div class="ds-toolbar">
+      <label class="ds-search">
+        <span class="ds-search-icon" aria-hidden="true">&#9906;</span>
+        <input id="dsSearch" type="search" placeholder="Search features, scenarios, steps, tags&#8230;" aria-label="Search documentation" autocomplete="off">
+        <kbd>/</kbd>
+      </label>
+      <div class="ds-chips" id="dsStatus" role="group" aria-label="Status"></div>
+      <details class="ds-pop" id="dsTagsPop">
+        <summary class="ds-chip"><span id="dsTagsLabel">Tags</span> &#9662;</summary>
+        <div class="ds-pop-body">
+          <div class="ds-seg-ctl" role="group" aria-label="Tag matching">
+            <button data-ds-tagmode="any" aria-pressed="true">Any tag</button>
+            <button data-ds-tagmode="all" aria-pressed="false">All tags</button>
+          </div>
+          <div class="ds-tag-list" id="dsTagList"></div>
         </div>
-        <div class="docs-toolbar-sep"></div>
-        <div class="docs-view-group">
-          <button class="docs-view-btn active" data-doc-view="source">&#60;/&#62; Source</button>
-          <button class="docs-view-btn" data-doc-view="preview">&#128065; Preview</button>
+      </details>
+    </div>
+
+    <div class="ds-studio">
+      <aside class="ds-side" aria-label="Features and scenarios">
+        <div class="ds-side-head">
+          <label class="ds-all"><input type="checkbox" id="dsAll" class="ds-cb" checked> <span id="dsTreeMeta"></span></label>
+          <span class="ds-side-actions">
+            <button class="ds-link" data-ds-action="expand">Expand</button>
+            <button class="ds-link" data-ds-action="collapse">Collapse</button>
+          </span>
         </div>
-      </div>
-      <!-- Hidden elements for JS compatibility -->
-      <div style="display:none">
-        <div class="doc-view-tabs">
-          <button class="doc-tab-btn active" data-doc-tab="md">Markdown</button>
-          <button class="doc-tab-btn" data-doc-tab="html">Preview</button>
-        </div>
-        <button id="docCopyBtn"></button>
-        <button id="docDownloadMdBtn"></button>
-        <button id="docDownloadHtmlBtn"></button>
-        <button id="docExportPdfBtn"></button>
-        <div id="docs-header-actions"></div>
-        <div id="docs-format-actions"></div>
-        <div class="docs-feature-dropdown" id="docsFeatureDropdownWrap">
-          <button class="btn-sm docs-feature-trigger" id="docsFeatureTrigger"></button>
-          <div class="docs-feature-panel" id="docsFeaturePanel">
-            <div class="docs-feature-panel-hdr">
-              <div style="display:flex;gap:4px">
-                <button class="btn-sm" id="docSelectAll">All</button>
-                <button class="btn-sm" id="docSelectNone">None</button>
+        <div class="ds-tree" id="dsTree" role="tree" aria-label="Features" aria-multiselectable="true"></div>
+      </aside>
+
+      <section class="ds-main" aria-label="Document preview">
+        <div class="ds-main-head">
+          <div class="ds-seg-ctl" role="group" aria-label="Preview format">
+            <button data-ds-view="doc" aria-pressed="true">Document</button>
+            <button data-ds-view="md" aria-pressed="false">Markdown</button>
+          </div>
+          <span class="ds-export-count" id="dsExportCount" aria-live="polite"></span>
+          <details class="ds-pop ds-pop-right">
+            <summary class="ds-btn">&#9881; Options</summary>
+            <div class="ds-pop-body ds-opts">
+              <label class="ds-field">Document title<input id="dsOptTitle" type="text"></label>
+              <label class="ds-switch"><input type="checkbox" data-ds-opt="status" checked><span></span>Test status</label>
+              <label class="ds-switch"><input type="checkbox" data-ds-opt="steps" checked><span></span>Steps</label>
+              <label class="ds-switch"><input type="checkbox" data-ds-opt="tags" checked><span></span>Tags</label>
+              <label class="ds-switch"><input type="checkbox" data-ds-opt="durations"><span></span>Durations</label>
+              <label class="ds-switch"><input type="checkbox" data-ds-opt="screenshots" checked><span></span>Screenshots</label>
+            </div>
+          </details>
+          <div class="ds-split">
+            <button class="ds-btn ds-btn-primary" data-ds-dl="html">&#11015; Download HTML</button>
+            <details class="ds-pop ds-pop-right">
+              <summary class="ds-btn ds-btn-primary ds-split-more" aria-label="More export formats">&#9662;</summary>
+              <div class="ds-pop-body ds-menu">
+                <button data-ds-dl="html">HTML document</button>
+                <button data-ds-dl="md">Markdown (.md)</button>
+                <button data-ds-dl="pdf">Print / PDF</button>
               </div>
-            </div>
-            <div class="doc-feature-checks" id="docFeatureFilter"></div>
+            </details>
           </div>
         </div>
-        <div class="docs-toolbar">
-          <div class="docs-toolbar-left">
-            <div class="filter-group">
-              <button class="filter-btn active" data-doc-status="all">All</button>
-              <button class="filter-btn" data-doc-status="passed">Passed</button>
-              <button class="filter-btn" data-doc-status="failed">Failed</button>
-            </div>
-          </div>
+        <div class="ds-canvas">
+          <iframe id="dsPreview" class="ds-preview" title="Documentation preview"></iframe>
+          <pre id="dsMarkdown" class="ds-markdown" tabindex="0" hidden></pre>
         </div>
-      </div>
-    </div>
-
-    <!-- Document area -->
-    <div class="docs-doc-area">
-      <div class="docs-doc-header">
-        <div class="docs-doc-header-left">
-          <span class="docs-doc-format-badge" id="docsDocFormatBadge">&#128196; MARKDOWN Document</span>
-        </div>
-        <button class="btn-sm btn-export" id="docDownloadMdBtnHdr">&#11014; Export</button>
-        <button class="btn-sm" id="docDownloadHtmlBtnHdr" style="display:none">&#11014; Export HTML</button>
-      </div>
-      <div class="doc-tab-panel active" id="doc-tab-md">
-        <pre id="docMarkdownContent" class="doc-pre docs-pre-new"></pre>
-      </div>
-      <div class="doc-tab-panel" id="doc-tab-html">
-        <iframe id="docHtmlPreview" class="doc-iframe" title="HTML Documentation Preview"></iframe>
-      </div>
-    </div>
-
-    <!-- Feature Selection -->
-    <div class="docs-feature-selection">
-      <div class="docs-feature-selection-header">
-        <div class="docs-feature-sel-title">Feature Selection</div>
-        <div class="docs-feature-sel-subtitle">Choose which features to include in the export</div>
-      </div>
-      <div class="docs-feature-grid" id="docsFeatureGrid"></div>
+      </section>
     </div>
   </div>
 
@@ -1423,9 +1423,9 @@
   </div>
 
   <div class="footer" id="footer"></div>
-</div>
+</main>
 
-<button class="scroll-top" id="scrollTopBtn" title="Back to top">&#8593;</button>
+<button class="scroll-top" id="scrollTopBtn" title="Back to top" aria-label="Back to top">&#8593;</button>
 
 <div class="gallery-overlay" id="galleryOverlay">
   <div class="gallery-panel" role="dialog" aria-modal="true" aria-label="Screenshot gallery">
@@ -1470,10 +1470,13 @@
   const flakinessScores = (report.flakinessScores && typeof report.flakinessScores === 'object') ? report.flakinessScores : {};
   const traceabilityIndex = (report.traceabilityIndex && typeof report.traceabilityIndex === 'object') ? report.traceabilityIndex : null;
   const healingSummary = (report.healingSummary && typeof report.healingSummary === 'object') ? report.healingSummary : null;
+  const agenticInsights = (report.agenticInsights && typeof report.agenticInsights === 'object') ? report.agenticInsights : null;
   const galleryState = { items: [], index: 0, timer: null, title: '' };
 
+  // Same key as buildTestSnapshots (src/utils/rootCauseTrends.ts).
+  var multiProject = new Set(tests.map(function(t) { return t.projectName || ''; })).size > 1;
   function getFlakinessScore(test) {
-    var key = (test.file || '') + '::' + (test.title || '');
+    var key = (test.file || '') + '::' + (test.title || '') + (multiProject && test.projectName ? ' [' + test.projectName + ']' : '');
     return typeof flakinessScores[key] === 'number' ? flakinessScores[key] : -1;
   }
 
@@ -1606,13 +1609,15 @@
     if (tagsLower.indexOf('@unit') >= 0) return 'unit';
     // Check project name
     var proj = String(t.projectName || t.browser || '').toLowerCase();
-    if (proj.includes('api')) return 'api';
+    // "api" as its own word, so "rapid" or "capital" don't count; _ - and digits separate words
+    var apiWord = /(^|[^a-z])api([^a-z]|$)/;
+    if (apiWord.test(proj)) return 'api';
     // Check file path
     if (f.includes('/api/') || f.includes('\\api\\')) return 'api';
     if (f.includes('/ui/') || f.includes('\\ui\\') || f.includes('/e2e/') || f.includes('\\e2e\\')) return 'ui';
     if (f.includes('/unit/') || f.includes('\\unit\\')) return 'unit';
     // Check title
-    if (title.includes('api ') || title.startsWith('api:') || fullName.includes('api')) return 'api';
+    if (apiWord.test(title) || apiWord.test(fullName)) return 'api';
     return 'other';
   }
 
@@ -1708,6 +1713,9 @@
         }),
         test: test
       };
+      // With test.step() titles, those are the readable behaviours: leave out the raw actions inside them.
+      var namedSteps = scenario.steps.filter(function(s) { return s.category === 'test.step'; });
+      if (namedSteps.length > 0) scenario.steps = namedSteps;
       if (scenario.steps.length === 0 && ns === 'failed' && test.errorMessage) {
         scenario.steps.push({ name: 'Test execution', status: 'failed', duration: test.durationMs || 0, error: test.errorMessage, category: 'test' });
       } else if (scenario.steps.length === 0 && ns === 'passed') {
@@ -1746,14 +1754,50 @@
   function sortByDurationDesc(arr) { return arr.slice().sort((a, b) => (b.durationMs || 0) - (a.durationMs || 0)); }
 
   function copyToClipboard(text, btn) {
+    var label = btn.getAttribute('data-label') || btn.textContent;
+    btn.setAttribute('data-label', label);
     navigator.clipboard.writeText(text).then(function() {
       btn.textContent = 'Copied!'; btn.classList.add('copied');
-      setTimeout(function() { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1800);
+      setTimeout(function() { btn.textContent = label; btn.classList.remove('copied'); }, 1800);
     }).catch(function() {
-      btn.textContent = 'Failed'; setTimeout(function() { btn.textContent = 'Copy'; }, 1500);
+      btn.textContent = 'Failed'; setTimeout(function() { btn.textContent = label; }, 1500);
     });
   }
   window.copyToClipboard = copyToClipboard;
+
+  // A self-contained prompt for any AI chat: no API key needed, nothing leaves the page until the user pastes it.
+  window.copyFailurePrompt = function(id, btn) {
+    var t = tests.find(function(x) { return x.id === id; });
+    if (!t) return;
+    var parts = [
+      'My Playwright test fails. Explain the most likely root cause and the fix (test code or app), with code.',
+      '',
+      'Test: ' + t.fullName.split(' \u203a ').filter(function(x) { return x.trim(); }).join(' \u203a '),
+      'File: ' + t.file + (t.errorSnippet ? ':' + t.errorSnippet.line : '') + (t.projectName ? '  (project: ' + t.projectName + ')' : ''),
+      '',
+      'Error:',
+      '\x60\x60\x60',
+      (t.errorMessage || '').trim(),
+      '\x60\x60\x60'
+    ];
+    if (t.errorSnippet && t.errorSnippet.lines) {
+      parts.push('', 'Code (line ' + t.errorSnippet.line + ' failed):', '\x60\x60\x60ts');
+      t.errorSnippet.lines.forEach(function(l) { parts.push((l.isError ? '> ' : '  ') + l.num + ' | ' + l.text); });
+      parts.push('\x60\x60\x60');
+    }
+    var steps = (t.steps || []).filter(function(s) { return s.category === 'test.step' || s.category === 'expect' || s.status === 'failed'; }).slice(-15);
+    if (steps.length) {
+      parts.push('', 'Last steps:');
+      steps.forEach(function(s) { parts.push('- ' + (s.status === 'failed' ? '[FAILED] ' : '') + s.title); });
+    }
+    if (t.attempts && t.attempts.length) {
+      parts.push('', 'Earlier attempts:');
+      t.attempts.forEach(function(a) { parts.push('- attempt ' + (a.retry + 1) + ': ' + a.status + (a.errorMessage ? ' \u2014 ' + a.errorMessage : '')); });
+    }
+    var logs = (t.consoleLogs || []).map(function(l) { return l.message; }).join('').trim();
+    if (logs) parts.push('', 'Console output (last lines):', '\x60\x60\x60', logs.split('\n').slice(-20).join('\n'), '\x60\x60\x60');
+    copyToClipboard(parts.join('\n'), btn);
+  };
 
   function countAllScreenshots() {
     var count = 0;
@@ -2127,10 +2171,12 @@
       '</div>';
   }
 
-  function renderBehavioursSection(behaviours) {
+  function renderBehavioursSection(behaviours, failed) {
     if (!behaviours || behaviours.length === 0) return '';
-    var rows = behaviours.map(function(b) {
-      return '<li class="behaviour-item">' + escHtml(b) + '</li>';
+    // Behaviours are recorded as the test runs, so in a failed test the last one is where it stopped.
+    var rows = behaviours.map(function(b, i) {
+      var cls = failed && i === behaviours.length - 1 ? 'behaviour-item behaviour-failed' : 'behaviour-item';
+      return '<li class="' + cls + '">' + escHtml(b) + '</li>';
     }).join('');
     return '<div class="behaviours-section"><ul class="behaviours-list">' + rows + '</ul></div>';
   }
@@ -2233,7 +2279,7 @@
         (isFailed && step.error ? '<div class="step-error">' + escHtml(step.error) + '</div>' : '') + ssHtml + '</td>' +
         '<td style="width:72px;text-align:right;white-space:nowrap;color:var(--text2);font-family:var(--font-mono)">' + formatMs(step.durationMs || 0) + '</td></tr>';
     }).join('');
-    return '<div class="steps-section"><table class="steps-table"><thead><tr><th></th><th><span class="bdd-label bdd-step" style="margin-right:4px">Steps</span></th><th style="text-align:right">Duration</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+    return '<div class="steps-section"><table class="steps-table"><thead><tr><th><span class="sr-only">Status</span></th><th><span class="bdd-label bdd-step" style="margin-right:4px">Steps</span></th><th style="text-align:right">Duration</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
   }
 
   function renderTestAIInsight(test) {
@@ -2294,7 +2340,8 @@
     var errorHtml = '';
     if (isFailed && test.errorMessage) {
       var safeErr = escHtml(test.errorMessage);
-      errorHtml = '<div class="test-error"><button class="copy-btn" onclick="copyToClipboard(this.nextElementSibling.textContent, this)">Copy</button><pre>' + safeErr + '</pre></div>' + renderCodeSnippet(test.errorSnippet);
+      errorHtml = '<div class="test-error"><button class="copy-btn" onclick="copyToClipboard(this.nextElementSibling.textContent, this)">Copy</button><pre>' + safeErr + '</pre></div>' + renderCodeSnippet(test.errorSnippet) +
+        '<button class="btn-sm prompt-btn" onclick="copyFailurePrompt(\'' + escHtml(test.id || '') + '\', this)" title="Copy this failure as a prompt to paste into ChatGPT, Claude or Copilot">\ud83e\udd16 Copy prompt for AI</button>';
     }
 
     var tt = testType(test);
@@ -2302,11 +2349,11 @@
     var tagsAttr = testTags.join(',');
     var typePillHtml = '<span class="test-type-pill test-type-' + tt + '">' + (tt === 'other' ? '' : tt.toUpperCase()) + '</span>';
     var tagPillsHtml = testTags.map(function(tag) {
-      return '<span class="test-tag-pill" onclick="event.stopPropagation();filterByTag(\''+escHtml(tag)+'\')">' + escHtml(tag) + '</span>';
+      return '<span class="test-tag-pill" data-tag="' + escHtml(tag) + '" onclick="event.stopPropagation();filterByTag(this.dataset.tag)">' + escHtml(tag) + '</span>';
     }).join('');
 
-    return '<div class="test-detail-block" data-status="' + ns + '" data-scope="' + testScope(test) + '" data-type="' + tt + '" data-tags="' + escHtml(tagsAttr) + '" data-source="' + (test.source || 'automated') + '">' +
-      '<div class="test-detail-header" onclick="toggleTestDetail(this)">' +
+    return '<div class="test-detail-block" data-id="' + escHtml(test.id || '') + '" data-status="' + ns + '" data-flaky="' + (test.flaky ? 'true' : 'false') + '" data-scope="' + testScope(test) + '" data-type="' + tt + '" data-tags="' + escHtml(tagsAttr) + '" data-source="' + (test.source || 'automated') + '">' +
+      '<div class="test-detail-header" onclick="toggleTestDetail(this)" role="button" tabindex="0" aria-expanded="' + (shouldExpand ? 'true' : 'false') + '">' +
         '<div style="display:flex;align-items:center;gap:7px;flex:1;min-width:0">' +
           '<span class="status-icon ' + statusClass(ns) + '">' + statusSymbol(ns) + '</span>' +
           (test.source === 'manual' ? '<span class="media-pill manual-pill">\u270e Manual</span>' : '') +
@@ -2315,7 +2362,7 @@
           '<span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:0.82rem;font-weight:600">' + escHtml(test.title || test.fullName) + '</span>' +
           tagPillsHtml +
           (behaviours ? '<span class="media-pill behaviour-pill">' + behaviours.length + ' behaviours</span>' : (steps.length > 0 ? '<span class="media-pill">' + steps.length + ' steps</span>' : '')) +
-          (!behaviours && failedSteps > 0 ? '<span class="media-pill" style="background:rgba(239,68,68,0.14);color:var(--fail)">' + failedSteps + ' failed</span>' : '') +
+          (!behaviours && failedSteps > 0 ? '<span class="media-pill" style="background:rgba(239,68,68,0.14);color:var(--fail-text)">' + failedSteps + ' failed</span>' : '') +
           (apiCallCount > 0 ? '<span class="media-pill api-pill">' + apiCallCount + (apiCallCount === 1 ? ' API call' : ' API calls') + '</span>' : '') +
           (combined.screenshots.length > 0 ? '<span class="media-pill">\ud83d\udcf7 ' + combined.screenshots.length + '</span>' : '') +
           (combined.videos.length > 0 ? '<span class="media-pill">\ud83c\udfac ' + combined.videos.length + '</span>' : '') +
@@ -2331,8 +2378,8 @@
             var lower = proj.toLowerCase();
             var icon = lower === 'chromium' ? '\ud83d\udfe2' : lower === 'firefox' ? '\ud83e\uddb8' : lower === 'webkit' || lower === 'safari' ? '\ud83c\udf0a' : lower === 'api' ? '\ud83d\udd17' : '\ud83c\udf10';
             var bg = lower === 'chromium' ? 'rgba(34,197,94,0.13)' : lower === 'firefox' ? 'rgba(249,115,22,0.15)' : lower === 'webkit' || lower === 'safari' ? 'rgba(99,102,241,0.15)' : lower === 'api' ? 'rgba(20,184,166,0.13)' : 'var(--bg4)';
-            var color = lower === 'chromium' ? '#22c55e' : lower === 'firefox' ? '#f97316' : lower === 'webkit' || lower === 'safari' ? '#818cf8' : lower === 'api' ? '#14b8a6' : 'var(--text3)';
-            return '<span style="font-size:0.67rem;font-weight:600;color:' + color + ';background:' + bg + ';padding:2px 8px;border-radius:20px;letter-spacing:0.01em">' + icon + ' ' + escHtml(proj) + '</span>';
+            var color = lower === 'chromium' ? '#22c55e' : lower === 'firefox' ? '#f97316' : lower === 'webkit' || lower === 'safari' ? '#a5b4fc' : lower === 'api' ? '#14b8a6' : 'var(--text2)';
+            return '<span class="browser-pill" style="font-size:0.67rem;font-weight:600;color:' + color + ';background:' + bg + ';padding:2px 8px;border-radius:20px;letter-spacing:0.01em">' + icon + ' ' + escHtml(proj) + '</span>';
           })() +
           '<span style="font-size:0.7rem;color:var(--text2);font-family:var(--font-mono)">' + formatMs(test.durationMs || 0) + '</span>' +
           '<span class="suite-toggle' + (shouldExpand ? ' open' : '') + '">\u25b6</span>' +
@@ -2340,9 +2387,42 @@
       '</div>' +
       '<div class="test-detail-body' + (shouldExpand ? ' open' : '') + '" id="' + detailId + '">' +
         (test.scenarioDescription ? '<div class="scenario-description">' + escHtml(test.scenarioDescription) + '</div>' : '') +
-        errorHtml + renderTestAIInsight(test) + renderHealingDiffPanel(test.healingEvent) + (behaviours ? renderBehavioursSection(behaviours) : renderStepsTable(steps, detailId)) + (apiEntries ? renderApiSection(apiEntries) : '') + ssGalleryHtml + videoHtml +
+        errorHtml + renderTestAIInsight(test) + renderHealingDiffPanel(test.healingEvent) + (behaviours ? renderBehavioursSection(behaviours, isFailed) : renderStepsTable(steps, detailId)) + (apiEntries ? renderApiSection(apiEntries) : '') + ssGalleryHtml + videoHtml + renderTraces(test) + renderAttempts(test) + renderConsole(test) +
       '</div>' +
     '</div>';
+  }
+
+  // Traces open in the hosted Trace Viewer when the report is served over http(s); from a file, it shows the command instead.
+  function renderTraces(test) {
+    var traces = (test.artifacts && test.artifacts.traces) || [];
+    if (traces.length === 0) return '';
+    var served = location.protocol === 'http:' || location.protocol === 'https:';
+    return '<div class="video-section">' + traces.map(function(tp, i) {
+      var href = normalizeMediaPath(tp);
+      var open = served
+        ? '<a class="artifact-link" href="https://trace.playwright.dev/?trace=' + encodeURIComponent(new URL(href, location.href).href) + '" target="_blank" rel="noreferrer">Open in Trace Viewer \u2197</a>'
+        : '<div class="artifact-link"><code>npx playwright show-trace ' + escHtml(href) + '</code></div>';
+      return '<div class="artifact-card"><div class="artifact-label">Trace' + (traces.length > 1 ? ' ' + (i + 1) : '') + '</div>' + open +
+        '<a class="artifact-link" href="' + escHtml(href) + '" download>Download trace.zip</a></div>';
+    }).join('') + '</div>';
+  }
+
+  function renderConsole(test) {
+    var logs = test.consoleLogs || [];
+    if (!logs.length) return '';
+    var text = logs.map(function(l) { return (l.stream === 'stderr' ? '[stderr] ' : '') + l.message; }).join('');
+    if (text.length > 20000) text = '\u2026 (earlier output cut)\n' + text.slice(-20000);
+    return '<details class="console-section"><summary>Console output (' + logs.length + ')</summary><pre tabindex="0">' + escHtml(text) + '</pre></details>';
+  }
+
+  function renderAttempts(test) {
+    if (!test.attempts || test.attempts.length === 0) return '';
+    var rows = test.attempts.map(function(a) {
+      var ns = a.status === 'timedOut' ? 'failed' : a.status;
+      return '<li><span class="status-icon ' + statusClass(ns) + '">' + statusSymbol(ns) + '</span> Attempt ' + (a.retry + 1) + ': ' + escHtml(a.status) +
+        ' in ' + formatMs(a.durationMs || 0) + (a.errorMessage ? ' \u2014 <code>' + escHtml(a.errorMessage) + '</code>' : '') + '</li>';
+    }).join('');
+    return '<div class="attempts-section"><div class="attempts-title">Earlier attempts (final: attempt ' + (test.retryIndex + 1) + ')</div><ul>' + rows + '</ul></div>';
   }
 
   function renderSuiteBlocks(sourceTests, containerId, expandFailed) {
@@ -2364,7 +2444,7 @@
         return renderTestDetailBlock(test, 'feat' + fi + '-sc' + ti, expandFailed);
       }).join('');
       return '<div class="suite-block ' + (failed > 0 ? 'suite-failed' : 'suite-passed') + '">' +
-        '<div class="suite-header" onclick="toggleSuite(this)">' +
+        '<div class="suite-header" onclick="toggleSuite(this)" role="button" tabindex="0" aria-expanded="' + (shouldOpen ? 'true' : 'false') + '">' +
           '<div class="suite-header-left">' +
             '<span class="suite-toggle ' + (shouldOpen ? 'open' : '') + '">\u25b6</span>' +
             '<div style="min-width:0">' +
@@ -3114,7 +3194,12 @@
 
     var mapping = traceabilityIndex.mapping  || {};
     var testStatusMap = {};
-    tests.forEach(function(t) { testStatusMap[t.file] = t.status; });
+    // One status per test file: failed if any test in it failed, else passed if any passed.
+    tests.forEach(function(t) {
+      var ns = t.status === 'timedOut' ? 'failed' : t.status;
+      var cur = testStatusMap[t.file];
+      if (!cur || ns === 'failed' || (cur !== 'failed' && ns === 'passed')) testStatusMap[t.file] = ns;
+    });
 
     var healSignalHtml = '';
     if (healingSummary) {
@@ -3135,6 +3220,7 @@
     var totalSpecs = traceabilityIndex.specs.length;
     var satisfiedSpecs = 0;
     var failedSpecs = 0;
+    var untestedSpecs = 0;
 
     var reqCardsHtml = traceabilityIndex.specs.map(function(spec, idx) {
       var linkedTests = Array.isArray(mapping[spec.filePath]) ? mapping[spec.filePath] : [];
@@ -3166,8 +3252,9 @@
       var isNotMet = failedTests > 0;
       if (isSatisfied) satisfiedSpecs++;
       if (isNotMet) failedSpecs++;
+      if (totalLinked === 0) untestedSpecs++;
       var statusCls = isSatisfied ? 'treq-status-ok' : isNotMet ? 'treq-status-fail' : 'treq-status-partial';
-      var statusLabel = isSatisfied ? '\u2713 Satisfied' : isNotMet ? '\u26d4 Not Met' : '\u25cb Partial';
+      var statusLabel = isSatisfied ? '\u2713 Satisfied' : isNotMet ? '\u26d4 Not Met' : totalLinked === 0 ? '\u25cb No tests yet' : '\u25cb Partial';
       var barColor = isSatisfied ? 'var(--pass)' : isNotMet ? 'var(--flaky)' : 'var(--text3)';
       var reqNum = 'REQ-' + String(idx + 1).padStart(3, '0');
       return '<div class="treq-card ' + (isNotMet ? 'treq-card-fail' : isSatisfied ? 'treq-card-pass' : '') + '">' +
@@ -3190,7 +3277,8 @@
       '</div>';
     }).join('');
 
-    var overallCoverage = totalSpecs > 0 ? Math.round(((totalSpecs - failedSpecs) / totalSpecs) * 100) : 0;
+    // Coverage: share of requirements that have at least one test.
+    var overallCoverage = totalSpecs > 0 ? Math.round(((totalSpecs - untestedSpecs) / totalSpecs) * 100) : 0;
 
     section.innerHTML =
       '<div class="treq-page-header">' +
@@ -3205,6 +3293,7 @@
           '<div class="treq-stat-label">OVERALL COVERAGE</div>' +
           '<div class="treq-stat-value" style="color:var(--accent)">' + overallCoverage + '%</div>' +
           '<div class="treq-stat-bar-bg"><div class="treq-stat-bar-fill" style="width:' + overallCoverage + '%;background:var(--accent2)"></div></div>' +
+          '<div style="font-size:0.72rem;color:var(--text3);margin-top:4px">' + untestedSpecs + (untestedSpecs === 1 ? ' requirement has' : ' requirements have') + ' no tests yet</div>' +
         '</div>' +
         '<div class="treq-stat-card">' +
           '<div class="treq-stat-label">REQUIREMENTS MET</div>' +
@@ -3221,9 +3310,84 @@
       '<div class="treq-cards-list">' + reqCardsHtml + '</div>';
   }
 
+  // ── Agentic Insights ──────────────────────────────────────────────────────
+  function renderAgenticInsights() {
+    var section = document.getElementById('agentic-insights-section');
+    if (!section) return;
+    if (!agenticInsights) return;
+
+    section.style.display = '';
+
+    var priIcon = { high: '\ud83d\udd34', medium: '\ud83d\udfe1', low: '\ud83d\udfe2' };
+
+    // Summary bar
+    var html = '<div class="section-header"><div class="section-title">\ud83e\udd16 Agentic Insights</div></div>';
+    html += '<div style="font-size:0.88rem;color:var(--text2);margin-bottom:1.25rem;line-height:1.6">' + escHtml(agenticInsights.summary) + '</div>';
+
+    // Recommendations
+    var recs = Array.isArray(agenticInsights.recommendations) ? agenticInsights.recommendations : [];
+    if (recs.length > 0) {
+      html += '<div style="font-size:0.78rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:0.75rem">Recommendations</div>';
+      html += '<div style="display:flex;flex-direction:column;gap:0.6rem">';
+      for (var ri = 0; ri < recs.length; ri++) {
+        var rec = recs[ri];
+        var icon = priIcon[rec.priority] || '\u2022';
+        html +=
+          '<div style="display:flex;gap:0.7rem;align-items:flex-start;padding:0.6rem 0.9rem;background:var(--card2);border-radius:8px;border-left:3px solid var(--' + (rec.priority === 'high' ? 'fail' : rec.priority === 'medium' ? 'warn' : 'pass') + ')">' +
+            '<span style="font-size:1rem;line-height:1.4;flex-shrink:0">' + icon + '</span>' +
+            '<div>' +
+              '<div style="font-size:0.7rem;font-weight:700;color:var(--text3);text-transform:uppercase;margin-bottom:0.2rem">' + escHtml(rec.priority) + ' \u00b7 ' + escHtml(rec.type.replace(/_/g,' ')) + '</div>' +
+              '<div style="font-size:0.82rem;color:var(--text1)">' + escHtml(rec.action) + '</div>' +
+            '</div>' +
+          '</div>';
+      }
+      html += '</div>';
+    }
+
+    // Overlap groups (collapsible)
+    var groups = Array.isArray(agenticInsights.overlapGroups) ? agenticInsights.overlapGroups : [];
+    if (groups.length > 0) {
+      html += '<details style="margin-top:1.25rem"><summary style="cursor:pointer;font-size:0.78rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.07em">Step Overlap Groups (' + groups.length + ')</summary>';
+      html += '<div style="margin-top:0.75rem;display:flex;flex-direction:column;gap:0.5rem">';
+      for (var gi = 0; gi < groups.length; gi++) {
+        var g = groups[gi];
+        html +=
+          '<div style="padding:0.6rem 0.9rem;background:var(--card2);border-radius:8px">' +
+            '<div style="font-size:0.8rem;font-weight:600;color:var(--text1);margin-bottom:0.3rem">' + escHtml(g.testTitles.join(' \u00b7 ')) + '</div>' +
+            '<div style="font-size:0.7rem;color:var(--text3)">Similarity: ' + g.similarity + ' \u00b7 ' + escHtml(g.recommendation.replace(/_/g,' ')) + '</div>' +
+            '<div style="font-size:0.7rem;color:var(--text3);margin-top:0.25rem">Shared: ' + escHtml(g.sharedSteps.slice(0,5).join(', ')) + (g.sharedSteps.length > 5 ? ', \u2026' : '') + '</div>' +
+          '</div>';
+      }
+      html += '</div></details>';
+    }
+
+    // API conversion candidates (collapsible)
+    var cands = Array.isArray(agenticInsights.apiCandidates) ? agenticInsights.apiCandidates : [];
+    if (cands.length > 0) {
+      html += '<details style="margin-top:0.75rem"><summary style="cursor:pointer;font-size:0.78rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.07em">API Conversion Opportunities (' + cands.length + ')</summary>';
+      html += '<div style="margin-top:0.75rem;display:flex;flex-direction:column;gap:0.5rem">';
+      for (var ci = 0; ci < cands.length; ci++) {
+        var cand = cands[ci];
+        var scoreClass = cand.conversionClass === 'pure-api' ? 'var(--pass)' : cand.conversionClass === 'network-interception' ? 'var(--warn)' : 'var(--text3)';
+        html +=
+          '<div style="padding:0.6rem 0.9rem;background:var(--card2);border-radius:8px">' +
+            '<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:0.2rem">' +
+              '<span style="font-size:0.8rem;font-weight:600;color:var(--text1)">' + escHtml(cand.testTitle) + '</span>' +
+              '<span style="font-size:0.7rem;font-weight:700;color:' + scoreClass + '">' + escHtml(cand.conversionClass) + ' ' + Math.round(cand.conversionScore * 100) + '%</span>' +
+            '</div>' +
+            '<div style="font-size:0.7rem;color:var(--text3)">' + escHtml(cand.suggestion) + '</div>' +
+          '</div>';
+      }
+      html += '</div></details>';
+    }
+
+    section.innerHTML = html;
+  }
+
 
 
   function applyFilters() {
+    document.querySelectorAll('.filter-btn[data-filter]').forEach(function(b) { b.setAttribute('aria-pressed', b.classList.contains('active') ? 'true' : 'false'); });
     const query = (document.getElementById('search-input').value || '').toLowerCase().trim();
     const activeStatuses = window.__activeStatuses || new Set(['all']);
     const activeType = window.__typeFilter || 'all';
@@ -3233,7 +3397,7 @@
     document.querySelectorAll('#suitesContainer .test-detail-block').forEach(function(row) {
       totalCount++;
       const st = row.getAttribute('data-status');
-      const matchStatus = activeStatuses.has('all') || activeStatuses.has(st);
+      const matchStatus = activeStatuses.has('all') || activeStatuses.has(st) || (activeStatuses.has('flaky') && row.getAttribute('data-flaky') === 'true');
       const rowType = row.getAttribute('data-type') || 'other';
       const matchType = activeType === 'all' || rowType === activeType;
       const rowTags = (row.getAttribute('data-tags') || '').split(',').filter(Boolean);
@@ -3344,7 +3508,7 @@
       order.forEach(function(t) {
         if (types[t]) {
           var label = t === 'other' ? 'Other' : t.toUpperCase();
-          html += '<button class="filter-btn type-btn" data-type="' + t + '">' + label + ' <span style="opacity:0.6;font-size:0.62rem">' + types[t] + '</span></button>';
+          html += '<button class="filter-btn type-btn" data-type="' + t + '">' + label + ' <span style="font-size:0.62rem">' + types[t] + '</span></button>';
         }
       });
       typeGroup.innerHTML = html;
@@ -3443,6 +3607,7 @@
     if (!body || !toggle) return;
     body.classList.toggle('open');
     toggle.classList.toggle('open');
+    header.setAttribute('aria-expanded', body.classList.contains('open') ? 'true' : 'false');
   };
   window.toggleTestDetail = function(header) {
     var body = header.nextElementSibling;
@@ -3450,6 +3615,10 @@
     if (!body) return;
     body.classList.toggle('open');
     if (toggle) toggle.classList.toggle('open');
+    var open = body.classList.contains('open');
+    header.setAttribute('aria-expanded', open ? 'true' : 'false');
+    var block = header.closest('#suitesContainer .test-detail-block');
+    if (block) setLocationHash(open ? 'tests/' + block.getAttribute('data-id') : 'tests');
   };
   window.toggleScreenshotGallery = function(button) {
     const panel = document.getElementById(button.getAttribute('data-target'));
@@ -3531,340 +3700,45 @@
     openGallery(items, Number(img.getAttribute('data-gallery-index') || '0'), 'Screenshot Gallery');
   };
 
-  function getDocFilteredTests() {
-    var statusFilter = document.querySelector('[data-doc-status].active');
-    var activeStatus = statusFilter ? statusFilter.getAttribute('data-doc-status') : 'all';
-
-    var totalFeatures = document.querySelectorAll('#docFeatureFilter input').length;
-    var checkedFeatures = [];
-    document.querySelectorAll('#docFeatureFilter input:checked').forEach(function(cb) {
-      checkedFeatures.push(cb.value);
-    });
-
-    return tests.filter(function(t) {
-      if (activeStatus === 'passed' && t.status !== 'passed') return false;
-      if (activeStatus === 'failed' && t.status !== 'failed') return false;
-      if (totalFeatures > 0 && checkedFeatures.length === 0) return false;
-      if (checkedFeatures.length > 0) {
-        var feat = (t.featureMeta && t.featureMeta.name) ? t.featureMeta.name : extractFeatureName(t);
-        if (checkedFeatures.indexOf(feat) === -1) return false;
-      }
-      return true;
-    });
+  // ─── Links to a view: #/<page> or #/tests/<test id> ───
+  function setLocationHash(path) {
+    if (history.replaceState) history.replaceState(null, '', '#/' + path);
   }
 
-  function generateDocumentation(filteredTests) {
-    var src = filteredTests || tests;
-    var features = buildBddHierarchy(src);
-    var lines = [];
-    lines.push('# ' + (report.title || 'Test Suite') + ' \u2014 Behaviour Specification');
-    lines.push('');
-    lines.push('> Describes the expected behaviours of the system under test.');
-    lines.push('');
-    for (var i = 0; i < features.length; i++) {
-      var f = features[i];
-      lines.push('## Feature: ' + f.name);
-      lines.push('');
-      if (f.description) { lines.push('> ' + f.description); lines.push(''); }
-      for (var j = 0; j < f.scenarios.length; j++) {
-        var sc = f.scenarios[j];
-        lines.push('### Scenario: ' + sc.name);
-        lines.push('');
-        if (sc.description) { lines.push('_' + sc.description + '_'); lines.push(''); }
-        if (sc.behaviours && sc.behaviours.length > 0) {
-          for (var k = 0; k < sc.behaviours.length; k++) {
-            lines.push('- ' + sc.behaviours[k]);
-          }
-          lines.push('');
-        } else {
-          var meaningfulSteps = sc.steps.filter(function(s) { return s.name && s.name !== 'Test execution'; });
-          if (meaningfulSteps.length > 0) {
-            for (var k = 0; k < meaningfulSteps.length; k++) {
-              lines.push('- ' + meaningfulSteps[k].name);
-            }
-            lines.push('');
-          }
-        }
-      }
-      lines.push('---');
-      lines.push('');
-    }
-    return lines.join('\n');
+  function openFromLocationHash() {
+    var parts = (location.hash || '').replace(/^#\/?/, '').split('/');
+    var navBtn = parts[0] && document.querySelector('.page-nav-btn[data-page="' + parts[0].replace(/[^a-z-]/g, '') + '"]');
+    if (!navBtn) return;
+    navBtn.click();
+    if (parts[0] !== 'tests' || !parts[1]) return;
+    var block = document.querySelector('#suitesContainer .test-detail-block[data-id="' + parts[1].replace(/[^A-Za-z0-9_-]/g, '') + '"]');
+    if (!block) return;
+    var suiteBody = block.closest('.suite-body');
+    if (suiteBody && !suiteBody.classList.contains('open')) toggleSuite(suiteBody.previousElementSibling);
+    var header = block.querySelector('.test-detail-header');
+    if (header && header.getAttribute('aria-expanded') !== 'true') toggleTestDetail(header);
+    block.scrollIntoView({ block: 'start' });
+    if (header) header.focus();
   }
 
-  function generateHtmlDocumentation(filteredTests) {
-    var src = filteredTests || tests;
-    var features = buildBddHierarchy(src);
-    var parts = [];
-    parts.push('<h1>' + escHtml(report.title || 'Test Suite') + ' \u2014 Behaviour Specification</h1>');
-    parts.push('<p class="subtitle">Describes the expected behaviours of the system under test.</p>');
-    for (var i = 0; i < features.length; i++) {
-      var f = features[i];
-      parts.push('<section class="feature">');
-      parts.push('<h2>Feature: ' + escHtml(f.name) + '</h2>');
-      if (f.description) parts.push('<p class="feature-narrative">' + escHtml(f.description) + '</p>');
-      for (var j = 0; j < f.scenarios.length; j++) {
-        var sc = f.scenarios[j];
-        parts.push('<div class="scenario">');
-        parts.push('<h3>Scenario: ' + escHtml(sc.name) + '</h3>');
-        if (sc.description) parts.push('<p class="scenario-narrative">' + escHtml(sc.description) + '</p>');
-        if (sc.behaviours && sc.behaviours.length > 0) {
-          parts.push('<ul>');
-          for (var k = 0; k < sc.behaviours.length; k++) { parts.push('<li>' + escHtml(sc.behaviours[k]) + '</li>'); }
-          parts.push('</ul>');
-        } else {
-          var meaningfulSteps = sc.steps.filter(function(s) { return s.name && s.name !== 'Test execution'; });
-          if (meaningfulSteps.length > 0) {
-            parts.push('<ul>');
-            for (var k = 0; k < meaningfulSteps.length; k++) { parts.push('<li>' + escHtml(meaningfulSteps[k].name) + '</li>'); }
-            parts.push('</ul>');
-          }
-        }
-        parts.push('</div>');
-      }
-      parts.push('</section><hr>');
+  // Elements drawn as role="button" (expandable rows) respond to Enter and Space like real buttons.
+  document.addEventListener('keydown', function(e) {
+    var el = e.target;
+    if ((e.key === 'Enter' || e.key === ' ') && el && el.getAttribute && el.getAttribute('role') === 'button' && el.tagName !== 'BUTTON') {
+      e.preventDefault();
+      el.click();
     }
-    var body = parts.join('\n');
-    return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n' +
-      '<title>' + escHtml(report.title || 'Test Suite') + ' \u2014 Behaviour Specification</title>\n' +
-      '<style>\nbody{font-family:system-ui,sans-serif;max-width:820px;margin:2.5rem auto;padding:0 1.5rem;color:#1a1a2e;line-height:1.65;font-size:15px}' +
-      'h1{font-size:1.9rem;font-weight:800;border-bottom:3px solid #4f46e5;padding-bottom:.6rem;margin-bottom:0.4rem}' +
-      '.subtitle{color:#6b7280;font-style:italic;margin-top:0;margin-bottom:2rem}' +
-      'h2{font-size:1.25rem;font-weight:700;color:#4f46e5;margin-top:2rem;margin-bottom:0.5rem}' +
-      'h3{font-size:1rem;font-weight:600;color:#374151;margin-top:1.2rem;margin-bottom:0.4rem}' +
-      'ul{padding-left:1.4rem;margin:0.3rem 0}li{margin:0.25rem 0;color:#4b5563}' +
-      '.feature{margin-bottom:0.5rem}.scenario{margin-left:1rem;margin-bottom:0.8rem}' +
-      '.feature-narrative{color:#6b7280;font-style:italic;margin:0.2rem 0 0.8rem;font-size:0.95rem}' +
-      '.scenario-narrative{color:#6b7280;font-style:italic;margin:0.15rem 0 0.5rem;font-size:0.9rem}' +
-      'hr{border:none;border-top:1px solid #e5e7eb;margin:1.5rem 0}' +
-      '\n</style>\n</head>\n<body>\n' + body + '\n</body>\n</html>';
-  }
-
-  function updateFeatureCount() {
-    var total = document.querySelectorAll('#docFeatureFilter input').length;
-    var checked = document.querySelectorAll('#docFeatureFilter input:checked').length;
-    var el = document.getElementById('docsFeatureCount');
-    if (el) el.textContent = checked + ' selected';
-  }
-
-  function renderDocFilters() {
-    var features = buildBddHierarchy(tests);
-    var seen = {};
-    var featHtml = '';
-    var featureList = [];
-    features.forEach(function(f) {
-      if (seen[f.name]) return;
-      seen[f.name] = true;
-      var id = 'docfeat_' + f.name.replace(/\W/g, '_');
-      featHtml += '<label class="doc-feature-check"><input type="checkbox" id="' + id + '" value="' + escHtml(f.name) + '" checked> ' + escHtml(f.name) + '</label>';
-      featureList.push({ name: f.name, id: id, count: f.scenarios ? f.scenarios.length : 0 });
-    });
-    document.getElementById('docFeatureFilter').innerHTML = featHtml;
-
-    // Build feature selection cards grid
-    var grid = document.getElementById('docsFeatureGrid');
-    if (grid) {
-      grid.innerHTML = featureList.map(function(f) {
-        return '<div class="docs-feature-card selected" data-feat-id="' + f.id + '" onclick="toggleDocFeatureCard(this)">' +
-          '<div class="docs-feature-card-check">\u2713</div>' +
-          '<div>' +
-            '<div class="docs-feature-card-name">' + escHtml(f.name) + '</div>' +
-            '<div class="docs-feature-card-count">' + f.count + ' scenario' + (f.count !== 1 ? 's' : '') + '</div>' +
-          '</div>' +
-        '</div>';
-      }).join('');
-    }
-    updateFeatureCount();
-  }
-
-  function toggleDocFeatureCard(card) {
-    var featId = card.getAttribute('data-feat-id');
-    var cb = document.getElementById(featId);
-    if (cb) {
-      cb.checked = !cb.checked;
-      card.classList.toggle('selected', cb.checked);
-      updateFeatureCount();
-      refreshDocContent();
-    }
-  }
-
-  function refreshDocContent() {
-    var filtered = getDocFilteredTests();
-    var md = generateDocumentation(filtered);
-    document.getElementById('docMarkdownContent').textContent = md;
-    var activeTab = document.querySelector('.docs-fmt-btn.active') || document.querySelector('.doc-tab-btn.active');
-    if (activeTab && activeTab.getAttribute('data-doc-tab') === 'html') {
-      document.getElementById('docHtmlPreview').srcdoc = generateHtmlDocumentation(filtered);
-    }
-  }
-
-  function bindDocPage() {
-    // Docs page header actions
-    var docsHeaderActions = document.getElementById('docs-header-actions');
-    if (docsHeaderActions) {
-      docsHeaderActions.innerHTML = '<button class="btn-sm btn-accent" id="docsDownloadAll">\u2193 Download All</button>';
-      document.getElementById('docsDownloadAll').addEventListener('click', function() {
-        var md = generateDocumentation(getDocFilteredTests());
-        var htmlDoc = generateHtmlDocumentation(getDocFilteredTests());
-        var blob = new Blob([md], { type: 'text/markdown' });
-        var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'behaviour-spec.md';
-        document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      });
-    }
-
-    // Docs header actions (download/export) are bound directly on the static markup buttons
-
-    renderDocFilters();
-    refreshDocContent();
-
-    // Status filter — auto-refresh on change
-    document.querySelectorAll('[data-doc-status]').forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        document.querySelectorAll('[data-doc-status]').forEach(function(b) { b.classList.remove('active'); });
-        btn.classList.add('active');
-        refreshDocContent();
-      });
-    });
-
-    // Feature checkboxes — auto-refresh on change + update count badge
-    document.getElementById('docFeatureFilter').addEventListener('change', function() {
-      updateFeatureCount();
-      refreshDocContent();
-    });
-
-    // Select All / None features
-    document.getElementById('docSelectAll').addEventListener('click', function() {
-      document.querySelectorAll('#docFeatureFilter input').forEach(function(cb) { cb.checked = true; });
-      updateFeatureCount();
-      refreshDocContent();
-    });
-    document.getElementById('docSelectNone').addEventListener('click', function() {
-      document.querySelectorAll('#docFeatureFilter input').forEach(function(cb) { cb.checked = false; });
-      updateFeatureCount();
-      refreshDocContent();
-    });
-
-    // Features dropdown toggle
-    var trigger = document.getElementById('docsFeatureTrigger');
-    var panel = document.getElementById('docsFeaturePanel');
-    if (trigger && panel) {
-      trigger.addEventListener('click', function(e) {
-        e.stopPropagation();
-        panel.classList.toggle('open');
-      });
-      document.addEventListener('click', function(e) {
-        if (!document.getElementById('docsFeatureDropdownWrap').contains(e.target)) {
-          panel.classList.remove('open');
-        }
-      });
-    }
-
-    // Tab switching
-    document.querySelectorAll('.doc-tab-btn').forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        document.querySelectorAll('.doc-tab-btn').forEach(function(b) { b.classList.remove('active'); });
-        document.querySelectorAll('.doc-tab-panel').forEach(function(p) { p.classList.remove('active'); });
-        btn.classList.add('active');
-        document.getElementById('doc-tab-' + btn.getAttribute('data-doc-tab')).classList.add('active');
-        if (btn.getAttribute('data-doc-tab') === 'html') {
-          document.getElementById('docHtmlPreview').srcdoc = generateHtmlDocumentation(getDocFilteredTests());
-        }
-      });
-    });
-
-    // Copy
-    document.getElementById('docCopyBtn').addEventListener('click', function() {
-      navigator.clipboard.writeText(generateDocumentation(getDocFilteredTests())).then(function() {
-        var btn = document.getElementById('docCopyBtn');
-        btn.textContent = '\u2713 Copied!';
-        setTimeout(function() { btn.innerHTML = '&#128203; Copy'; }, 1800);
-      });
-    });
-
-    // Download .md
-    document.getElementById('docDownloadMdBtn').addEventListener('click', function() {
-      var blob = new Blob([generateDocumentation(getDocFilteredTests())], { type: 'text/markdown' });
-      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'behaviour-spec.md';
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    });
-
-    // Download .html
-    document.getElementById('docDownloadHtmlBtn').addEventListener('click', function() {
-      var blob = new Blob([generateHtmlDocumentation(getDocFilteredTests())], { type: 'text/html' });
-      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'behaviour-spec.html';
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    });
-
-    // PDF
-    document.getElementById('docExportPdfBtn').addEventListener('click', function() {
-      var win = window.open('', '_blank');
-      if (win) { win.document.write(generateHtmlDocumentation(getDocFilteredTests())); win.document.close(); win.print(); }
-    });
-
-    // New format buttons (docs-fmt-btn)
-    document.querySelectorAll('.docs-fmt-btn').forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        document.querySelectorAll('.docs-fmt-btn').forEach(function(b) { b.classList.remove('active'); });
-        btn.classList.add('active');
-        var tab = btn.getAttribute('data-doc-tab');
-        document.querySelectorAll('.doc-tab-panel').forEach(function(p) { p.classList.remove('active'); });
-        document.getElementById('doc-tab-' + tab).classList.add('active');
-        var badge = document.getElementById('docsDocFormatBadge');
-        if (badge) badge.textContent = tab === 'md' ? '\ud83d\udcc4 MARKDOWN Document' : tab === 'html' ? '\ud83c\udf10 HTML Document' : '\u007b\u007d JSON Document';
-        var exportMd = document.querySelector('.docs-doc-header #docDownloadMdBtnHdr');
-        var exportHtml = document.querySelector('.docs-doc-header #docDownloadHtmlBtnHdr');
-        if (exportMd) exportMd.style.display = tab === 'html' ? 'none' : '';
-        if (exportHtml) exportHtml.style.display = tab === 'html' ? '' : 'none';
-        if (tab === 'html') document.getElementById('docHtmlPreview').srcdoc = generateHtmlDocumentation(getDocFilteredTests());
-      });
-    });
-
-    // Source/Preview toggle
-    document.querySelectorAll('.docs-view-btn').forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        document.querySelectorAll('.docs-view-btn').forEach(function(b) { b.classList.remove('active'); });
-        btn.classList.add('active');
-        // Source always shows the pre, Preview shows iframe for HTML tab
-        var view = btn.getAttribute('data-doc-view');
-        var activeFmt = document.querySelector('.docs-fmt-btn.active');
-        var tab = activeFmt ? activeFmt.getAttribute('data-doc-tab') : 'md';
-        if (view === 'preview' && tab === 'html') {
-          document.querySelectorAll('.doc-tab-panel').forEach(function(p) { p.classList.remove('active'); });
-          document.getElementById('doc-tab-html').classList.add('active');
-          document.getElementById('docHtmlPreview').srcdoc = generateHtmlDocumentation(getDocFilteredTests());
-        } else {
-          document.querySelectorAll('.doc-tab-panel').forEach(function(p) { p.classList.remove('active'); });
-          document.getElementById('doc-tab-md').classList.add('active');
-        }
-      });
-    });
-
-    // Export button in doc header
-    var exportMdBtn = document.querySelector('.docs-doc-header #docDownloadMdBtnHdr');
-    if (exportMdBtn) {
-      exportMdBtn.addEventListener('click', function() {
-        var blob = new Blob([generateDocumentation(getDocFilteredTests())], { type: 'text/markdown' });
-        var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'behaviour-spec.md';
-        document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      });
-    }
-    var exportHtmlBtn = document.querySelector('.docs-doc-header #docDownloadHtmlBtnHdr');
-    if (exportHtmlBtn) {
-      exportHtmlBtn.addEventListener('click', function() {
-        var blob = new Blob([generateHtmlDocumentation(getDocFilteredTests())], { type: 'text/html' });
-        var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'behaviour-spec.html';
-        document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      });
-    }
-  }
+  });
 
   function initPageNav() {
     document.querySelectorAll('.page-nav-btn').forEach(function(btn) {
       btn.addEventListener('click', function() {
         var page = btn.getAttribute('data-page');
-        document.querySelectorAll('.page-nav-btn').forEach(function(b) { b.classList.remove('active'); });
+        document.querySelectorAll('.page-nav-btn').forEach(function(b) { b.classList.remove('active'); b.removeAttribute('aria-current'); });
         document.querySelectorAll('.page-panel').forEach(function(p) { p.classList.remove('active'); });
         btn.classList.add('active');
+        btn.setAttribute('aria-current', 'page');
+        if (page) setLocationHash(page);
         var panel = document.getElementById('page-' + page);
         if (panel) panel.classList.add('active');
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -3878,6 +3752,526 @@
     scrollTopBtn.classList.toggle('visible', window.scrollY > 400);
   });
   scrollTopBtn.addEventListener('click', function() { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+
+  var NL = '\n';
+  var DS_STATUSES = [
+    { key: 'passed', label: 'Passed', icon: '\u2713' },
+    { key: 'failed', label: 'Failed', icon: '\u2715' },
+    { key: 'skipped', label: 'Skipped', icon: '\u2013' },
+    { key: 'flaky', label: 'Flaky', icon: '\u26a1' }
+  ];
+  var ds = {
+    features: [],
+    checked: new Set(),
+    open: new Set(),
+    openSteps: new Set(),
+    statuses: new Set(),
+    tags: new Set(),
+    tagMode: 'any',
+    query: '',
+    view: 'doc',
+    opts: { title: '', status: true, steps: true, tags: true, durations: false, screenshots: true }
+  };
+
+  function dsStatus(t) {
+    if (t.flaky || t.status === 'flaky') return 'flaky';
+    if (t.status === 'passed' || t.status === 'skipped') return t.status;
+    return 'failed';
+  }
+
+  // Steps as the guide shows them. Read from the raw test so each step keeps its screenshots;
+  // same rule as buildBddHierarchy: with test.step() titles, only those.
+  function dsSteps(sc) {
+    if (sc.behaviours) {
+      return sc.behaviours.map(function(b) { return { name: String(b), status: sc.status === 'passed' ? 'passed' : '', shots: [] }; });
+    }
+    var raw = (sc.test.steps || []).filter(function(s) { return s.title; });
+    var named = raw.filter(function(s) { return s.category === 'test.step'; });
+    return (named.length ? named : raw).map(function(s) {
+      return { name: s.title, status: s.error ? 'failed' : (s.status || ''), shots: (s.screenshots || []).map(normalizeMediaPath).filter(Boolean) };
+    });
+  }
+
+  // Test-level screenshots not already shown under a step.
+  function dsExtraShots(t, steps) {
+    var used = {};
+    steps.forEach(function(s) { s.shots.forEach(function(u) { used[u] = 1; }); });
+    return ((t.artifacts && t.artifacts.screenshots) || []).map(normalizeMediaPath)
+      .filter(function(u) { if (!u || used[u]) return false; used[u] = 1; return true; });
+  }
+
+  function dsBuildModel() {
+    ds.features = buildBddHierarchy(tests).map(function(f, fi) {
+      return {
+        id: 'f' + fi,
+        name: f.name,
+        description: f.description,
+        file: f.file,
+        scenarios: f.scenarios.map(function(sc, si) {
+          var t = sc.test;
+          var steps = dsSteps(sc);
+          var shots = dsExtraShots(t, steps);
+          return {
+            id: 'f' + fi + 's' + si,
+            name: sc.name,
+            description: sc.description,
+            status: dsStatus(t),
+            tags: getTestTags(t),
+            duration: t.durationMs || 0,
+            steps: steps,
+            shots: shots,
+            shotCount: shots.length + steps.reduce(function(n, s) { return n + s.shots.length; }, 0)
+          };
+        })
+      };
+    });
+    ds.features.forEach(function(f) { f.scenarios.forEach(function(sc) { ds.checked.add(sc.id); }); });
+  }
+
+  // --- filtering ---------------------------------------------------------
+  function dsPassesFilters(sc) {
+    if (ds.statuses.size && !ds.statuses.has(sc.status)) return false;
+    if (ds.tags.size) {
+      var has = function(tg) { return sc.tags.indexOf(tg) !== -1; };
+      var wanted = Array.from(ds.tags);
+      if (ds.tagMode === 'all' ? !wanted.every(has) : !wanted.some(has)) return false;
+    }
+    return true;
+  }
+  function dsHit(text) { return String(text || '').toLowerCase().indexOf(ds.query) !== -1; }
+  function dsScenarioHits(sc) {
+    return dsHit(sc.name) || dsHit(sc.description) ||
+      sc.tags.some(dsHit) || sc.steps.some(function(s) { return dsHit(s.name); });
+  }
+  // Features with only the scenarios that match search + filters.
+  function dsVisible() {
+    return ds.features.map(function(f) {
+      var featHit = ds.query && (dsHit(f.name) || dsHit(f.description) || dsHit(f.file));
+      var scs = f.scenarios.filter(function(sc) {
+        return dsPassesFilters(sc) && (!ds.query || featHit || dsScenarioHits(sc));
+      });
+      return { f: f, scenarios: scs };
+    }).filter(function(v) { return v.scenarios.length > 0; });
+  }
+  function dsExportFeatures() {
+    return dsVisible().map(function(v) {
+      return Object.assign({}, v.f, { scenarios: v.scenarios.filter(function(sc) { return ds.checked.has(sc.id); }) });
+    }).filter(function(f) { return f.scenarios.length > 0; });
+  }
+
+  // Highlight the search term (no regex: the term is user text).
+  function dsHl(text) {
+    var s = String(text || '');
+    if (!ds.query) return escHtml(s);
+    var lower = s.toLowerCase(), out = '', i = 0, at;
+    while ((at = lower.indexOf(ds.query, i)) !== -1) {
+      out += escHtml(s.slice(i, at)) + '<mark>' + escHtml(s.slice(at, at + ds.query.length)) + '</mark>';
+      i = at + ds.query.length;
+    }
+    return out + escHtml(s.slice(i));
+  }
+
+  // --- tree ----------------------------------------------------------------
+  function dsStatusIcon(st) {
+    var d = DS_STATUSES.filter(function(x) { return x.key === st; })[0];
+    return '<span class="ds-st ds-st-' + st + '" title="' + (d ? d.label : st) + '">' + (d ? d.icon : '') + '</span>';
+  }
+
+  function renderDocTree() {
+    var visible = dsVisible();
+    var tree = document.getElementById('dsTree');
+    var active = document.activeElement && document.activeElement.closest && document.activeElement.closest('[data-ds-row]');
+    var activeKey = active ? active.getAttribute('data-ds-row') : null;
+
+    if (!visible.length) {
+      tree.innerHTML = '<div class="ds-empty"><div class="ds-empty-icon">\u2315</div><div>No scenarios match.</div>' +
+        '<button class="ds-link" data-ds-action="clear">Clear search and filters</button></div>';
+    } else {
+      tree.innerHTML = visible.map(function(v) {
+        var f = v.f;
+        var on = v.scenarios.filter(function(sc) { return ds.checked.has(sc.id); }).length;
+        var open = ds.open.has(f.id) || !!ds.query;
+        var bar = v.scenarios.map(function(sc) { return '<i class="ds-seg ds-seg-' + sc.status + '"></i>'; }).join('');
+        var rows = v.scenarios.map(function(sc) {
+          var stepsOpen = ds.openSteps.has(sc.id) || (ds.query && sc.steps.some(function(s) { return dsHit(s.name); }));
+          var tags = sc.tags.map(function(tg) { return '<span class="ds-tag">' + dsHl(tg) + '</span>'; }).join('');
+          var steps = stepsOpen && sc.steps.length
+            ? '<ol class="ds-steps">' + sc.steps.map(function(s) { return '<li class="ds-step-' + (s.status || 'none') + '">' + dsHl(s.name) + '</li>'; }).join('') + '</ol>'
+            : '';
+          return '<div role="treeitem" aria-level="2" aria-selected="' + ds.checked.has(sc.id) + '"' + (sc.steps.length ? ' aria-expanded="' + !!stepsOpen + '"' : '') + '>' +
+            '<div class="ds-row ds-row-sc" data-ds-row="' + sc.id + '" tabindex="-1">' +
+              (sc.steps.length ? '<button class="ds-caret' + (stepsOpen ? ' open' : '') + '" data-ds-steps="' + sc.id + '" tabindex="-1" aria-label="Show steps">\u25b8</button>' : '<span class="ds-caret-sp"></span>') +
+              '<input type="checkbox" class="ds-cb" data-ds-sc="' + sc.id + '"' + (ds.checked.has(sc.id) ? ' checked' : '') + ' tabindex="-1" aria-label="Include scenario">' +
+              dsStatusIcon(sc.status) +
+              '<span class="ds-sc-main"><span class="ds-name ds-sc-name">' + dsHl(sc.name) + '</span>' +
+              (tags || sc.shotCount ? '<span class="ds-sc-meta">' + tags +
+                (sc.shotCount ? '<span class="ds-shots" title="' + sc.shotCount + ' screenshot' + (sc.shotCount === 1 ? '' : 's') + '">📷 ' + sc.shotCount + '</span>' : '') +
+              '</span>' : '') + '</span>' +
+            '</div>' + steps +
+          '</div>';
+        }).join('');
+        return '<div class="ds-feat" role="treeitem" aria-level="1" aria-expanded="' + open + '">' +
+          '<div class="ds-row ds-row-feat" data-ds-row="' + f.id + '" tabindex="-1">' +
+            '<button class="ds-caret' + (open ? ' open' : '') + '" data-ds-open="' + f.id + '" tabindex="-1" aria-label="Expand feature">\u25b8</button>' +
+            '<input type="checkbox" class="ds-cb" data-ds-feat="' + f.id + '"' + (on === v.scenarios.length ? ' checked' : '') + (on > 0 && on < v.scenarios.length ? ' data-ds-mixed="1"' : '') + ' tabindex="-1" aria-label="Include feature">' +
+            '<span class="ds-feat-main"><span class="ds-name ds-feat-name">' + dsHl(f.name) + '</span>' +
+            (f.file ? '<span class="ds-file">' + dsHl(f.file) + '</span>' : '') + '</span>' +
+            '<span class="ds-bar" aria-hidden="true">' + bar + '</span>' +
+            '<span class="ds-count">' + on + '/' + v.scenarios.length + '</span>' +
+          '</div>' +
+          (open ? '<div role="group">' + rows + '</div>' : '') +
+        '</div>';
+      }).join('');
+      tree.querySelectorAll('[data-ds-mixed]').forEach(function(cb) { cb.indeterminate = true; });
+    }
+
+    var rows = tree.querySelectorAll('[data-ds-row]');
+    var target = (activeKey && tree.querySelector('[data-ds-row="' + activeKey + '"]')) || rows[0];
+    if (target) target.setAttribute('tabindex', '0');
+    if (activeKey && target) target.focus();
+
+    var allIds = [];
+    visible.forEach(function(v) { v.scenarios.forEach(function(sc) { allIds.push(sc.id); }); });
+    var allOn = allIds.filter(function(id) { return ds.checked.has(id); }).length;
+    var all = document.getElementById('dsAll');
+    all.checked = allIds.length > 0 && allOn === allIds.length;
+    all.indeterminate = allOn > 0 && allOn < allIds.length;
+    document.getElementById('dsTreeMeta').textContent = visible.length + ' feature' + (visible.length === 1 ? '' : 's') + ' \u00b7 ' + allIds.length + ' scenario' + (allIds.length === 1 ? '' : 's');
+  }
+
+  // --- filters bar ---------------------------------------------------------
+  function renderDocFilters() {
+    var counts = {};
+    ds.features.forEach(function(f) { f.scenarios.forEach(function(sc) { counts[sc.status] = (counts[sc.status] || 0) + 1; }); });
+    document.getElementById('dsStatus').innerHTML = DS_STATUSES.filter(function(s) { return counts[s.key]; }).map(function(s) {
+      return '<button class="ds-chip ds-chip-' + s.key + '" data-ds-status="' + s.key + '" aria-pressed="' + ds.statuses.has(s.key) + '">' +
+        '<span class="ds-chip-dot"></span>' + s.label + '<span class="ds-chip-n">' + counts[s.key] + '</span></button>';
+    }).join('');
+
+    var tagCounts = {};
+    ds.features.forEach(function(f) { f.scenarios.forEach(function(sc) { sc.tags.forEach(function(tg) { tagCounts[tg] = (tagCounts[tg] || 0) + 1; }); }); });
+    var tagNames = Object.keys(tagCounts).sort();
+    var pop = document.getElementById('dsTagsPop');
+    pop.hidden = tagNames.length === 0;
+    document.getElementById('dsTagsLabel').textContent = ds.tags.size ? 'Tags \u00b7 ' + ds.tags.size : 'Tags';
+    pop.classList.toggle('ds-on', ds.tags.size > 0);
+    document.getElementById('dsTagList').innerHTML = tagNames.map(function(tg) {
+      return '<label class="ds-tag-opt"><input type="checkbox" data-ds-tag="' + escHtml(tg) + '"' + (ds.tags.has(tg) ? ' checked' : '') + '>' +
+        '<span class="ds-tag">' + escHtml(tg) + '</span><span class="ds-chip-n">' + tagCounts[tg] + '</span></label>';
+    }).join('');
+    document.querySelectorAll('[data-ds-tagmode]').forEach(function(b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-ds-tagmode') === ds.tagMode)); });
+  }
+
+  // --- documents -------------------------------------------------------------
+  function dsTitle() { return ds.opts.title || report.title || 'Test Suite'; }
+  function dsFmtMs(ms) { return ms >= 1000 ? (ms / 1000).toFixed(1) + 's' : Math.round(ms) + 'ms'; }
+  function dsSlug(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'spec'; }
+
+  function generateDocumentation(features, opts) {
+    opts = opts || ds.opts;
+    var mark = { passed: '\u2705', failed: '\u274c', skipped: '\u23ed\ufe0f', flaky: '\u26a0\ufe0f' };
+    var lines = ['# ' + dsTitle(), '', '> Behaviour specification \u00b7 generated ' + new Date(report.generatedAt || Date.now()).toLocaleString(), ''];
+    features.forEach(function(f) {
+      lines.push('## ' + f.name, '');
+      if (f.description) lines.push(f.description, '');
+      f.scenarios.forEach(function(sc) {
+        lines.push('### ' + (opts.status ? mark[sc.status] + ' ' : '') + sc.name, '');
+        var meta = [];
+        if (opts.tags && sc.tags.length) meta.push(sc.tags.map(function(t) { return '`' + t + '`'; }).join(' '));
+        if (opts.durations) meta.push(dsFmtMs(sc.duration));
+        if (meta.length) lines.push(meta.join(' \u00b7 '), '');
+        if (sc.description) lines.push('_' + sc.description + '_', '');
+        if (opts.steps && sc.steps.length) {
+          sc.steps.forEach(function(s, i) {
+            lines.push((i + 1) + '. ' + s.name);
+            if (opts.screenshots) s.shots.forEach(function(u) { lines.push('', '   ![' + s.name + '](' + u + ')', ''); });
+          });
+          lines.push('');
+        }
+        if (opts.screenshots) (opts.steps ? sc.shots : dsAllShots(sc)).forEach(function(u) { lines.push('![' + sc.name + '](' + u + ')', ''); });
+      });
+    });
+    return lines.join(NL);
+  }
+
+  function dsAllShots(sc) {
+    var out = [];
+    sc.steps.forEach(function(s) { out = out.concat(s.shots); });
+    return out.concat(sc.shots);
+  }
+
+  // srcMap: optional { path: dataUrl } from dsEmbedShots, so a download is self-contained.
+  function generateHtmlDocumentation(features, opts, srcMap) {
+    opts = opts || ds.opts;
+    var img = function(u, alt) {
+      return '<figure class="shot"><img loading="lazy" src="' + escHtml((srcMap && srcMap[u]) || u) + '" alt="' + escHtml(alt) + '"></figure>';
+    };
+    var title = dsTitle();
+    var all = [];
+    features.forEach(function(f) { f.scenarios.forEach(function(sc) { all.push(sc); }); });
+    var passed = all.filter(function(sc) { return sc.status === 'passed' || sc.status === 'flaky'; }).length;
+    var pct = all.length ? Math.round(passed * 100 / all.length) : 0;
+    var steps = all.reduce(function(n, sc) { return n + sc.steps.length; }, 0);
+    var label = { passed: 'Passed', failed: 'Failed', skipped: 'Skipped', flaky: 'Flaky' };
+    var env = report.environment || {};
+    var envChips = ['playwrightVersion', 'os', 'nodeVersion'].filter(function(k) { return env[k]; })
+      .map(function(k) { return '<span class="chip">' + escHtml((k === 'playwrightVersion' ? 'Playwright ' : '') + env[k]) + '</span>'; }).join('');
+    var date = new Date(report.generatedAt || Date.now());
+    var dateText = date.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+
+    var ring = '<svg class="ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5" class="ring-bg"/>' +
+      (pct > 0 ? '<circle cx="18" cy="18" r="15.5" class="ring-fg" stroke-dasharray="' + (pct * 0.974).toFixed(1) + ' 100"/>' : '') + '</svg>';
+
+    var toc = features.map(function(f, fi) {
+      return '<li><a href="#f' + (fi + 1) + '" class="toc-f">' + escHtml(f.name) + '</a><ol>' +
+        f.scenarios.map(function(sc, si) {
+          return '<li data-sc="s' + (fi + 1) + '-' + (si + 1) + '"><a href="#s' + (fi + 1) + '-' + (si + 1) + '">' +
+            (opts.status ? '<i class="dot ' + sc.status + '"></i>' : '') + escHtml(sc.name) + '</a></li>';
+        }).join('') + '</ol></li>';
+    }).join('');
+
+    var body = features.map(function(f, fi) {
+      var n = fi + 1;
+      return '<section class="feature" id="f' + n + '">' +
+        '<div class="feature-head"><div class="kicker">Feature ' + (n < 10 ? '0' + n : n) + '</div>' +
+        '<h2>' + escHtml(f.name) + '</h2>' +
+        (f.description ? '<p class="lede">' + escHtml(f.description) + '</p>' : '') +
+        '<div class="feature-meta">' + (f.file ? '<code>' + escHtml(f.file) + '</code>' : '') +
+        '<span>' + f.scenarios.length + ' scenario' + (f.scenarios.length === 1 ? '' : 's') + '</span></div></div>' +
+        f.scenarios.map(function(sc, si) {
+          var id = 's' + n + '-' + (si + 1);
+          var search = [sc.name, sc.description || '', sc.tags.join(' ')].concat(sc.steps.map(function(s) { return s.name; })).join(' ').toLowerCase();
+          return '<article class="scenario" id="' + id + '" data-search="' + escHtml(search) + '">' +
+            '<header><h3><a class="anchor" href="#' + id + '" aria-label="Link to scenario">#</a>' + escHtml(sc.name) + '</h3>' +
+            (opts.status ? '<span class="pill ' + sc.status + '">' + label[sc.status] + '</span>' : '') + '</header>' +
+            (sc.description ? '<p class="desc">' + escHtml(sc.description) + '</p>' : '') +
+            ((opts.tags && sc.tags.length) || opts.durations ? '<div class="meta">' +
+              (opts.tags ? sc.tags.map(function(t) { return '<span class="tag">' + escHtml(t) + '</span>'; }).join('') : '') +
+              (opts.durations ? '<span class="dur">' + dsFmtMs(sc.duration) + '</span>' : '') + '</div>' : '') +
+            (opts.steps && sc.steps.length ? '<ol class="steps">' + sc.steps.map(function(s) {
+              var st = opts.status ? (s.status === 'failed' ? 'bad' : s.status === 'passed' ? 'ok' : 'na') : 'na';
+              return '<li class="' + st + '"><span>' + escHtml(s.name) + '</span>' +
+                (opts.screenshots ? s.shots.map(function(u) { return img(u, s.name); }).join('') : '') + '</li>';
+            }).join('') + '</ol>' : '') +
+            (opts.screenshots ? (function() {
+              var rest = opts.steps ? sc.shots : dsAllShots(sc);
+              return rest.length ? '<div class="shots">' + rest.map(function(u) { return img(u, sc.name); }).join('') + '</div>' : '';
+            })() : '') +
+          '</article>';
+        }).join('') +
+      '</section>';
+    }).join('');
+
+    var script = "var q=document.getElementById('q');q&&q.addEventListener('input',function(){var v=q.value.trim().toLowerCase();" +
+      "document.querySelectorAll('.scenario').forEach(function(a){var on=!v||a.dataset.search.indexOf(v)!==-1;a.hidden=!on;var li=document.querySelector('[data-sc=\"'+a.id+'\"]');if(li)li.hidden=!on;});" +
+      "document.querySelectorAll('.feature').forEach(function(s){s.hidden=!s.querySelector('.scenario:not([hidden])');});" +
+      "document.getElementById('none').hidden=!!document.querySelector('.scenario:not([hidden])');});" +
+      "var links={};document.querySelectorAll('.toc a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});" +
+      "if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){" +
+      "document.querySelectorAll('.toc a.on').forEach(function(a){a.classList.remove('on');});var a=links[e.target.id];if(a){a.classList.add('on');if(a.scrollIntoView&&a.closest('.toc').scrollHeight>a.closest('.toc').clientHeight)a.scrollIntoView({block:'nearest'});}}});}," +
+      "{rootMargin:'-10% 0px -80% 0px'});document.querySelectorAll('.scenario,.feature').forEach(function(el){io.observe(el);});}";
+
+    return '<!DOCTYPE html>' + NL + '<html lang="en"><head><meta charset="UTF-8">' +
+      '<meta name="viewport" content="width=device-width, initial-scale=1">' +
+      '<title>' + escHtml(title) + '</title><style>' + DS_EXPORT_CSS + '</style></head><body>' +
+      '<header class="cover"><div class="cover-in">' +
+        '<div class="eyebrow">Behaviour specification</div>' +
+        '<h1>' + escHtml(title) + '</h1>' +
+        '<p class="sub">' + escHtml(dateText) + envChips + '</p>' +
+        '<div class="stats">' +
+          '<div class="stat"><b>' + features.length + '</b><span>Features</span></div>' +
+          '<div class="stat"><b>' + all.length + '</b><span>Scenarios</span></div>' +
+          (opts.steps ? '<div class="stat"><b>' + steps + '</b><span>Steps</span></div>' : '') +
+          (opts.status ? '<div class="stat stat-ring">' + ring + '<div><b>' + pct + '%</b><span>Passing</span></div></div>' : '') +
+        '</div></div></header>' +
+      '<div class="layout"><nav class="toc" aria-label="Contents">' +
+        '<input id="q" type="search" placeholder="Filter scenarios\u2026" aria-label="Filter scenarios">' +
+        '<ol>' + toc + '</ol></nav>' +
+      '<main>' + (body || '<p class="empty">No scenarios selected.</p>') +
+        '<p id="none" class="empty" hidden>No scenarios match.</p>' +
+        '<footer class="foot">Generated with playwright-spec-doc-reporter</footer></main></div>' +
+      '<script>' + script + '<\/script></body></html>';
+  }
+
+  // --- preview + export -------------------------------------------------------
+  var dsPreviewTimer = null;
+  function refreshDocContent() {
+    clearTimeout(dsPreviewTimer);
+    var features = dsExportFeatures();
+    var n = features.reduce(function(a, f) { return a + f.scenarios.length; }, 0);
+    document.getElementById('dsExportCount').innerHTML = '<b>' + n + '</b> scenario' + (n === 1 ? '' : 's') + ' in <b>' + features.length + '</b> feature' + (features.length === 1 ? '' : 's');
+    document.querySelectorAll('[data-ds-dl]').forEach(function(b) { b.disabled = n === 0; });
+    dsPreviewTimer = setTimeout(function() {
+      if (ds.view === 'md') document.getElementById('dsMarkdown').textContent = generateDocumentation(features);
+      else document.getElementById('dsPreview').srcdoc = generateHtmlDocumentation(features);
+    }, 120);
+  }
+
+  function dsRefresh() { renderDocFilters(); renderDocTree(); refreshDocContent(); }
+
+  function dsDownload(name, content, type) {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([content], { type: type }));
+    a.download = name;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function() { URL.revokeObjectURL(a.href); }, 1000);
+  }
+
+  function dsSetChecked(ids, on) { ids.forEach(function(id) { if (on) ds.checked.add(id); else ds.checked.delete(id); }); }
+  function dsFeatureScenarioIds(fid) {
+    var v = dsVisible().filter(function(x) { return x.f.id === fid; })[0];
+    return v ? v.scenarios.map(function(sc) { return sc.id; }) : [];
+  }
+
+  // Inline the screenshots the export uses as data URLs. Browsers refuse to read files from a
+  // report opened via file://; those fall back to absolute links (work on this machine only).
+  function dsEmbedShots(features) {
+    if (!ds.opts.screenshots) return Promise.resolve({});
+    var urls = {};
+    features.forEach(function(f) { f.scenarios.forEach(function(sc) { dsAllShots(sc).forEach(function(u) { urls[u] = 1; }); }); });
+    var map = {};
+    return Promise.all(Object.keys(urls).map(function(u) {
+      return fetch(u).then(function(r) { if (!r.ok) throw new Error(r.status); return r.blob(); })
+        .then(function(b) { return new Promise(function(res, rej) { var fr = new FileReader(); fr.onload = function() { res(fr.result); }; fr.onerror = rej; fr.readAsDataURL(b); }); })
+        .then(function(d) { map[u] = d; })
+        .catch(function() { map[u] = new URL(u, location.href).href; });
+    })).then(function() { return map; });
+  }
+
+  function bindDocPage() {
+    dsBuildModel();
+    ds.opts.title = report.title || '';
+    document.getElementById('dsOptTitle').value = ds.opts.title;
+    var tree = document.getElementById('dsTree');
+
+    var searchTimer = null;
+    var search = document.getElementById('dsSearch');
+    search.addEventListener('input', function() {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(function() { ds.query = search.value.trim().toLowerCase(); renderDocTree(); refreshDocContent(); }, 120);
+    });
+    document.addEventListener('keydown', function(e) {
+      var panel = document.getElementById('page-docs');
+      if (e.key === '/' && panel.classList.contains('active') && !/INPUT|TEXTAREA|SELECT/.test((e.target && e.target.tagName) || '')) {
+        e.preventDefault(); search.focus();
+      }
+    });
+
+    document.getElementById('page-docs').addEventListener('click', function(e) {
+      var el = e.target.closest('[data-ds-status],[data-ds-tagmode],[data-ds-open],[data-ds-steps],[data-ds-action],[data-ds-view],[data-ds-dl]');
+      if (!el) return;
+      if (el.hasAttribute('data-ds-status')) {
+        var s = el.getAttribute('data-ds-status');
+        if (ds.statuses.has(s)) ds.statuses.delete(s); else ds.statuses.add(s);
+        return dsRefresh();
+      }
+      if (el.hasAttribute('data-ds-tagmode')) { ds.tagMode = el.getAttribute('data-ds-tagmode'); return dsRefresh(); }
+      if (el.hasAttribute('data-ds-open')) {
+        var fid = el.getAttribute('data-ds-open');
+        if (ds.open.has(fid)) ds.open.delete(fid); else ds.open.add(fid);
+        return renderDocTree();
+      }
+      if (el.hasAttribute('data-ds-steps')) {
+        var sid = el.getAttribute('data-ds-steps');
+        if (ds.openSteps.has(sid)) ds.openSteps.delete(sid); else ds.openSteps.add(sid);
+        return renderDocTree();
+      }
+      if (el.hasAttribute('data-ds-view')) {
+        ds.view = el.getAttribute('data-ds-view');
+        document.querySelectorAll('[data-ds-view]').forEach(function(b) { b.setAttribute('aria-pressed', String(b === el)); });
+        document.getElementById('dsPreview').hidden = ds.view !== 'doc';
+        document.getElementById('dsMarkdown').hidden = ds.view !== 'md';
+        return refreshDocContent();
+      }
+      if (el.hasAttribute('data-ds-dl')) {
+        var kind = el.getAttribute('data-ds-dl'), feats = dsExportFeatures(), slug = dsSlug(dsTitle());
+        el.closest('details') && el.closest('details').removeAttribute('open');
+        if (kind === 'md') return dsDownload(slug + '.md', generateDocumentation(feats), 'text/markdown');
+        var win = kind === 'pdf' ? window.open('', '_blank') : null; // open now, before any await, or it is blocked
+        var label = el.innerHTML;
+        el.disabled = true;
+        dsEmbedShots(feats).then(function(map) {
+          var html = generateHtmlDocumentation(feats, ds.opts, map);
+          if (kind === 'html') dsDownload(slug + '.html', html, 'text/html');
+          if (win) { win.document.write(html); win.document.close(); win.focus(); setTimeout(function() { win.print(); }, 400); }
+        }).finally(function() { el.disabled = false; el.innerHTML = label; });
+        if (ds.opts.screenshots) el.textContent = 'Embedding screenshots…';
+        return;
+      }
+      var action = el.getAttribute('data-ds-action');
+      if (action === 'expand') ds.features.forEach(function(f) { ds.open.add(f.id); });
+      if (action === 'collapse') { ds.open.clear(); ds.openSteps.clear(); }
+      if (action === 'clear') {
+        ds.query = ''; search.value = ''; ds.statuses.clear(); ds.tags.clear();
+        return dsRefresh();
+      }
+      renderDocTree();
+    });
+
+    document.getElementById('page-docs').addEventListener('change', function(e) {
+      var el = e.target;
+      if (el.id === 'dsAll') {
+        var ids = [];
+        dsVisible().forEach(function(v) { v.scenarios.forEach(function(sc) { ids.push(sc.id); }); });
+        dsSetChecked(ids, el.checked);
+      } else if (el.hasAttribute('data-ds-feat')) {
+        dsSetChecked(dsFeatureScenarioIds(el.getAttribute('data-ds-feat')), el.checked);
+      } else if (el.hasAttribute('data-ds-sc')) {
+        dsSetChecked([el.getAttribute('data-ds-sc')], el.checked);
+      } else if (el.hasAttribute('data-ds-tag')) {
+        var tg = el.getAttribute('data-ds-tag');
+        if (el.checked) ds.tags.add(tg); else ds.tags.delete(tg);
+        return dsRefresh();
+      } else if (el.hasAttribute('data-ds-opt')) {
+        ds.opts[el.getAttribute('data-ds-opt')] = el.checked;
+        return refreshDocContent();
+      } else return;
+      renderDocTree(); refreshDocContent();
+    });
+    document.getElementById('dsOptTitle').addEventListener('input', function(e) { ds.opts.title = e.target.value; refreshDocContent(); });
+
+    // Tree keyboard: arrows move / expand / collapse, Space toggles the checkbox.
+    tree.addEventListener('keydown', function(e) {
+      var row = e.target.closest('[data-ds-row]');
+      if (!row) return;
+      var rows = Array.from(tree.querySelectorAll('[data-ds-row]'));
+      var i = rows.indexOf(row), key = row.getAttribute('data-ds-row'), isFeat = key.indexOf('s') === -1;
+      var move = function(r) { if (!r) return; rows.forEach(function(x) { x.setAttribute('tabindex', '-1'); }); r.setAttribute('tabindex', '0'); r.focus(); };
+      var caret = row.querySelector('.ds-caret');
+      var expanded = caret && caret.classList.contains('open');
+      if (e.key === 'ArrowDown') move(rows[i + 1]);
+      else if (e.key === 'ArrowUp') move(rows[i - 1]);
+      else if (e.key === 'Home') move(rows[0]);
+      else if (e.key === 'End') move(rows[rows.length - 1]);
+      else if (e.key === 'ArrowRight' && caret && !expanded) caret.click();
+      else if (e.key === 'ArrowLeft' && caret && expanded) caret.click();
+      else if (e.key === 'ArrowLeft' && !isFeat) move(tree.querySelector('[data-ds-row="' + key.split('s')[0] + '"]'));
+      else if (e.key === ' ' || e.key === 'Enter') { var cb = row.querySelector('.ds-cb'); cb.checked = !cb.checked; cb.dispatchEvent(new Event('change', { bubbles: true })); }
+      else return;
+      e.preventDefault();
+    });
+    tree.addEventListener('click', function(e) {
+      var row = e.target.closest('[data-ds-row]');
+      // Clicking a row expands it; including/excluding stays on the checkbox (or Space).
+      if (row && !e.target.closest('input,button')) {
+        var caret = row.querySelector('.ds-caret');
+        if (caret) caret.click();
+      }
+    });
+
+    // Close popovers on outside click / Escape.
+    document.addEventListener('click', function(e) {
+      document.querySelectorAll('#page-docs details[open]').forEach(function(d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') document.querySelectorAll('#page-docs details[open]').forEach(function(d) { d.removeAttribute('open'); });
+    });
+
+    dsRefresh();
+  }
+
+  var DS_EXPORT_CSS = "\n:root{--bg:#fbfbfd;--card:#fff;--ink:#0f1222;--ink2:#474d66;--ink3:#7a8099;--line:#e7e8f0;--soft:#f3f3f9;\n--acc:#4f46e5;--acc2:#7c3aed;--ok:#059669;--okb:#ecfdf5;--bad:#dc2626;--badb:#fef2f2;--skip:#64748b;--skipb:#f1f5f9;--fl:#b45309;--flb:#fffbeb;\n--font:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Inter,Roboto,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace}\n@media (prefers-color-scheme:dark){:root{--bg:#0b0d16;--card:#131626;--ink:#eef0fa;--ink2:#b3b8d1;--ink3:#7d839f;--line:#242840;--soft:#1a1e33;\n--acc:#8b8cf8;--acc2:#b38cff;--ok:#34d399;--okb:rgba(52,211,153,.12);--bad:#f87171;--badb:rgba(248,113,113,.12);--skip:#94a3b8;--skipb:rgba(148,163,184,.12);--fl:#fbbf24;--flb:rgba(251,191,36,.12)}}\n*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}\nbody{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 var(--font);-webkit-font-smoothing:antialiased}\na{color:inherit;text-decoration:none}\n.cover{position:relative;overflow:hidden;padding:72px 40px 56px;border-bottom:1px solid var(--line);\nbackground:radial-gradient(1200px 400px at 10% -10%,color-mix(in srgb,var(--acc) 18%,transparent),transparent 60%),radial-gradient(900px 380px at 95% 0%,color-mix(in srgb,var(--acc2) 14%,transparent),transparent 60%)}\n.cover-in{max-width:1180px;margin:0 auto}\n.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);\nbackground:color-mix(in srgb,var(--acc) 10%,transparent);border:1px solid color-mix(in srgb,var(--acc) 25%,transparent);padding:4px 10px;border-radius:999px}\nh1{font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.035em;margin:18px 0 10px;font-weight:800;\nbackground:linear-gradient(120deg,var(--ink) 30%,var(--acc) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}\n.sub{color:var(--ink2);margin:0 0 28px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}\n.chip{font-size:12px;color:var(--ink2);background:var(--card);border:1px solid var(--line);padding:2px 9px;border-radius:999px}\n.stats{display:flex;gap:12px;flex-wrap:wrap}\n.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 20px;min-width:120px;box-shadow:0 1px 2px rgba(15,18,34,.04)}\n.stat b{display:block;font-size:26px;letter-spacing:-.02em;line-height:1.1}.stat span{font-size:12px;color:var(--ink3);text-transform:uppercase;letter-spacing:.08em;font-weight:600}\n.stat-ring{display:flex;align-items:center;gap:12px}.ring{width:44px;height:44px;transform:rotate(-90deg)}\n.ring circle{fill:none;stroke-width:4;stroke-linecap:round}.ring-bg{stroke:var(--soft)}.ring-fg{stroke:var(--ok)}\n.layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:260px minmax(0,1fr);gap:48px;padding:40px}\n.toc{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;font-size:13.5px;padding-right:6px}\n.toc input{width:100%;font:inherit;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:16px;outline:none}\n.toc input:focus{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent)}\n.toc ol{list-style:none;margin:0;padding:0}.toc>ol>li{margin-bottom:14px}\n.toc-f{display:block;font-weight:700;color:var(--ink);margin-bottom:4px}\n.toc li li a{display:flex;gap:8px;align-items:baseline;color:var(--ink3);padding:3px 0 3px 10px;border-left:2px solid var(--line);line-height:1.35}\n.toc a:hover{color:var(--ink)}.toc a.on{color:var(--acc);border-left-color:var(--acc)}.toc-f.on{color:var(--acc)}\n.dot{flex:none;width:7px;height:7px;border-radius:50%;transform:translateY(-1px)}\n.dot.passed{background:var(--ok)}.dot.failed{background:var(--bad)}.dot.skipped{background:var(--skip)}.dot.flaky{background:var(--fl)}\n.feature{margin-bottom:56px}\n.feature-head{margin-bottom:20px}\n.kicker{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}\nh2{font-size:28px;letter-spacing:-.025em;margin:4px 0 6px;line-height:1.2}\n.lede{color:var(--ink2);font-size:16.5px;margin:0 0 10px;max-width:68ch}\n.feature-meta{display:flex;gap:12px;align-items:center;font-size:12.5px;color:var(--ink3)}\ncode{font-family:var(--mono);font-size:12px;background:var(--soft);padding:2px 7px;border-radius:6px;color:var(--ink2)}\n.scenario{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:0 0 14px;\nbox-shadow:0 1px 2px rgba(15,18,34,.04);transition:border-color .15s,box-shadow .15s}\n.scenario:hover{border-color:color-mix(in srgb,var(--acc) 35%,var(--line));box-shadow:0 8px 28px rgba(15,18,34,.06)}\n.scenario:target{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 16%,transparent)}\n.scenario header{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}\nh3{font-size:17px;margin:0;line-height:1.4;letter-spacing:-.01em;position:relative}\n.anchor{position:absolute;left:-18px;color:var(--ink3);opacity:0;transition:opacity .15s}.scenario:hover .anchor{opacity:1}\n.pill{flex:none;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;letter-spacing:.02em}\n.pill.passed{color:var(--ok);background:var(--okb)}.pill.failed{color:var(--bad);background:var(--badb)}\n.pill.skipped{color:var(--skip);background:var(--skipb)}.pill.flaky{color:var(--fl);background:var(--flb)}\n.desc{color:var(--ink2);font-style:italic;margin:6px 0 0}\n.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center}\n.tag{font-family:var(--mono);font-size:11.5px;color:var(--acc);background:color-mix(in srgb,var(--acc) 9%,transparent);padding:1px 8px;border-radius:6px}\n.dur{font-size:12px;color:var(--ink3);margin-left:auto}\n.steps{list-style:none;counter-reset:s;margin:16px 0 0;padding:0;position:relative}\n.steps li{counter-increment:s;position:relative;padding:4px 0 10px 40px;color:var(--ink2)}\n.steps li::before{content:counter(s);position:absolute;left:0;top:3px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;\nfont-size:11.5px;font-weight:700;background:var(--soft);color:var(--ink3);border:1px solid var(--line)}\n.steps li:not(:last-child)::after{content:'';position:absolute;left:11.5px;top:29px;bottom:-1px;width:1px;background:var(--line)}\n.steps li.ok::before{content:'\\2713';background:var(--okb);color:var(--ok);border-color:transparent}\n.steps li.bad::before{content:'\\2715';background:var(--badb);color:var(--bad);border-color:transparent}\n.steps li.bad{color:var(--bad)}\n.shot{margin:12px 0 6px;max-width:760px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--soft);box-shadow:0 6px 24px rgba(15,18,34,.08)}\n.shot img{display:block;width:100%;height:auto}\n.steps li > span{display:block}\n.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:14px}.shots .shot{margin:0}\n.empty{color:var(--ink3);text-align:center;padding:48px 0}\n.foot{color:var(--ink3);font-size:12px;border-top:1px solid var(--line);padding-top:20px;margin-top:40px}\n[hidden]{display:none!important}\n@media (max-width:860px){.layout{grid-template-columns:1fr;padding:24px}.toc{position:static;max-height:none}.cover{padding:48px 24px 40px}}\n@media print{body{background:#fff;font-size:12px}.toc,.anchor{display:none}.layout{display:block;padding:0}.cover{background:none;padding:0 0 20px}\nh1{color:#000;background:none}.scenario{box-shadow:none}.shot{break-inside:avoid;box-shadow:none}.feature{break-before:auto}}\n";
 
 
   // Init
@@ -3899,6 +4293,7 @@
   renderScreenshotsTab();
   renderVideosTab();
   renderExecutiveSummary();
+  renderAgenticInsights();
   renderTrends();
   bindFilters();
   bindGalleryControls();
@@ -3906,6 +4301,7 @@
   renderTraceability();
   initPageNav();
   renderFooter();
+  openFromLocationHash();
 
   document.getElementById('btnExportPdf').addEventListener('click', function() { window.print(); });
 
@@ -3925,7 +4321,8 @@
   (function initTheme() {
     var html = document.documentElement;
     var btn = document.getElementById('btnThemeToggle');
-    var THEMES = ['dark-glossy', 'dark', 'light'];
+    // 'dark' looks the same as 'dark-glossy'; it stays valid in config but the toggle skips it.
+    var THEMES = ['dark-glossy', 'light'];
     var ICONS  = { 'dark-glossy': '\u2728', 'dark': '\u{1F319}', 'light': '\u2600\uFE0F' };
     var stored = localStorage.getItem('glossy-theme');
     if (stored && THEMES.indexOf(stored) >= 0) html.setAttribute('data-theme', stored);

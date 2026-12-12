@@ -15,7 +15,7 @@
 
 Playwright's built-in HTML report is made for the engineer debugging a run. This one is also made for the people around them:
 
-- **Product owners and testers** read the Docs tab as a specification: every feature, scenario and behaviour, with what passed and what failed. One click exports it as Markdown, HTML or PDF.
+- **Product owners and testers** read the Docs tab as a specification: every feature, scenario and behaviour, with what passed and what failed. Pick features, scenarios, tags or only passing tests from a searchable tree, then export a polished HTML guide (with step screenshots), Markdown or PDF.
 - **QA leads** get results in Jira/Xray, manual test results merged into the same report, and spec-to-test traceability.
 - **Engineers** get AI root cause and a suggested fix for each failure, inline API request/response, flakiness history and locator-fix suggestions.
 

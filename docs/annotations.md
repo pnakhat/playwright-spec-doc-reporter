@@ -125,13 +125,21 @@ The simplest setup is a dedicated `api` project, as in [`examples/js-es6-demo/pl
 
 ## Docs Page
 
-The **Docs** tab generates a filtered behaviour specification from your annotated tests.
+The **Docs** tab turns the run into a specification you choose the contents of, then exports it.
 
-- **Status filter** — show All / Passed / Failed scenarios only
-- **Features dropdown** — multi-select individual features; deselecting all shows an empty doc
-- Filters apply immediately with no Generate button
-- Export as **Markdown**, rendered **HTML**, or **PDF**
-- Copy to clipboard with one click
+![Docs tab: feature tree, search, status and tag filters, live preview](screenshots/docs-tab.jpg)
+
+- **Tree**: features › scenarios › steps. Each feature shows a pass/fail bar and how many of its scenarios are included; scenarios show their status, tags and a 📷 count. Tick features or single scenarios to include them. Keyboard: ↑/↓ move, →/← expand or collapse, Space includes or excludes.
+- **Search** (press `/`): matches feature, scenario and step text, tags and file paths, and highlights the match.
+- **Filters**: status chips (Passed, Failed, Skipped, Flaky; e.g. only Passed for a "what works today" guide) and a Tags menu (any or all of the chosen tags).
+- **What gets exported** = the ticked scenarios that match the search and filters. The count above the preview says how many.
+- **Live preview** of the document, or of its Markdown.
+- **Options**: document title, and whether to show test status, steps, tags, durations and **screenshots**. With screenshots on, each step's screenshot appears under that step, turning the spec into an illustrated user guide. Turn status off for a document aimed at stakeholders.
+- **Download**: HTML (one self-contained file with screenshots embedded, contents sidebar with search, light/dark, print styles), Markdown, or Print / PDF.
+
+![Exported HTML guide: cover, contents with search, scenario cards and step timeline](screenshots/docs-export.jpg)
+
+Screenshots are embedded when the report is served over http(s). When the report is opened straight from disk, the browser does not let the page read the image files, so the downloaded HTML links to them on this machine instead.
 
 ### Theme
 

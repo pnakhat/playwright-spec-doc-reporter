@@ -294,7 +294,7 @@ test.describe("Tests Page", () => {
 });
 
 // ---------------------------------------------------------------------------
-// Docs Page
+// Docs Page (Docs Studio: tree, search, filters, export)
 // ---------------------------------------------------------------------------
 
 test.describe("Docs Page", () => {
@@ -302,133 +302,107 @@ test.describe("Docs Page", () => {
     await docsPage.navigateToDocs(page);
   });
 
-  test("markdown content is rendered on load", async ({ page }) => {
-    await expect(page.locator("#docMarkdownContent")).not.toBeEmpty();
+  const preview = (page: import("@playwright/test").Page) =>
+    page.waitForFunction(() => ((document.getElementById("dsPreview") as HTMLIFrameElement)?.srcdoc ?? "").length > 0)
+      .then(() => page.locator("#dsPreview").evaluate((el: HTMLIFrameElement) => el.srcdoc));
+
+  test("tree lists every feature, all included by default", async ({ page }) => {
+    const features = page.locator("#dsTree .ds-row-feat");
+    expect(await features.count()).toBeGreaterThan(0);
+    await expect(page.locator("#dsAll")).toBeChecked();
+    await expect(page.locator("#dsTree .ds-row-feat .ds-cb:not(:checked)")).toHaveCount(0);
+    await expect(page.locator("#dsExportCount")).toContainText("scenario");
   });
 
-  test("markdown content contains Feature headings", async ({ page }) => {
-    await expect(page.locator("#docMarkdownContent")).toContainText("## Feature:");
+  test("expanding a feature shows its scenarios", async ({ page }) => {
+    await expect(page.locator("#dsTree .ds-row-sc")).toHaveCount(0);
+    await page.locator("#dsTree [data-ds-open]").first().click();
+    expect(await page.locator("#dsTree .ds-row-sc").count()).toBeGreaterThan(0);
   });
 
-  // Parameterize: both format buttons share the same visibility check.
-  for (const tab of ["md", "html"]) {
-    test(`${tab} format button is visible`, async ({ page }) => {
-      await expect(page.locator(`.docs-fmt-btn[data-doc-tab="${tab}"]`)).toBeVisible();
-    });
-  }
-
-  test("All status filter is active by default", async ({ page }) => {
-    await expect(page.locator('[data-doc-status="all"]')).toHaveClass(/active/);
+  test("live preview is a styled document with a contents list and scenario cards", async ({ page }) => {
+    const html = await preview(page);
+    expect(html).toContain('class="cover"');
+    expect(html).toContain('class="toc"');
+    expect(html).toContain('class="scenario"');
   });
 
-  test("feature selection grid is visible", async ({ page }) => {
-    const grid = page.locator("#docsFeatureGrid");
-    await expect(grid).toBeVisible();
-    await expect(page.locator("#docsFeatureGrid .docs-feature-card").first()).toBeVisible();
+  test("search narrows the tree and highlights the match", async ({ page }) => {
+    const name = ((await page.locator("#dsTree .ds-feat-name").first().textContent()) ?? "").trim();
+    const term = name.slice(0, Math.min(5, name.length)).toLowerCase();
+    await page.locator("#dsSearch").fill(term);
+    await expect(page.locator("#dsTree mark").first()).toBeVisible();
+    await page.locator("#dsSearch").fill("zz-no-such-scenario-zz");
+    await expect(page.locator("#dsTree .ds-empty")).toBeVisible();
+    await page.locator("#dsTree [data-ds-action=clear]").click();
+    await expect(page.locator("#dsTree .ds-row-feat").first()).toBeVisible();
   });
 
-  test("all feature cards are selected by default", async ({ page }) => {
-    await page.waitForSelector("#docsFeatureGrid .docs-feature-card");
-    const total = await page.locator("#docsFeatureGrid .docs-feature-card").count();
-    const selected = await page.locator("#docsFeatureGrid .docs-feature-card.selected").count();
-    expect(total).toBeGreaterThan(0);
-    expect(selected).toBe(total);
+  test("Passed chip leaves only passed scenarios in the tree and export", async ({ page }) => {
+    await page.locator('[data-ds-status="passed"]').click();
+    await expect(page.locator('[data-ds-status="passed"]')).toHaveAttribute("aria-pressed", "true");
+    await page.locator("[data-ds-action=expand]").click();
+    expect(await page.locator("#dsTree .ds-st-passed").count()).toBeGreaterThan(0);
+    await expect(page.locator("#dsTree .ds-st:not(.ds-st-passed)")).toHaveCount(0);
+    // The preview re-renders shortly after a filter change: poll, don't read once.
+    await expect.poll(() => page.locator("#dsPreview").evaluate((el: HTMLIFrameElement) => el.srcdoc))
+      .not.toMatch(/class="pill (failed|skipped)"/);
   });
 
-  test("deselecting all features shows empty documentation", async ({ page }) => {
-    await page.evaluate(() =>
-      (document.getElementById("docSelectNone") as HTMLButtonElement)?.click(),
-    );
-    await expect(page.locator("#docMarkdownContent")).not.toContainText("## Feature:");
+  test("a tag filter keeps only scenarios with that tag", async ({ page }) => {
+    const tagBox = page.locator("[data-ds-tag]").first();
+    test.skip((await tagBox.count()) === 0, "report has no tags");
+    await page.locator("#dsTagsPop summary").click();
+    const tag = (await tagBox.getAttribute("data-ds-tag"))!;
+    await tagBox.check();
+    await page.locator("[data-ds-action=expand]").click();
+    const rows = page.locator("#dsTree .ds-row-sc");
+    const n = await rows.count();
+    expect(n).toBeGreaterThan(0);
+    for (let i = 0; i < n; i++) await expect(rows.nth(i).locator(".ds-sc-meta")).toContainText(tag);
   });
 
-  test("Select All restores full content", async ({ page }) => {
-    await page.evaluate(() =>
-      (document.getElementById("docSelectNone") as HTMLButtonElement)?.click(),
-    );
-    await expect(page.locator("#docMarkdownContent")).not.toContainText("## Feature:");
-    await page.evaluate(() =>
-      (document.getElementById("docSelectAll") as HTMLButtonElement)?.click(),
-    );
-    await expect(page.locator("#docMarkdownContent")).toContainText("## Feature:");
+  test("unchecking a feature removes it from the document", async ({ page }) => {
+    const first = page.locator("#dsTree .ds-row-feat").first();
+    const name = ((await first.locator(".ds-feat-name").textContent()) ?? "").trim();
+    await page.locator('[data-ds-view="md"]').click();
+    await expect(page.locator("#dsMarkdown")).toContainText("## " + name);
+    await first.locator(".ds-cb").uncheck();
+    await expect(page.locator("#dsAll")).not.toBeChecked();
+    await expect(page.locator("#dsMarkdown")).not.toContainText("## " + name);
   });
 
-  test("deselecting one feature card removes it from content", async ({ page }) => {
-    await page.waitForSelector("#docsFeatureGrid .docs-feature-card");
-    const firstCard = page.locator("#docsFeatureGrid .docs-feature-card").first();
-    const featureName = await firstCard.locator(".docs-feature-card-name").textContent();
-    await firstCard.click();
-    await expect(page.locator("#docsFeatureGrid .docs-feature-card.selected").first()).not.toHaveText(featureName!);
-    const content = await page.locator("#docMarkdownContent").textContent();
-    expect(content).not.toContain(featureName);
+  test("unchecking everything disables the downloads", async ({ page }) => {
+    await page.locator("#dsAll").uncheck();
+    await expect(page.locator("#dsExportCount")).toContainText("0 scenarios");
+    await expect(page.locator('.ds-split > [data-ds-dl="html"]')).toBeDisabled();
   });
 
-  test("feature count badge updates when a feature card is deselected", async ({ page }) => {
-    await page.waitForSelector("#docsFeatureGrid .docs-feature-card");
-    const total = await page.locator("#docsFeatureGrid .docs-feature-card").count();
-    await page.locator("#docsFeatureGrid .docs-feature-card").first().click();
-    const badge = page.locator("#docsFeatureCount");
-    await expect(badge).toContainText(`${total - 1} selected`);
+  test("turning off test status removes status pills from the document", async ({ page }) => {
+    expect(await preview(page)).toContain('class="pill ');
+    await page.locator(".ds-main-head details summary", { hasText: "Options" }).click();
+    await page.locator('label.ds-switch:has([data-ds-opt="status"])').click();
+    await expect.poll(() => page.locator("#dsPreview").evaluate((el: HTMLIFrameElement) => el.srcdoc)).not.toContain('class="pill ');
   });
 
-  test("switching to HTML Preview tab renders iframe", async ({ page }) => {
-    await page.locator('.docs-fmt-btn[data-doc-tab="html"]').click();
-    const iframe = page.locator("#docHtmlPreview");
-    await expect(iframe).toBeVisible();
-    await page.waitForFunction(() => {
-      const f = document.getElementById("docHtmlPreview") as HTMLIFrameElement;
-      return f && f.srcdoc && f.srcdoc.length > 0;
-    });
-    const srcdoc = await iframe.evaluate((el: HTMLIFrameElement) => el.srcdoc);
-    expect(srcdoc).toContain("Feature:");
+  test("Download HTML saves a self-contained document", async ({ page }) => {
+    const [download] = await Promise.all([
+      page.waitForEvent("download"),
+      page.locator('.ds-split > [data-ds-dl="html"]').click(),
+    ]);
+    expect(download.suggestedFilename()).toMatch(/\.html$/);
+    const fs = await import("fs");
+    const html = fs.readFileSync((await download.path())!, "utf8");
+    expect(html).toContain("<!DOCTYPE html>");
+    expect(html).toContain('class="scenario"');
   });
 
-  test("switching back to Markdown tab restores preview", async ({ page }) => {
-    await page.locator('.docs-fmt-btn[data-doc-tab="html"]').click();
-    await page.locator('.docs-fmt-btn[data-doc-tab="md"]').click();
-    await expect(page.locator('.docs-fmt-btn[data-doc-tab="md"]')).toHaveClass(/active/);
-    await expect(page.locator("#docMarkdownContent")).toBeVisible();
-  });
-
-  test("docs format badge is visible", async ({ page }) => {
-    await expect(page.locator("#docsDocFormatBadge")).toBeVisible();
-  });
-
-  test("Download .md button is visible", async ({ page }) => {
-    await expect(page.locator(".docs-doc-header #docDownloadMdBtnHdr")).toBeVisible();
-  });
-
-  test("Download .html button is visible in HTML mode", async ({ page }) => {
-    await page.locator('.docs-fmt-btn[data-doc-tab="html"]').click();
-    await expect(page.locator(".docs-doc-header #docDownloadHtmlBtnHdr")).toBeVisible();
-  });
-
-  // Parameterize: both view-toggle buttons share the same visibility check.
-  for (const view of ["source", "preview"]) {
-    test(`${view} view toggle button is visible`, async ({ page }) => {
-      await expect(page.locator(`.docs-view-btn[data-doc-view="${view}"]`)).toBeVisible();
-    });
-  }
-
-  test("Failed status filter changes documentation content", async ({ page }) => {
-    await page.evaluate(() =>
-      (document.querySelector('[data-doc-status="failed"]') as HTMLButtonElement)?.click(),
-    );
-    await expect(page.locator('[data-doc-status="failed"]')).toHaveClass(/active/);
-    const failedContent = (await page.locator("#docMarkdownContent").textContent()) ?? "";
-    if (!failedContent.includes("## Feature:")) {
-      expect(failedContent).not.toContain("## Feature:");
-    } else {
-      expect(failedContent.length).toBeGreaterThan(0);
-    }
-  });
-
-  test("Passed status filter preserves content for all-passing report", async ({ page }) => {
-    await page.evaluate(() =>
-      (document.querySelector('[data-doc-status="passed"]') as HTMLButtonElement)?.click(),
-    );
-    await expect(page.locator('[data-doc-status="passed"]')).toHaveClass(/active/);
-    await expect(page.locator("#docMarkdownContent")).toContainText("## Feature:");
+  test("arrow keys move through the tree", async ({ page }) => {
+    const rows = page.locator("#dsTree [data-ds-row]");
+    test.skip((await rows.count()) < 2, "needs two features");
+    await rows.first().focus();
+    await page.keyboard.press("ArrowDown");
+    await expect(rows.nth(1)).toBeFocused();
   });
 });
 

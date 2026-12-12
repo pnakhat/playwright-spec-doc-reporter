@@ -6,6 +6,7 @@ import {
   getScriptUtils,
   getScriptRenderers,
   getScriptInteractions,
+  getScriptDocs,
   getScriptInit,
 } from "./template/index.js";
 
@@ -85,6 +86,7 @@ ${getMarkup()}
 ${getScriptUtils()}
 ${getScriptRenderers()}
 ${getScriptInteractions()}
+${getScriptDocs()}
 ${getScriptInit()}
 </script>
 </body>
