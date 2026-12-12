@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { stripVTControlCharacters } from "node:util";
 import type {
   FullConfig,
@@ -208,10 +209,27 @@ function toConsoleLogs(result: TestResult): { stream: "stdout" | "stderr"; messa
   return [...stdout, ...stderr];
 }
 
+/** Attachment copies live here; the name is ours alone because the folder is emptied at the start of each run. */
+const ARTIFACTS_DIR = "spec-doc-data";
+
+/**
+ * Copy an attachment into <outputDir>/spec-doc-data and return its path relative to the report,
+ * so the report folder works on its own (uploaded alone, hosted, or zipped), like Playwright's HTML report.
+ */
 function toWebPath(filePath: string, outputDirAbs: string): string {
   const absolute = path.isAbsolute(filePath) ? filePath : path.resolve(process.cwd(), filePath);
-  const rel = path.relative(outputDirAbs, absolute);
-  return rel.split(path.sep).join("/");
+  const relative = (p: string) => path.relative(outputDirAbs, p).split(path.sep).join("/");
+  if (absolute.startsWith(outputDirAbs + path.sep)) return relative(absolute);
+  const target = path.join(outputDirAbs, ARTIFACTS_DIR, createHash("sha1").update(absolute).digest("hex").slice(0, 20) + path.extname(absolute));
+  try {
+    if (!fs.existsSync(target)) {
+      fs.mkdirSync(path.dirname(target), { recursive: true });
+      fs.copyFileSync(absolute, target);
+    }
+    return relative(target);
+  } catch {
+    return relative(absolute); // source missing or unreadable: keep the plain link
+  }
 }
 
 function toAttachmentInfo(result: TestResult, outputDirAbs: string): AttachmentInfo[] {
@@ -224,7 +242,8 @@ function toAttachmentInfo(result: TestResult, outputDirAbs: string): AttachmentI
 
 export class GlossyPlaywrightReporter implements Reporter {
   private readonly config: GlossyReporterConfig;
-  private readonly tests: NormalizedTestResult[] = [];
+  /** One entry per test (keyed by id); a retry replaces the earlier attempt and records it in `attempts`. */
+  private readonly tests = new Map<string, NormalizedTestResult>();
   private rootSuiteTitle = "";
   private globalConfig?: FullConfig;
   private runStartedAt?: string;
@@ -255,6 +274,8 @@ export class GlossyPlaywrightReporter implements Reporter {
     this.rootSuiteTitle = suite.title;
     this.runStartedAt = new Date().toISOString();
     this.maxWorkers = config.workers;
+    // Attachments are copied into <outputDir>/spec-doc-data during the run; drop the previous run's copies.
+    fs.rmSync(path.resolve(process.cwd(), this.config.outputDir ?? defaultConfig.outputDir, ARTIFACTS_DIR), { recursive: true, force: true });
     // In PW ≥1.52 rootDir = resolved testDir; derive project root from config file
     this.projectRoot = config.configFile
       ? path.dirname(config.configFile)
@@ -329,22 +350,31 @@ export class GlossyPlaywrightReporter implements Reporter {
       }
     }
 
+    // test.fail(): a failure is the expected outcome, and passing is the problem (as Playwright reports it).
+    let status: NormalizedTestResult["status"] = result.status;
+    let errorMessage = result.error?.message && stripVTControlCharacters(result.error.message);
+    if (test.expectedStatus === "failed" && result.status === "failed") status = "passed";
+    else if (test.expectedStatus === "failed" && result.status === "passed") {
+      status = "failed";
+      errorMessage = "Expected to fail (test.fail()), but passed.";
+    }
+
     const normalized: NormalizedTestResult = {
-      id: shortId(`${test.parent.project()?.name ?? ""}:${test.location.file}:${test.location.line}:${test.title}:${result.retry}`),
+      id: shortId(`${test.parent.project()?.name ?? ""}:${test.location.file}:${test.location.line}:${test.title}`),
       suite: test.parent.title || this.rootSuiteTitle,
       file: path.relative(process.cwd(), test.location.file),
       title: test.title,
       fullName: test.titlePath().join(" › "),
-      status: result.status,
+      status,
       expectedStatus: test.expectedStatus,
-      flaky: result.status === "passed" && result.retry > 0,
+      flaky: status === "passed" && result.retry > 0,
       retries: result.retry,
       retryIndex: result.retry,
       durationMs: result.duration,
       browser: browserName,
       projectName: projectName(test),
       workerIndex: result.workerIndex,
-      errorMessage: result.error?.message && stripVTControlCharacters(result.error.message),
+      errorMessage,
       stackTrace: result.error?.stack && stripVTControlCharacters(result.error.stack),
       errorSnippet: extractErrorSnippet(result.error),
       attachments,
@@ -389,14 +419,25 @@ export class GlossyPlaywrightReporter implements Reporter {
       distributeScreenshotsToSteps(normalized.steps, attachments, result.status);
     }
 
-    this.tests.push(normalized);
+    // A retry: keep the final attempt, list the earlier ones, and keep their screenshots/videos/traces.
+    const previous = this.tests.get(normalized.id);
+    if (previous) {
+      normalized.attempts = [
+        ...(previous.attempts ?? []),
+        { retry: previous.retryIndex, status: previous.status, durationMs: previous.durationMs, errorMessage: previous.errorMessage?.split("\n")[0] }
+      ];
+      for (const kind of ["screenshots", "videos", "traces"] as const) {
+        normalized.artifacts[kind] = [...previous.artifacts[kind], ...normalized.artifacts[kind]];
+      }
+    }
+    this.tests.set(normalized.id, normalized);
   }
 
   async onEnd(_result: FullResult): Promise<void> {
     this.runFinishedAt = new Date().toISOString();
 
     const uniqueById = new Map<string, NormalizedTestResult>();
-    for (const test of this.tests) {
+    for (const test of this.tests.values()) {
       uniqueById.set(test.id, test);
     }
 

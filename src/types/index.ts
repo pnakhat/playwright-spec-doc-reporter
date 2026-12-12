@@ -56,6 +56,8 @@ export interface NormalizedTestResult {
   flaky: boolean;
   retries: number;
   retryIndex: number;
+  /** Earlier attempts of a retried test, oldest first. The entry itself is the final attempt. */
+  attempts?: { retry: number; status: TestStatus; durationMs: number; errorMessage?: string }[];
   durationMs: number;
   /** "automated" (default) or "manual" — from a manually-authored results file. */
   source?: "automated" | "manual";
