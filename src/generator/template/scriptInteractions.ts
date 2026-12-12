@@ -122,7 +122,7 @@ export function getScriptInteractions(): string {
       order.forEach(function(t) {
         if (types[t]) {
           var label = t === 'other' ? 'Other' : t.toUpperCase();
-          html += '<button class="filter-btn type-btn" data-type="' + t + '">' + label + ' <span style="opacity:0.6;font-size:0.62rem">' + types[t] + '</span></button>';
+          html += '<button class="filter-btn type-btn" data-type="' + t + '">' + label + ' <span style="font-size:0.62rem">' + types[t] + '</span></button>';
         }
       });
       typeGroup.innerHTML = html;
