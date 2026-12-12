@@ -464,7 +464,7 @@ export function getScriptRenderers(): string {
         (isFailed && step.error ? '<div class="step-error">' + escHtml(step.error) + '</div>' : '') + ssHtml + '</td>' +
         '<td style="width:72px;text-align:right;white-space:nowrap;color:var(--text2);font-family:var(--font-mono)">' + formatMs(step.durationMs || 0) + '</td></tr>';
     }).join('');
-    return '<div class="steps-section"><table class="steps-table"><thead><tr><th></th><th><span class="bdd-label bdd-step" style="margin-right:4px">Steps</span></th><th style="text-align:right">Duration</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+    return '<div class="steps-section"><table class="steps-table"><thead><tr><th><span class="sr-only">Status</span></th><th><span class="bdd-label bdd-step" style="margin-right:4px">Steps</span></th><th style="text-align:right">Duration</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
   }
 
   function renderTestAIInsight(test) {
@@ -536,8 +536,8 @@ export function getScriptRenderers(): string {
       return '<span class="test-tag-pill" data-tag="' + escHtml(tag) + '" onclick="event.stopPropagation();filterByTag(this.dataset.tag)">' + escHtml(tag) + '</span>';
     }).join('');
 
-    return '<div class="test-detail-block" data-status="' + ns + '" data-flaky="' + (test.flaky ? 'true' : 'false') + '" data-scope="' + testScope(test) + '" data-type="' + tt + '" data-tags="' + escHtml(tagsAttr) + '" data-source="' + (test.source || 'automated') + '">' +
-      '<div class="test-detail-header" onclick="toggleTestDetail(this)">' +
+    return '<div class="test-detail-block" data-id="' + escHtml(test.id || '') + '" data-status="' + ns + '" data-flaky="' + (test.flaky ? 'true' : 'false') + '" data-scope="' + testScope(test) + '" data-type="' + tt + '" data-tags="' + escHtml(tagsAttr) + '" data-source="' + (test.source || 'automated') + '">' +
+      '<div class="test-detail-header" onclick="toggleTestDetail(this)" role="button" tabindex="0" aria-expanded="' + (shouldExpand ? 'true' : 'false') + '">' +
         '<div style="display:flex;align-items:center;gap:7px;flex:1;min-width:0">' +
           '<span class="status-icon ' + statusClass(ns) + '">' + statusSymbol(ns) + '</span>' +
           (test.source === 'manual' ? '<span class="media-pill manual-pill">\\u270e Manual</span>' : '') +
@@ -546,7 +546,7 @@ export function getScriptRenderers(): string {
           '<span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:0.82rem;font-weight:600">' + escHtml(test.title || test.fullName) + '</span>' +
           tagPillsHtml +
           (behaviours ? '<span class="media-pill behaviour-pill">' + behaviours.length + ' behaviours</span>' : (steps.length > 0 ? '<span class="media-pill">' + steps.length + ' steps</span>' : '')) +
-          (!behaviours && failedSteps > 0 ? '<span class="media-pill" style="background:rgba(239,68,68,0.14);color:var(--fail)">' + failedSteps + ' failed</span>' : '') +
+          (!behaviours && failedSteps > 0 ? '<span class="media-pill" style="background:rgba(239,68,68,0.14);color:var(--fail-text)">' + failedSteps + ' failed</span>' : '') +
           (apiCallCount > 0 ? '<span class="media-pill api-pill">' + apiCallCount + (apiCallCount === 1 ? ' API call' : ' API calls') + '</span>' : '') +
           (combined.screenshots.length > 0 ? '<span class="media-pill">\\ud83d\\udcf7 ' + combined.screenshots.length + '</span>' : '') +
           (combined.videos.length > 0 ? '<span class="media-pill">\\ud83c\\udfac ' + combined.videos.length + '</span>' : '') +
@@ -620,7 +620,7 @@ export function getScriptRenderers(): string {
         return renderTestDetailBlock(test, 'feat' + fi + '-sc' + ti, expandFailed);
       }).join('');
       return '<div class="suite-block ' + (failed > 0 ? 'suite-failed' : 'suite-passed') + '">' +
-        '<div class="suite-header" onclick="toggleSuite(this)">' +
+        '<div class="suite-header" onclick="toggleSuite(this)" role="button" tabindex="0" aria-expanded="' + (shouldOpen ? 'true' : 'false') + '">' +
           '<div class="suite-header-left">' +
             '<span class="suite-toggle ' + (shouldOpen ? 'open' : '') + '">\\u25b6</span>' +
             '<div style="min-width:0">' +

@@ -1,6 +1,7 @@
 export function getScriptInteractions(): string {
   return `
   function applyFilters() {
+    document.querySelectorAll('.filter-btn[data-filter]').forEach(function(b) { b.setAttribute('aria-pressed', b.classList.contains('active') ? 'true' : 'false'); });
     const query = (document.getElementById('search-input').value || '').toLowerCase().trim();
     const activeStatuses = window.__activeStatuses || new Set(['all']);
     const activeType = window.__typeFilter || 'all';
@@ -220,6 +221,7 @@ export function getScriptInteractions(): string {
     if (!body || !toggle) return;
     body.classList.toggle('open');
     toggle.classList.toggle('open');
+    header.setAttribute('aria-expanded', body.classList.contains('open') ? 'true' : 'false');
   };
   window.toggleTestDetail = function(header) {
     var body = header.nextElementSibling;
@@ -227,6 +229,10 @@ export function getScriptInteractions(): string {
     if (!body) return;
     body.classList.toggle('open');
     if (toggle) toggle.classList.toggle('open');
+    var open = body.classList.contains('open');
+    header.setAttribute('aria-expanded', open ? 'true' : 'false');
+    var block = header.closest('#suitesContainer .test-detail-block');
+    if (block) setLocationHash(open ? 'tests/' + block.getAttribute('data-id') : 'tests');
   };
   window.toggleScreenshotGallery = function(button) {
     const panel = document.getElementById(button.getAttribute('data-target'));
@@ -635,13 +641,45 @@ export function getScriptInteractions(): string {
     }
   }
 
+  // ─── Links to a view: #/<page> or #/tests/<test id> ───
+  function setLocationHash(path) {
+    if (history.replaceState) history.replaceState(null, '', '#/' + path);
+  }
+
+  function openFromLocationHash() {
+    var parts = (location.hash || '').replace(/^#\\/?/, '').split('/');
+    var navBtn = parts[0] && document.querySelector('.page-nav-btn[data-page="' + parts[0].replace(/[^a-z-]/g, '') + '"]');
+    if (!navBtn) return;
+    navBtn.click();
+    if (parts[0] !== 'tests' || !parts[1]) return;
+    var block = document.querySelector('#suitesContainer .test-detail-block[data-id="' + parts[1].replace(/[^A-Za-z0-9_-]/g, '') + '"]');
+    if (!block) return;
+    var suiteBody = block.closest('.suite-body');
+    if (suiteBody && !suiteBody.classList.contains('open')) toggleSuite(suiteBody.previousElementSibling);
+    var header = block.querySelector('.test-detail-header');
+    if (header && header.getAttribute('aria-expanded') !== 'true') toggleTestDetail(header);
+    block.scrollIntoView({ block: 'start' });
+    if (header) header.focus();
+  }
+
+  // Elements drawn as role="button" (expandable rows) respond to Enter and Space like real buttons.
+  document.addEventListener('keydown', function(e) {
+    var el = e.target;
+    if ((e.key === 'Enter' || e.key === ' ') && el && el.getAttribute && el.getAttribute('role') === 'button' && el.tagName !== 'BUTTON') {
+      e.preventDefault();
+      el.click();
+    }
+  });
+
   function initPageNav() {
     document.querySelectorAll('.page-nav-btn').forEach(function(btn) {
       btn.addEventListener('click', function() {
         var page = btn.getAttribute('data-page');
-        document.querySelectorAll('.page-nav-btn').forEach(function(b) { b.classList.remove('active'); });
+        document.querySelectorAll('.page-nav-btn').forEach(function(b) { b.classList.remove('active'); b.removeAttribute('aria-current'); });
         document.querySelectorAll('.page-panel').forEach(function(p) { p.classList.remove('active'); });
         btn.classList.add('active');
+        btn.setAttribute('aria-current', 'page');
+        if (page) setLocationHash(page);
         var panel = document.getElementById('page-' + page);
         if (panel) panel.classList.add('active');
         window.scrollTo({ top: 0, behavior: 'smooth' });
