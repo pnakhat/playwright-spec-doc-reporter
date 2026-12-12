@@ -131,12 +131,10 @@ On GitHub Actions the reporter adds a pass/fail summary to the job page automati
   if: always()
   with:
     name: spec-doc-report
-    path: |
-      spec-doc-report/
-      test-results/
+    path: spec-doc-report/
 ```
 
-Screenshots, videos and traces are linked from `test-results/`, so upload both folders.
+Screenshots, videos and traces are copied into `spec-doc-report/spec-doc-data/`, so the folder works on its own: upload it, host it or zip it. Traces open in the Playwright Trace Viewer when the report is served over http(s); opened from disk, each trace shows its `npx playwright show-trace` command.
 
 For sharded runs, PR comments and keeping history between runs, see [CI integration](https://github.com/pnakhat/playwright-spec-doc-reporter/blob/main/docs/ci.md) and [history](https://github.com/pnakhat/playwright-spec-doc-reporter/blob/main/docs/history.md).
 

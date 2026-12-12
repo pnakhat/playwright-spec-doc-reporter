@@ -512,6 +512,10 @@ export function getStyles(): string {
     .behaviour-item { display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.8rem; color: var(--text1); padding: 0.3rem 0.55rem; border-radius: 5px; background: var(--bg3); }
     .behaviour-item::before { content: "\\2713"; color: var(--pass); font-weight: 800; flex-shrink: 0; font-size: 0.72rem; margin-top: 1px; }
     .behaviour-failed::before { content: "\\2717"; color: var(--fail); }
+    .attempts-section { margin-top: 0.6rem; font-size: 0.75rem; color: var(--text2); }
+    .attempts-title { font-weight: 700; margin-bottom: 0.3rem; }
+    .attempts-section ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.25rem; }
+    .attempts-section code { font-family: var(--font-mono); color: var(--text1); }
     .behaviour-pill { background: rgba(99,102,241,0.13) !important; color: var(--accent) !important; }
     .api-pill { background: rgba(20,184,166,0.13) !important; color: #14b8a6 !important; }
     .manual-pill { background: rgba(168,85,247,0.13) !important; color: #a855f7 !important; }

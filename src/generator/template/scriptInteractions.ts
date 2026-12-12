@@ -10,7 +10,7 @@ export function getScriptInteractions(): string {
     document.querySelectorAll('#suitesContainer .test-detail-block').forEach(function(row) {
       totalCount++;
       const st = row.getAttribute('data-status');
-      const matchStatus = activeStatuses.has('all') || activeStatuses.has(st);
+      const matchStatus = activeStatuses.has('all') || activeStatuses.has(st) || (activeStatuses.has('flaky') && row.getAttribute('data-flaky') === 'true');
       const rowType = row.getAttribute('data-type') || 'other';
       const matchType = activeType === 'all' || rowType === activeType;
       const rowTags = (row.getAttribute('data-tags') || '').split(',').filter(Boolean);

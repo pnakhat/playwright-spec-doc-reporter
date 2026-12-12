@@ -533,10 +533,10 @@ export function getScriptRenderers(): string {
     var tagsAttr = testTags.join(',');
     var typePillHtml = '<span class="test-type-pill test-type-' + tt + '">' + (tt === 'other' ? '' : tt.toUpperCase()) + '</span>';
     var tagPillsHtml = testTags.map(function(tag) {
-      return '<span class="test-tag-pill" onclick="event.stopPropagation();filterByTag(\\''+escHtml(tag)+'\\')">' + escHtml(tag) + '</span>';
+      return '<span class="test-tag-pill" data-tag="' + escHtml(tag) + '" onclick="event.stopPropagation();filterByTag(this.dataset.tag)">' + escHtml(tag) + '</span>';
     }).join('');
 
-    return '<div class="test-detail-block" data-status="' + ns + '" data-scope="' + testScope(test) + '" data-type="' + tt + '" data-tags="' + escHtml(tagsAttr) + '" data-source="' + (test.source || 'automated') + '">' +
+    return '<div class="test-detail-block" data-status="' + ns + '" data-flaky="' + (test.flaky ? 'true' : 'false') + '" data-scope="' + testScope(test) + '" data-type="' + tt + '" data-tags="' + escHtml(tagsAttr) + '" data-source="' + (test.source || 'automated') + '">' +
       '<div class="test-detail-header" onclick="toggleTestDetail(this)">' +
         '<div style="display:flex;align-items:center;gap:7px;flex:1;min-width:0">' +
           '<span class="status-icon ' + statusClass(ns) + '">' + statusSymbol(ns) + '</span>' +
@@ -571,9 +571,34 @@ export function getScriptRenderers(): string {
       '</div>' +
       '<div class="test-detail-body' + (shouldExpand ? ' open' : '') + '" id="' + detailId + '">' +
         (test.scenarioDescription ? '<div class="scenario-description">' + escHtml(test.scenarioDescription) + '</div>' : '') +
-        errorHtml + renderTestAIInsight(test) + renderHealingDiffPanel(test.healingEvent) + (behaviours ? renderBehavioursSection(behaviours, isFailed) : renderStepsTable(steps, detailId)) + (apiEntries ? renderApiSection(apiEntries) : '') + ssGalleryHtml + videoHtml +
+        errorHtml + renderTestAIInsight(test) + renderHealingDiffPanel(test.healingEvent) + (behaviours ? renderBehavioursSection(behaviours, isFailed) : renderStepsTable(steps, detailId)) + (apiEntries ? renderApiSection(apiEntries) : '') + ssGalleryHtml + videoHtml + renderTraces(test) + renderAttempts(test) +
       '</div>' +
     '</div>';
+  }
+
+  // Traces open in the hosted Trace Viewer when the report is served over http(s); from a file, it shows the command instead.
+  function renderTraces(test) {
+    var traces = (test.artifacts && test.artifacts.traces) || [];
+    if (traces.length === 0) return '';
+    var served = location.protocol === 'http:' || location.protocol === 'https:';
+    return '<div class="video-section">' + traces.map(function(tp, i) {
+      var href = normalizeMediaPath(tp);
+      var open = served
+        ? '<a class="artifact-link" href="https://trace.playwright.dev/?trace=' + encodeURIComponent(new URL(href, location.href).href) + '" target="_blank" rel="noreferrer">Open in Trace Viewer \\u2197</a>'
+        : '<div class="artifact-link"><code>npx playwright show-trace ' + escHtml(href) + '</code></div>';
+      return '<div class="artifact-card"><div class="artifact-label">Trace' + (traces.length > 1 ? ' ' + (i + 1) : '') + '</div>' + open +
+        '<a class="artifact-link" href="' + escHtml(href) + '" download>Download trace.zip</a></div>';
+    }).join('') + '</div>';
+  }
+
+  function renderAttempts(test) {
+    if (!test.attempts || test.attempts.length === 0) return '';
+    var rows = test.attempts.map(function(a) {
+      var ns = a.status === 'timedOut' ? 'failed' : a.status;
+      return '<li><span class="status-icon ' + statusClass(ns) + '">' + statusSymbol(ns) + '</span> Attempt ' + (a.retry + 1) + ': ' + escHtml(a.status) +
+        ' in ' + formatMs(a.durationMs || 0) + (a.errorMessage ? ' \\u2014 <code>' + escHtml(a.errorMessage) + '</code>' : '') + '</li>';
+    }).join('');
+    return '<div class="attempts-section"><div class="attempts-title">Earlier attempts (final: attempt ' + (test.retryIndex + 1) + ')</div><ul>' + rows + '</ul></div>';
   }
 
   function renderSuiteBlocks(sourceTests, containerId, expandFailed) {
