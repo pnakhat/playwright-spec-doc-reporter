@@ -20,7 +20,7 @@ export function getStyles(): string {
       --on-accent: #0c0f17;
       --err-text: #fca5a5;
       --pass: #0fba81;
-      --fail: #f04040;
+      --fail: #f45a5a;
       --skip: #5b5ff0;
       --flaky: #f4a20a;
       --accent: #b0b8ff;
