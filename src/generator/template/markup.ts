@@ -132,9 +132,7 @@ export function getMarkup(): string {
         <div class="trends-page-title">Run History &amp; Trends</div>
         <div class="trends-page-subtitle" id="trends-subtitle">Analyzing patterns across recent test runs</div>
       </div>
-      <div class="trends-header-right" id="trends-header-actions">
-        <button class="btn-sm" id="btnExportTrends">&#11014; Export Report</button>
-      </div>
+      <div class="trends-header-right" id="trends-header-actions"></div>
     </div>
     <div class="trends-charts-row" id="trends-charts-row"></div>
     <div class="trends-history-card" id="trends-rootcause-card">

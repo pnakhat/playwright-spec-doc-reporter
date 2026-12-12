@@ -76,8 +76,10 @@ export async function analyzeFailures(
 ): Promise<AIAnalysisResult[]> {
   const provider = resolveProvider(config, customFactory);
   const analyses: AIAnalysisResult[] = [];
+  const gapMs = config.rateLimitPerMinute && config.rateLimitPerMinute > 0 ? 60_000 / config.rateLimitPerMinute : 0;
 
-  for (const test of failedTests) {
+  for (const [i, test] of failedTests.entries()) {
+    if (i > 0 && gapMs) await new Promise((resolve) => setTimeout(resolve, gapMs));
     const input = toAIInput(test);
     try {
       const result = await provider.analyzeFailure(input, config);

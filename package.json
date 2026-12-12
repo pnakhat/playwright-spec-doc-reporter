@@ -1,6 +1,6 @@
 {
   "name": "playwright-spec-doc-reporter",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "Playwright HTML reporter that turns your tests into living documentation (features, scenarios, behaviours) with AI failure analysis and Jira/Xray sync. Works with zero config.",
   "type": "module",
   "main": "dist/index.js",
