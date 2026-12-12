@@ -1,4 +1,5 @@
 export { GlossyPlaywrightReporter, GlossyPlaywrightReporter as SpecDocReporter } from "./reporter/glossyReporter.js";
+export type { GlossyReporterConfig as SpecDocReporterConfig } from "./types/index.js";
 export { generateReport } from "./generator/reportGenerator.js";
 export { buildGlossyHtml } from "./generator/htmlTemplate.js";
 export type { BuildHtmlOptions } from "./generator/htmlTemplate.js";
