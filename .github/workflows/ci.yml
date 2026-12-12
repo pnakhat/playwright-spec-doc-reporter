@@ -284,6 +284,12 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
+      - name: Create GitHub release
+        if: steps.check.outputs.publish == 'true'
+        run: gh release create "v${{ steps.check.outputs.version }}" --verify-tag --generate-notes || echo "Release already exists — skipping."
+        env:
+          GH_TOKEN: ${{ github.token }}
+
   # ─── Publish to npm (on manual version tags only) ────────────────────────────
   publish-npm:
     name: Publish to npm

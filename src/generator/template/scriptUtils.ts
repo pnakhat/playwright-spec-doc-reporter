@@ -153,13 +153,15 @@ export function getScriptUtils(): string {
     if (tagsLower.indexOf('@unit') >= 0) return 'unit';
     // Check project name
     var proj = String(t.projectName || t.browser || '').toLowerCase();
-    if (proj.includes('api')) return 'api';
+    // "api" as its own word, so "rapid" or "capital" don't count; _ - and digits separate words
+    var apiWord = /(^|[^a-z])api([^a-z]|$)/;
+    if (apiWord.test(proj)) return 'api';
     // Check file path
     if (f.includes('/api/') || f.includes('\\\\api\\\\')) return 'api';
     if (f.includes('/ui/') || f.includes('\\\\ui\\\\') || f.includes('/e2e/') || f.includes('\\\\e2e\\\\')) return 'ui';
     if (f.includes('/unit/') || f.includes('\\\\unit\\\\')) return 'unit';
     // Check title
-    if (title.includes('api ') || title.startsWith('api:') || fullName.includes('api')) return 'api';
+    if (apiWord.test(title) || apiWord.test(fullName)) return 'api';
     return 'other';
   }
 
