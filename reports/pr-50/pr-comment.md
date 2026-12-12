@@ -1,5 +1,5 @@
-## 🎭 Test Report — `feat/docs-studio` · Run #139
-commit `0735c90c`
+## 🎭 Test Report — `feat/docs-studio` · Run #140
+commit `a3ebef30`
 
 | | Result |
 |---|---|
@@ -7,7 +7,7 @@ commit `0735c90c`
 | ❌ Failed | 3 |
 | ⏭️ Skipped | 2 |
 | 📊 Total | 79 |
-| ⏱️ Duration | 22s |
+| ⏱️ Duration | 20s |
 
 ### ❌ Failed Tests
 - ❌ `Shopping Cart › Cart persists items after page refresh` — *Cart badge resets to 0 after hard refresh — session storage not persisted*
