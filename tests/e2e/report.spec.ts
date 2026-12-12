@@ -358,7 +358,7 @@ test.describe("Docs Page", () => {
     const rows = page.locator("#dsTree .ds-row-sc");
     const n = await rows.count();
     expect(n).toBeGreaterThan(0);
-    for (let i = 0; i < n; i++) await expect(rows.nth(i).locator(".ds-tags")).toContainText(tag);
+    for (let i = 0; i < n; i++) await expect(rows.nth(i).locator(".ds-sc-meta")).toContainText(tag);
   });
 
   test("unchecking a feature removes it from the document", async ({ page }) => {

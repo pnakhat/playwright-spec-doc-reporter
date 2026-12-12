@@ -160,9 +160,10 @@ export function getScriptDocs(): string {
               (sc.steps.length ? '<button class="ds-caret' + (stepsOpen ? ' open' : '') + '" data-ds-steps="' + sc.id + '" tabindex="-1" aria-label="Show steps">\\u25b8</button>' : '<span class="ds-caret-sp"></span>') +
               '<input type="checkbox" class="ds-cb" data-ds-sc="' + sc.id + '"' + (ds.checked.has(sc.id) ? ' checked' : '') + ' tabindex="-1" aria-label="Include scenario">' +
               dsStatusIcon(sc.status) +
-              '<span class="ds-name">' + dsHl(sc.name) + '</span>' +
-              (tags ? '<span class="ds-tags">' + tags + '</span>' : '') +
-              (sc.shotCount ? '<span class="ds-shots" title="' + sc.shotCount + ' screenshot' + (sc.shotCount === 1 ? '' : 's') + '">\ud83d\udcf7 ' + sc.shotCount + '</span>' : '') +
+              '<span class="ds-sc-main"><span class="ds-name ds-sc-name">' + dsHl(sc.name) + '</span>' +
+              (tags || sc.shotCount ? '<span class="ds-sc-meta">' + tags +
+                (sc.shotCount ? '<span class="ds-shots" title="' + sc.shotCount + ' screenshot' + (sc.shotCount === 1 ? '' : 's') + '">\ud83d\udcf7 ' + sc.shotCount + '</span>' : '') +
+              '</span>' : '') + '</span>' +
             '</div>' + steps +
           '</div>';
         }).join('');

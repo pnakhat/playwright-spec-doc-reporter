@@ -1025,7 +1025,11 @@ export function getStyles(): string {
     .ds-st-failed { color: var(--fail-text); background: rgba(244,90,90,0.14); }
     .ds-st-skipped { color: var(--text3); background: var(--bg3); }
     .ds-st-flaky { color: var(--flaky-text); background: rgba(244,162,10,0.14); }
-    .ds-tags { display: flex; gap: 3px; flex: none; max-width: 40%; overflow: hidden; }
+    .ds-row-sc { align-items: flex-start; }
+    .ds-row-sc > .ds-caret, .ds-row-sc > .ds-caret-sp, .ds-row-sc > .ds-cb, .ds-row-sc > .ds-st { margin-top: 1px; }
+    .ds-sc-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+    .ds-sc-name { white-space: normal; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .ds-sc-meta { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
     .ds-tag { font-family: var(--font-mono); font-size: 0.64rem; color: var(--accent); background: var(--accent-glow); padding: 1px 6px; border-radius: 5px; white-space: nowrap; }
     .ds-shots { flex: none; font-size: 0.66rem; color: var(--text3); white-space: nowrap; }
     .ds-steps { list-style: none; margin: 0.1rem 0 0.45rem 3.6rem; padding: 0 0 0 0.8rem; border-left: 1px dashed var(--border2); counter-reset: dss; }
