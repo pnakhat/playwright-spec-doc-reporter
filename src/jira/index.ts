@@ -15,6 +15,7 @@
  *  6. When commentOnStatusChange is true, only tests whose status differs from
  *     the previous run are commented on (read from spec-doc-history.json).
  */
+import { historyKeyFor } from "../utils/rootCauseTrends.js";
 import fs from "node:fs";
 import path from "node:path";
 import type { GlossyReporterConfig, HistoryData, JiraConfig, NormalizedTestResult } from "../types/index.js";
@@ -73,7 +74,7 @@ function resolveRunMeta(): JiraRunMeta {
 }
 
 /** Extract Jira issue keys from a test's tags array. */
-function extractIssueKeys(tags: string[]): string[] {
+export function extractIssueKeys(tags: string[]): string[] {
   const keys: string[] = [];
   for (const tag of tags) {
     const m = tag.match(ISSUE_KEY_RE);
@@ -123,10 +124,11 @@ export async function postJiraTestResults(
 
   // Group tests by issue key, filtering by commentOnPass/Fail/Skip and status change
   const issueMap = new Map<string, NormalizedTestResult[]>();
+  const historyKey = historyKeyFor(tests);
   for (const test of tests) {
     if (!shouldComment(test.status, cfg)) continue;
     if (cfg.commentOnStatusChange ?? false) {
-      const prevKey = `${test.file}::${test.title}`;
+      const prevKey = historyKey(test);
       const prev = prevStatuses.get(prevKey);
       // Skip if status unchanged; always comment if no previous data (first run)
       if (prev !== undefined && prev === test.status) continue;

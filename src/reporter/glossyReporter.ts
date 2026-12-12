@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { stripVTControlCharacters } from "node:util";
 import type {
   FullConfig,
   FullResult,
@@ -14,7 +16,10 @@ import { analyzeFailures } from "../ai/analysisService.js";
 import { defaultConfig } from "../config/defaults.js";
 import { generateReport } from "../generator/reportGenerator.js";
 import { createHealingPayloads } from "../healing/payload.js";
-import { writePrComment } from "../prComment/generator.js";
+import { writePrComment, writeGithubSummary } from "../prComment/generator.js";
+import { buildCtrfReport } from "../ctrf.js";
+import { buildJUnitXml } from "../junit.js";
+import { createRedactor, type Redactor } from "../redact.js";
 import { postJiraTestResults, createJiraBugs } from "../jira/index.js";
 import { generateAutofixPR } from "../autofix/prGenerator.js";
 import { parseManualResults } from "../manual/parser.js";
@@ -26,7 +31,7 @@ import { TraceabilityIndex } from "../traceability/TraceabilityIndex.js";
 import { parseDiff, type HealingDiff } from "../healing/diffParser.js";
 import { detectHealingEvent } from "../healing/healingDetector.js";
 import { HealingIndex } from "../healing/HealingIndex.js";
-import { writeJson } from "../utils/fs.js";
+import { writeJson, writeText } from "../utils/fs.js";
 import { extractCucumberMeta, parseGherkinStepTitle, gherkinStepCategory } from "../cucumber/cucumberDetector.js";
 import { enrichBddTest } from "../cucumber/bddEnricher.js";
 import { parseCucumberJsonReports } from "../cucumber/adapter.js";
@@ -131,7 +136,7 @@ function extractSteps(steps: TestStep[], outputDirAbs: string, includeHookGherki
       category: step.category,
       durationMs: step.duration,
       status: step.error ? 'failed' : 'passed',
-      error: step.error?.message,
+      error: step.error?.message && stripVTControlCharacters(step.error.message),
       screenshots,
       startedAt: step.startTime?.toISOString()
     });
@@ -206,10 +211,27 @@ function toConsoleLogs(result: TestResult): { stream: "stdout" | "stderr"; messa
   return [...stdout, ...stderr];
 }
 
+/** Attachment copies live here; the name is ours alone because the folder is emptied at the start of each run. */
+const ARTIFACTS_DIR = "spec-doc-data";
+
+/**
+ * Copy an attachment into <outputDir>/spec-doc-data and return its path relative to the report,
+ * so the report folder works on its own (uploaded alone, hosted, or zipped), like Playwright's HTML report.
+ */
 function toWebPath(filePath: string, outputDirAbs: string): string {
   const absolute = path.isAbsolute(filePath) ? filePath : path.resolve(process.cwd(), filePath);
-  const rel = path.relative(outputDirAbs, absolute);
-  return rel.split(path.sep).join("/");
+  const relative = (p: string) => path.relative(outputDirAbs, p).split(path.sep).join("/");
+  if (absolute.startsWith(outputDirAbs + path.sep)) return relative(absolute);
+  const target = path.join(outputDirAbs, ARTIFACTS_DIR, createHash("sha1").update(absolute).digest("hex").slice(0, 20) + path.extname(absolute));
+  try {
+    if (!fs.existsSync(target)) {
+      fs.mkdirSync(path.dirname(target), { recursive: true });
+      fs.copyFileSync(absolute, target);
+    }
+    return relative(target);
+  } catch {
+    return relative(absolute); // source missing or unreadable: keep the plain link
+  }
 }
 
 function toAttachmentInfo(result: TestResult, outputDirAbs: string): AttachmentInfo[] {
@@ -222,7 +244,8 @@ function toAttachmentInfo(result: TestResult, outputDirAbs: string): AttachmentI
 
 export class GlossyPlaywrightReporter implements Reporter {
   private readonly config: GlossyReporterConfig;
-  private readonly tests: NormalizedTestResult[] = [];
+  /** One entry per test (keyed by id); a retry replaces the earlier attempt and records it in `attempts`. */
+  private readonly tests = new Map<string, NormalizedTestResult>();
   private rootSuiteTitle = "";
   private globalConfig?: FullConfig;
   private runStartedAt?: string;
@@ -238,6 +261,8 @@ export class GlossyPlaywrightReporter implements Reporter {
   private diffIndex: Map<string, HealingDiff> = new Map();
   private healingIndex: HealingIndex = new HealingIndex();
 
+  private readonly redact?: Redactor;
+
   constructor(config: GlossyReporterConfig = {}) {
     this.config = {
       ...defaultConfig,
@@ -246,6 +271,7 @@ export class GlossyPlaywrightReporter implements Reporter {
       healing: config.healing,
       providerFactory: config.providerFactory
     };
+    this.redact = this.config.redact === false ? undefined : createRedactor(this.config.redactPatterns);
   }
 
   onBegin(config: FullConfig, suite: Suite): void {
@@ -253,6 +279,8 @@ export class GlossyPlaywrightReporter implements Reporter {
     this.rootSuiteTitle = suite.title;
     this.runStartedAt = new Date().toISOString();
     this.maxWorkers = config.workers;
+    // Attachments are copied into <outputDir>/spec-doc-data during the run; drop the previous run's copies.
+    fs.rmSync(path.resolve(process.cwd(), this.config.outputDir ?? defaultConfig.outputDir, ARTIFACTS_DIR), { recursive: true, force: true });
     // In PW ≥1.52 rootDir = resolved testDir; derive project root from config file
     this.projectRoot = config.configFile
       ? path.dirname(config.configFile)
@@ -327,23 +355,32 @@ export class GlossyPlaywrightReporter implements Reporter {
       }
     }
 
+    // test.fail(): a failure is the expected outcome, and passing is the problem (as Playwright reports it).
+    let status: NormalizedTestResult["status"] = result.status;
+    let errorMessage = result.error?.message && stripVTControlCharacters(result.error.message);
+    if (test.expectedStatus === "failed" && result.status === "failed") status = "passed";
+    else if (test.expectedStatus === "failed" && result.status === "passed") {
+      status = "failed";
+      errorMessage = "Expected to fail (test.fail()), but passed.";
+    }
+
     const normalized: NormalizedTestResult = {
-      id: shortId(`${test.parent.project()?.name ?? ""}:${test.location.file}:${test.location.line}:${test.title}:${result.retry}`),
+      id: shortId(`${test.parent.project()?.name ?? ""}:${test.location.file}:${test.location.line}:${test.title}`),
       suite: test.parent.title || this.rootSuiteTitle,
       file: path.relative(process.cwd(), test.location.file),
       title: test.title,
       fullName: test.titlePath().join(" › "),
-      status: result.status,
+      status,
       expectedStatus: test.expectedStatus,
-      flaky: result.status === "passed" && result.retry > 0,
+      flaky: status === "passed" && result.retry > 0,
       retries: result.retry,
       retryIndex: result.retry,
       durationMs: result.duration,
       browser: browserName,
       projectName: projectName(test),
       workerIndex: result.workerIndex,
-      errorMessage: result.error?.message,
-      stackTrace: result.error?.stack,
+      errorMessage,
+      stackTrace: result.error?.stack && stripVTControlCharacters(result.error.stack),
       errorSnippet: extractErrorSnippet(result.error),
       attachments,
       artifacts: {
@@ -387,14 +424,29 @@ export class GlossyPlaywrightReporter implements Reporter {
       distributeScreenshotsToSteps(normalized.steps, attachments, result.status);
     }
 
-    this.tests.push(normalized);
+    // A retry: keep the final attempt, list the earlier ones, and keep their screenshots/videos/traces.
+    const previous = this.tests.get(normalized.id);
+    if (previous) {
+      normalized.attempts = [
+        ...(previous.attempts ?? []),
+        { retry: previous.retryIndex, status: previous.status, durationMs: previous.durationMs, errorMessage: previous.errorMessage?.split("\n")[0] }
+      ];
+      for (const kind of ["screenshots", "videos", "traces"] as const) {
+        normalized.artifacts[kind] = [...previous.artifacts[kind], ...normalized.artifacts[kind]];
+      }
+    }
+    if (this.redact) {
+      const { errorMessage, stackTrace, errorSnippet, steps, consoleLogs, apiEntries, attempts } = normalized;
+      Object.assign(normalized, this.redact({ errorMessage, stackTrace, errorSnippet, steps, consoleLogs, apiEntries, attempts }));
+    }
+    this.tests.set(normalized.id, normalized);
   }
 
   async onEnd(_result: FullResult): Promise<void> {
     this.runFinishedAt = new Date().toISOString();
 
     const uniqueById = new Map<string, NormalizedTestResult>();
-    for (const test of this.tests) {
+    for (const test of this.tests.values()) {
       uniqueById.set(test.id, test);
     }
 
@@ -445,7 +497,7 @@ export class GlossyPlaywrightReporter implements Reporter {
 
     let analyses: AIAnalysisResult[] = [];
     if (this.config.ai?.enabled) {
-      const slice = failedTests.slice(0, this.config.ai.maxFailuresToAnalyze ?? failedTests.length);
+      const slice = failedTests.slice(0, this.config.ai.maxFailuresToAnalyze ?? 10);
       analyses = await analyzeFailures(slice, this.config.ai, this.config.providerFactory);
     }
 
@@ -503,6 +555,16 @@ export class GlossyPlaywrightReporter implements Reporter {
     );
 
     await writePrComment(finalizedTests, report.summary, analyses, this.config);
+    await writeGithubSummary(finalizedTests, report.summary, analyses, this.config);
+    if (this.config.ctrf !== false) {
+      await writeJson(
+        `${outputDir}/ctrf.json`,
+        buildCtrfReport(finalizedTests, { startedAt: this.runStartedAt, finishedAt: this.runFinishedAt })
+      );
+    }
+    if (this.config.junit !== false) {
+      await writeText(`${outputDir}/junit.xml`, buildJUnitXml(finalizedTests, report.title, this.runStartedAt));
+    }
     await postJiraTestResults(finalizedTests, this.config);
 
     // Auto-bug creation in Jira for failed tests

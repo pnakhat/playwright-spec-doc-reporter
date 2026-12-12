@@ -21,7 +21,7 @@ function parseJson<T>(raw: string): T {
  *       - Cognitive Services: "https://<resource>.cognitiveservices.azure.com"
  *       - Azure AI Foundry:   "https://<resource>.services.ai.azure.com"
  *       Note: only the origin is used — any path (e.g. /api/projects/...) is ignored.
- *   - `model`: Your Claude deployment name (e.g. "claude-sonnet45-gdf-np-un-001")
+ *   - `model`: Your Claude deployment name (e.g. "my-claude-deployment")
  *   - `apiKey` or env var `AZURE_CLAUDE_API_KEY` / `AZURE_API_KEY`
  */
 export class AzureClaudeProvider implements AIProvider {

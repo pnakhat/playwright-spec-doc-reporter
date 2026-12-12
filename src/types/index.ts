@@ -56,6 +56,8 @@ export interface NormalizedTestResult {
   flaky: boolean;
   retries: number;
   retryIndex: number;
+  /** Earlier attempts of a retried test, oldest first. The entry itself is the final attempt. */
+  attempts?: { retry: number; status: TestStatus; durationMs: number; errorMessage?: string }[];
   durationMs: number;
   /** "automated" (default) or "manual" — from a manually-authored results file. */
   source?: "automated" | "manual";
@@ -255,6 +257,7 @@ export interface AIProviderConfig {
 
 export interface AIConfig extends AIProviderConfig {
   enabled: boolean;
+  /** Failures sent to the AI provider per run. Default: 10 */
   maxFailuresToAnalyze?: number;
 }
 
@@ -512,6 +515,22 @@ export interface GlossyReporterConfig {
   ai?: AIConfig;
   healing?: HealingConfig;
   prComment?: PrCommentConfig;
+  /** Write `<outputDir>/ctrf.json` (Common Test Report Format, https://ctrf.io). Default: true */
+  ctrf?: boolean;
+  /** Write `<outputDir>/junit.xml` for CI systems and test managers (Xray, Zephyr, TestRail). Default: true */
+  junit?: boolean;
+  /**
+   * Mask secrets (tokens, keys, passwords, secret env var values, auth headers) in errors, steps,
+   * console output and API traffic before they are written or sent to AI/Jira. Default: true
+   */
+  redact?: boolean;
+  /** Extra patterns to mask, e.g. [/ACME-[0-9]{6}/]. */
+  redactPatterns?: RegExp[];
+  /**
+   * Append the run summary markdown to the GitHub Actions job summary
+   * when `GITHUB_STEP_SUMMARY` is set. Default: true
+   */
+  githubSummary?: boolean;
   jira?: JiraConfig & { autoBugs?: JiraAutoBugConfig };
   /**
    * Merge manual test results from a Markdown file into the report.

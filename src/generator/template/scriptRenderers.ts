@@ -356,10 +356,12 @@ export function getScriptRenderers(): string {
       '</div>';
   }
 
-  function renderBehavioursSection(behaviours) {
+  function renderBehavioursSection(behaviours, failed) {
     if (!behaviours || behaviours.length === 0) return '';
-    var rows = behaviours.map(function(b) {
-      return '<li class="behaviour-item">' + escHtml(b) + '</li>';
+    // Behaviours are recorded as the test runs, so in a failed test the last one is where it stopped.
+    var rows = behaviours.map(function(b, i) {
+      var cls = failed && i === behaviours.length - 1 ? 'behaviour-item behaviour-failed' : 'behaviour-item';
+      return '<li class="' + cls + '">' + escHtml(b) + '</li>';
     }).join('');
     return '<div class="behaviours-section"><ul class="behaviours-list">' + rows + '</ul></div>';
   }
@@ -462,7 +464,7 @@ export function getScriptRenderers(): string {
         (isFailed && step.error ? '<div class="step-error">' + escHtml(step.error) + '</div>' : '') + ssHtml + '</td>' +
         '<td style="width:72px;text-align:right;white-space:nowrap;color:var(--text2);font-family:var(--font-mono)">' + formatMs(step.durationMs || 0) + '</td></tr>';
     }).join('');
-    return '<div class="steps-section"><table class="steps-table"><thead><tr><th></th><th><span class="bdd-label bdd-step" style="margin-right:4px">Steps</span></th><th style="text-align:right">Duration</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+    return '<div class="steps-section"><table class="steps-table"><thead><tr><th><span class="sr-only">Status</span></th><th><span class="bdd-label bdd-step" style="margin-right:4px">Steps</span></th><th style="text-align:right">Duration</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
   }
 
   function renderTestAIInsight(test) {
@@ -523,7 +525,8 @@ export function getScriptRenderers(): string {
     var errorHtml = '';
     if (isFailed && test.errorMessage) {
       var safeErr = escHtml(test.errorMessage);
-      errorHtml = '<div class="test-error"><button class="copy-btn" onclick="copyToClipboard(this.nextElementSibling.textContent, this)">Copy</button><pre>' + safeErr + '</pre></div>' + renderCodeSnippet(test.errorSnippet);
+      errorHtml = '<div class="test-error"><button class="copy-btn" onclick="copyToClipboard(this.nextElementSibling.textContent, this)">Copy</button><pre>' + safeErr + '</pre></div>' + renderCodeSnippet(test.errorSnippet) +
+        '<button class="btn-sm prompt-btn" onclick="copyFailurePrompt(\\'' + escHtml(test.id || '') + '\\', this)" title="Copy this failure as a prompt to paste into ChatGPT, Claude or Copilot">\\ud83e\\udd16 Copy prompt for AI</button>';
     }
 
     var tt = testType(test);
@@ -531,11 +534,11 @@ export function getScriptRenderers(): string {
     var tagsAttr = testTags.join(',');
     var typePillHtml = '<span class="test-type-pill test-type-' + tt + '">' + (tt === 'other' ? '' : tt.toUpperCase()) + '</span>';
     var tagPillsHtml = testTags.map(function(tag) {
-      return '<span class="test-tag-pill" onclick="event.stopPropagation();filterByTag(\\''+escHtml(tag)+'\\')">' + escHtml(tag) + '</span>';
+      return '<span class="test-tag-pill" data-tag="' + escHtml(tag) + '" onclick="event.stopPropagation();filterByTag(this.dataset.tag)">' + escHtml(tag) + '</span>';
     }).join('');
 
-    return '<div class="test-detail-block" data-status="' + ns + '" data-scope="' + testScope(test) + '" data-type="' + tt + '" data-tags="' + escHtml(tagsAttr) + '" data-source="' + (test.source || 'automated') + '">' +
-      '<div class="test-detail-header" onclick="toggleTestDetail(this)">' +
+    return '<div class="test-detail-block" data-id="' + escHtml(test.id || '') + '" data-status="' + ns + '" data-flaky="' + (test.flaky ? 'true' : 'false') + '" data-scope="' + testScope(test) + '" data-type="' + tt + '" data-tags="' + escHtml(tagsAttr) + '" data-source="' + (test.source || 'automated') + '">' +
+      '<div class="test-detail-header" onclick="toggleTestDetail(this)" role="button" tabindex="0" aria-expanded="' + (shouldExpand ? 'true' : 'false') + '">' +
         '<div style="display:flex;align-items:center;gap:7px;flex:1;min-width:0">' +
           '<span class="status-icon ' + statusClass(ns) + '">' + statusSymbol(ns) + '</span>' +
           (test.source === 'manual' ? '<span class="media-pill manual-pill">\\u270e Manual</span>' : '') +
@@ -544,7 +547,7 @@ export function getScriptRenderers(): string {
           '<span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:0.82rem;font-weight:600">' + escHtml(test.title || test.fullName) + '</span>' +
           tagPillsHtml +
           (behaviours ? '<span class="media-pill behaviour-pill">' + behaviours.length + ' behaviours</span>' : (steps.length > 0 ? '<span class="media-pill">' + steps.length + ' steps</span>' : '')) +
-          (!behaviours && failedSteps > 0 ? '<span class="media-pill" style="background:rgba(239,68,68,0.14);color:var(--fail)">' + failedSteps + ' failed</span>' : '') +
+          (!behaviours && failedSteps > 0 ? '<span class="media-pill" style="background:rgba(239,68,68,0.14);color:var(--fail-text)">' + failedSteps + ' failed</span>' : '') +
           (apiCallCount > 0 ? '<span class="media-pill api-pill">' + apiCallCount + (apiCallCount === 1 ? ' API call' : ' API calls') + '</span>' : '') +
           (combined.screenshots.length > 0 ? '<span class="media-pill">\\ud83d\\udcf7 ' + combined.screenshots.length + '</span>' : '') +
           (combined.videos.length > 0 ? '<span class="media-pill">\\ud83c\\udfac ' + combined.videos.length + '</span>' : '') +
@@ -560,8 +563,8 @@ export function getScriptRenderers(): string {
             var lower = proj.toLowerCase();
             var icon = lower === 'chromium' ? '\\ud83d\\udfe2' : lower === 'firefox' ? '\\ud83e\\uddb8' : lower === 'webkit' || lower === 'safari' ? '\\ud83c\\udf0a' : lower === 'api' ? '\\ud83d\\udd17' : '\\ud83c\\udf10';
             var bg = lower === 'chromium' ? 'rgba(34,197,94,0.13)' : lower === 'firefox' ? 'rgba(249,115,22,0.15)' : lower === 'webkit' || lower === 'safari' ? 'rgba(99,102,241,0.15)' : lower === 'api' ? 'rgba(20,184,166,0.13)' : 'var(--bg4)';
-            var color = lower === 'chromium' ? '#22c55e' : lower === 'firefox' ? '#f97316' : lower === 'webkit' || lower === 'safari' ? '#818cf8' : lower === 'api' ? '#14b8a6' : 'var(--text3)';
-            return '<span style="font-size:0.67rem;font-weight:600;color:' + color + ';background:' + bg + ';padding:2px 8px;border-radius:20px;letter-spacing:0.01em">' + icon + ' ' + escHtml(proj) + '</span>';
+            var color = lower === 'chromium' ? '#22c55e' : lower === 'firefox' ? '#f97316' : lower === 'webkit' || lower === 'safari' ? '#a5b4fc' : lower === 'api' ? '#14b8a6' : 'var(--text2)';
+            return '<span class="browser-pill" style="font-size:0.67rem;font-weight:600;color:' + color + ';background:' + bg + ';padding:2px 8px;border-radius:20px;letter-spacing:0.01em">' + icon + ' ' + escHtml(proj) + '</span>';
           })() +
           '<span style="font-size:0.7rem;color:var(--text2);font-family:var(--font-mono)">' + formatMs(test.durationMs || 0) + '</span>' +
           '<span class="suite-toggle' + (shouldExpand ? ' open' : '') + '">\\u25b6</span>' +
@@ -569,9 +572,42 @@ export function getScriptRenderers(): string {
       '</div>' +
       '<div class="test-detail-body' + (shouldExpand ? ' open' : '') + '" id="' + detailId + '">' +
         (test.scenarioDescription ? '<div class="scenario-description">' + escHtml(test.scenarioDescription) + '</div>' : '') +
-        errorHtml + renderTestAIInsight(test) + renderHealingDiffPanel(test.healingEvent) + (behaviours ? renderBehavioursSection(behaviours) : renderStepsTable(steps, detailId)) + (apiEntries ? renderApiSection(apiEntries) : '') + ssGalleryHtml + videoHtml +
+        errorHtml + renderTestAIInsight(test) + renderHealingDiffPanel(test.healingEvent) + (behaviours ? renderBehavioursSection(behaviours, isFailed) : renderStepsTable(steps, detailId)) + (apiEntries ? renderApiSection(apiEntries) : '') + ssGalleryHtml + videoHtml + renderTraces(test) + renderAttempts(test) + renderConsole(test) +
       '</div>' +
     '</div>';
+  }
+
+  // Traces open in the hosted Trace Viewer when the report is served over http(s); from a file, it shows the command instead.
+  function renderTraces(test) {
+    var traces = (test.artifacts && test.artifacts.traces) || [];
+    if (traces.length === 0) return '';
+    var served = location.protocol === 'http:' || location.protocol === 'https:';
+    return '<div class="video-section">' + traces.map(function(tp, i) {
+      var href = normalizeMediaPath(tp);
+      var open = served
+        ? '<a class="artifact-link" href="https://trace.playwright.dev/?trace=' + encodeURIComponent(new URL(href, location.href).href) + '" target="_blank" rel="noreferrer">Open in Trace Viewer \\u2197</a>'
+        : '<div class="artifact-link"><code>npx playwright show-trace ' + escHtml(href) + '</code></div>';
+      return '<div class="artifact-card"><div class="artifact-label">Trace' + (traces.length > 1 ? ' ' + (i + 1) : '') + '</div>' + open +
+        '<a class="artifact-link" href="' + escHtml(href) + '" download>Download trace.zip</a></div>';
+    }).join('') + '</div>';
+  }
+
+  function renderConsole(test) {
+    var logs = test.consoleLogs || [];
+    if (!logs.length) return '';
+    var text = logs.map(function(l) { return (l.stream === 'stderr' ? '[stderr] ' : '') + l.message; }).join('');
+    if (text.length > 20000) text = '\\u2026 (earlier output cut)\\n' + text.slice(-20000);
+    return '<details class="console-section"><summary>Console output (' + logs.length + ')</summary><pre tabindex="0">' + escHtml(text) + '</pre></details>';
+  }
+
+  function renderAttempts(test) {
+    if (!test.attempts || test.attempts.length === 0) return '';
+    var rows = test.attempts.map(function(a) {
+      var ns = a.status === 'timedOut' ? 'failed' : a.status;
+      return '<li><span class="status-icon ' + statusClass(ns) + '">' + statusSymbol(ns) + '</span> Attempt ' + (a.retry + 1) + ': ' + escHtml(a.status) +
+        ' in ' + formatMs(a.durationMs || 0) + (a.errorMessage ? ' \\u2014 <code>' + escHtml(a.errorMessage) + '</code>' : '') + '</li>';
+    }).join('');
+    return '<div class="attempts-section"><div class="attempts-title">Earlier attempts (final: attempt ' + (test.retryIndex + 1) + ')</div><ul>' + rows + '</ul></div>';
   }
 
   function renderSuiteBlocks(sourceTests, containerId, expandFailed) {
@@ -593,7 +629,7 @@ export function getScriptRenderers(): string {
         return renderTestDetailBlock(test, 'feat' + fi + '-sc' + ti, expandFailed);
       }).join('');
       return '<div class="suite-block ' + (failed > 0 ? 'suite-failed' : 'suite-passed') + '">' +
-        '<div class="suite-header" onclick="toggleSuite(this)">' +
+        '<div class="suite-header" onclick="toggleSuite(this)" role="button" tabindex="0" aria-expanded="' + (shouldOpen ? 'true' : 'false') + '">' +
           '<div class="suite-header-left">' +
             '<span class="suite-toggle ' + (shouldOpen ? 'open' : '') + '">\\u25b6</span>' +
             '<div style="min-width:0">' +
@@ -1343,7 +1379,12 @@ export function getScriptRenderers(): string {
 
     var mapping = traceabilityIndex.mapping  || {};
     var testStatusMap = {};
-    tests.forEach(function(t) { testStatusMap[t.file] = t.status; });
+    // One status per test file: failed if any test in it failed, else passed if any passed.
+    tests.forEach(function(t) {
+      var ns = t.status === 'timedOut' ? 'failed' : t.status;
+      var cur = testStatusMap[t.file];
+      if (!cur || ns === 'failed' || (cur !== 'failed' && ns === 'passed')) testStatusMap[t.file] = ns;
+    });
 
     var healSignalHtml = '';
     if (healingSummary) {
@@ -1364,6 +1405,7 @@ export function getScriptRenderers(): string {
     var totalSpecs = traceabilityIndex.specs.length;
     var satisfiedSpecs = 0;
     var failedSpecs = 0;
+    var untestedSpecs = 0;
 
     var reqCardsHtml = traceabilityIndex.specs.map(function(spec, idx) {
       var linkedTests = Array.isArray(mapping[spec.filePath]) ? mapping[spec.filePath] : [];
@@ -1395,8 +1437,9 @@ export function getScriptRenderers(): string {
       var isNotMet = failedTests > 0;
       if (isSatisfied) satisfiedSpecs++;
       if (isNotMet) failedSpecs++;
+      if (totalLinked === 0) untestedSpecs++;
       var statusCls = isSatisfied ? 'treq-status-ok' : isNotMet ? 'treq-status-fail' : 'treq-status-partial';
-      var statusLabel = isSatisfied ? '\\u2713 Satisfied' : isNotMet ? '\\u26d4 Not Met' : '\\u25cb Partial';
+      var statusLabel = isSatisfied ? '\\u2713 Satisfied' : isNotMet ? '\\u26d4 Not Met' : totalLinked === 0 ? '\\u25cb No tests yet' : '\\u25cb Partial';
       var barColor = isSatisfied ? 'var(--pass)' : isNotMet ? 'var(--flaky)' : 'var(--text3)';
       var reqNum = 'REQ-' + String(idx + 1).padStart(3, '0');
       return '<div class="treq-card ' + (isNotMet ? 'treq-card-fail' : isSatisfied ? 'treq-card-pass' : '') + '">' +
@@ -1419,7 +1462,8 @@ export function getScriptRenderers(): string {
       '</div>';
     }).join('');
 
-    var overallCoverage = totalSpecs > 0 ? Math.round(((totalSpecs - failedSpecs) / totalSpecs) * 100) : 0;
+    // Coverage: share of requirements that have at least one test.
+    var overallCoverage = totalSpecs > 0 ? Math.round(((totalSpecs - untestedSpecs) / totalSpecs) * 100) : 0;
 
     section.innerHTML =
       '<div class="treq-page-header">' +
@@ -1434,6 +1478,7 @@ export function getScriptRenderers(): string {
           '<div class="treq-stat-label">OVERALL COVERAGE</div>' +
           '<div class="treq-stat-value" style="color:var(--accent)">' + overallCoverage + '%</div>' +
           '<div class="treq-stat-bar-bg"><div class="treq-stat-bar-fill" style="width:' + overallCoverage + '%;background:var(--accent2)"></div></div>' +
+          '<div style="font-size:0.72rem;color:var(--text3);margin-top:4px">' + untestedSpecs + (untestedSpecs === 1 ? ' requirement has' : ' requirements have') + ' no tests yet</div>' +
         '</div>' +
         '<div class="treq-stat-card">' +
           '<div class="treq-stat-label">REQUIREMENTS MET</div>' +

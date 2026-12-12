@@ -1,30 +1,35 @@
 {
   "name": "playwright-spec-doc-reporter",
-  "version": "1.2.0",
-  "description": "A beautiful Playwright HTML reporter with BDD/Gherkin annotations, AI-powered failure analysis, self-healing suggestions, Jira/Xray integration, inline API request/response display, manual test support, and screenshot/video evidence in test executions.",
+  "version": "1.5.1",
+  "description": "Playwright HTML reporter that turns your tests into living documentation (features, scenarios, behaviours) with AI failure analysis and Jira/Xray sync. Works with zero config.",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "exports": {
     ".": {
+      "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
-      "types": "./dist/index.d.ts"
+      "default": "./dist/index.js"
     },
     "./annotations": {
+      "types": "./dist/annotations.d.ts",
       "import": "./dist/annotations.js",
-      "types": "./dist/annotations.d.ts"
+      "default": "./dist/annotations.js"
     },
     "./reporter": {
+      "types": "./dist/reporter-entry.d.ts",
       "import": "./dist/reporter-entry.js",
-      "types": "./dist/reporter-entry.d.ts"
+      "default": "./dist/reporter-entry.js"
     },
     "./cucumber-annotations": {
+      "types": "./dist/cucumber/cucumberAnnotations.d.ts",
       "import": "./dist/cucumber/cucumberAnnotations.js",
-      "types": "./dist/cucumber/cucumberAnnotations.d.ts"
+      "default": "./dist/cucumber/cucumberAnnotations.js"
     },
     "./mcp": {
+      "types": "./dist/mcp/server.d.ts",
       "import": "./dist/mcp/server.js",
-      "types": "./dist/mcp/server.d.ts"
+      "default": "./dist/mcp/server.js"
     }
   },
   "bin": {
@@ -49,36 +54,20 @@
   },
   "keywords": [
     "playwright",
-    "reporter",
     "playwright-reporter",
-    "playwright reporter",
-    "playwright test report",
-    "playwright documentation reporter",
-    "playwright spec documentation",
-    "playwright test documentation",
-    "playwright reporter plugin",
-    "playwright automation reporting",
-    "playwright spec reporter",
-    "playwright html report",
+    "playwright-html-reporter",
+    "reporter",
+    "living-documentation",
+    "test-documentation",
     "bdd",
-    "bdd reporter",
     "gherkin",
-    "ai",
-    "ai test analysis",
-    "ai failure analysis",
-    "test-report",
-    "html-report",
-    "self-healing",
-    "test-healing",
-    "jira",
+    "playwright-bdd",
+    "cucumber",
     "xray",
-    "jira integration",
-    "xray integration",
-    "api-testing",
-    "test-annotations",
-    "manual tests",
-    "test execution",
-    "ci reporter"
+    "jira",
+    "ai-failure-analysis",
+    "flaky-tests",
+    "ctrf"
   ],
   "author": "Pankaj Nakhat <pnakhat@gmail.com> (https://pankajnakhat.com)",
   "license": "MIT",
@@ -89,7 +78,7 @@
   "bugs": {
     "url": "https://github.com/pnakhat/playwright-spec-doc-reporter/issues"
   },
-  "homepage": "https://www.pankajnakhat.com/projects/playwright-spec-doc-reporter.html",
+  "homepage": "https://github.com/pnakhat/playwright-spec-doc-reporter#readme",
   "engines": {
     "node": ">=18"
   },

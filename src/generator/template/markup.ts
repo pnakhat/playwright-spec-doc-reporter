@@ -1,10 +1,10 @@
 export function getMarkup(): string {
   return `
-<div class="topbar">
+<header class="topbar">
   <div class="topbar-brand">
     <div class="topbar-logo">&#127917;</div>
     <div class="topbar-brand-text">
-      <span id="brand-title"></span>
+      <h1 id="brand-title"></h1>
       <span class="topbar-brand-subtitle">Spec Documentation</span>
     </div>
   </div>
@@ -14,19 +14,19 @@ export function getMarkup(): string {
       <span class="topbar-meta-sep"></span>
       <span class="topbar-meta-item" id="meta-duration"></span>
     </div>
-    <button class="btn-theme-toggle" id="btnThemeToggle" title="Toggle light/dark theme">&#9728;&#65039;</button>
+    <button class="btn-theme-toggle" id="btnThemeToggle" title="Change theme" aria-label="Change theme">&#9728;&#65039;</button>
     <button class="btn-sm btn-share" id="btnShare">&#128279; Share</button>
     <button class="btn-sm btn-export" id="btnExportPdf">&#11014; Export</button>
   </div>
-</div>
+</header>
 
-<div id="failure-banner" class="failure-banner">
+<section id="failure-banner" class="failure-banner" aria-label="Failures">
   <div class="failure-banner-msg" id="banner-msg"></div>
   <button class="failure-banner-btn" onclick="jumpToFailed()">View failures &#8594;</button>
-</div>
+</section>
 
-<nav class="page-nav" id="pageNav">
-  <button class="page-nav-btn active" data-page="overview">&#128202; Overview</button>
+<nav class="page-nav" id="pageNav" aria-label="Report sections">
+  <button class="page-nav-btn active" data-page="overview" aria-current="page">&#128202; Overview</button>
   <button class="page-nav-btn" data-page="tests">&#129514; Tests</button>
   <button class="page-nav-btn" data-page="ai">&#129302; AI Insights</button>
   <button class="page-nav-btn" data-page="trends">&#128200; Trends</button>
@@ -34,7 +34,7 @@ export function getMarkup(): string {
   <button class="page-nav-btn" id="navTraceability" data-page="traceability">&#128279; Traceability</button>
 </nav>
 
-<div class="container">
+<main class="container">
 
   <!-- Overview Page -->
   <div class="page-panel active" id="page-overview">
@@ -132,9 +132,7 @@ export function getMarkup(): string {
         <div class="trends-page-title">Run History &amp; Trends</div>
         <div class="trends-page-subtitle" id="trends-subtitle">Analyzing patterns across recent test runs</div>
       </div>
-      <div class="trends-header-right" id="trends-header-actions">
-        <button class="btn-sm" id="btnExportTrends">&#11014; Export Report</button>
-      </div>
+      <div class="trends-header-right" id="trends-header-actions"></div>
     </div>
     <div class="trends-charts-row" id="trends-charts-row"></div>
     <div class="trends-history-card" id="trends-rootcause-card">
@@ -223,7 +221,7 @@ export function getMarkup(): string {
         <button class="btn-sm" id="docDownloadHtmlBtnHdr" style="display:none">&#11014; Export HTML</button>
       </div>
       <div class="doc-tab-panel active" id="doc-tab-md">
-        <pre id="docMarkdownContent" class="doc-pre docs-pre-new"></pre>
+        <pre id="docMarkdownContent" class="doc-pre docs-pre-new" tabindex="0"></pre>
       </div>
       <div class="doc-tab-panel" id="doc-tab-html">
         <iframe id="docHtmlPreview" class="doc-iframe" title="HTML Documentation Preview"></iframe>
@@ -246,9 +244,9 @@ export function getMarkup(): string {
   </div>
 
   <div class="footer" id="footer"></div>
-</div>
+</main>
 
-<button class="scroll-top" id="scrollTopBtn" title="Back to top">&#8593;</button>
+<button class="scroll-top" id="scrollTopBtn" title="Back to top" aria-label="Back to top">&#8593;</button>
 
 <div class="gallery-overlay" id="galleryOverlay">
   <div class="gallery-panel" role="dialog" aria-modal="true" aria-label="Screenshot gallery">
