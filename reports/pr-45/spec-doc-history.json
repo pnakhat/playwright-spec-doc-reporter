@@ -1,0 +1,1657 @@
+{
+  "schemaVersion": "1.0",
+  "runs": [
+    {
+      "runId": "0a083b3f89465704",
+      "timestamp": "2026-12-12T07:03:39.598Z",
+      "branch": "main",
+      "commit": "05675c74",
+      "passRate": 91,
+      "playwrightVersion": "1.58.2",
+      "summary": {
+        "total": 79,
+        "passed": 72,
+        "failed": 5,
+        "skipped": 2,
+        "flaky": 0,
+        "durationMs": 19695
+      },
+      "testSnapshots": [
+        {
+          "key": "tests/api/albums-api.spec.js::GET /users/1/albums returns albums for user",
+          "status": "passed",
+          "durationMs": 88
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::GET /users/2/albums returns albums for user",
+          "status": "passed",
+          "durationMs": 93
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::GET /users/4/albums returns albums for user",
+          "status": "passed",
+          "durationMs": 21
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::GET /users/3/albums returns albums for user",
+          "status": "passed",
+          "durationMs": 27
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::GET /users/5/albums returns albums for user",
+          "status": "passed",
+          "durationMs": 19
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::GET /users/6/albums returns albums for user",
+          "status": "passed",
+          "durationMs": 21
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::GET /users/7/albums returns albums for user",
+          "status": "passed",
+          "durationMs": 19
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::GET /users/8/albums returns albums for user",
+          "status": "passed",
+          "durationMs": 24
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::GET /users/9/albums returns albums for user",
+          "status": "passed",
+          "durationMs": 19
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::GET /users/10/albums returns albums for user",
+          "status": "passed",
+          "durationMs": 17
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::GET /albums returns 100 albums",
+          "status": "passed",
+          "durationMs": 16
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::GET /albums/1/photos returns photos for album",
+          "status": "passed",
+          "durationMs": 18
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /posts/1/comments returns comments for post",
+          "status": "passed",
+          "durationMs": 18
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /posts/2/comments returns comments for post",
+          "status": "passed",
+          "durationMs": 16
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /posts/3/comments returns comments for post",
+          "status": "passed",
+          "durationMs": 18
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /posts/4/comments returns comments for post",
+          "status": "passed",
+          "durationMs": 17
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /posts/5/comments returns comments for post",
+          "status": "passed",
+          "durationMs": 16
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /posts/10/comments returns comments for post",
+          "status": "passed",
+          "durationMs": 17
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /posts/15/comments returns comments for post",
+          "status": "passed",
+          "durationMs": 17
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /posts/20/comments returns comments for post",
+          "status": "passed",
+          "durationMs": 16
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /posts/30/comments returns comments for post",
+          "status": "passed",
+          "durationMs": 16
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::POST /albums creates a new album",
+          "status": "passed",
+          "durationMs": 262
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /posts/50/comments returns comments for post",
+          "status": "passed",
+          "durationMs": 19
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /comments?postId=1 filters by post",
+          "status": "passed",
+          "durationMs": 17
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /comments returns 500 comments",
+          "status": "passed",
+          "durationMs": 20
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::Each comment has a valid email format",
+          "status": "passed",
+          "durationMs": 22
+        },
+        {
+          "key": "tests/api/posts-api.spec.js::GET /posts returns a list of posts",
+          "status": "passed",
+          "durationMs": 20
+        },
+        {
+          "key": "tests/api/posts-api.spec.js::GET /posts/:id returns a single post",
+          "status": "passed",
+          "durationMs": 17
+        },
+        {
+          "key": "tests/api/posts-api.spec.js::POST /posts creates a new resource",
+          "status": "passed",
+          "durationMs": 100
+        },
+        {
+          "key": "tests/api/posts-api.spec.js::DELETE /posts/:id removes a resource",
+          "status": "passed",
+          "durationMs": 100
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos/1 returns correct todo",
+          "status": "passed",
+          "durationMs": 18
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos/5 returns correct todo",
+          "status": "passed",
+          "durationMs": 17
+        },
+        {
+          "key": "tests/api/posts-api.spec.js::PUT /posts/:id updates an existing resource",
+          "status": "passed",
+          "durationMs": 257
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos/10 returns correct todo",
+          "status": "passed",
+          "durationMs": 18
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos/25 returns correct todo",
+          "status": "passed",
+          "durationMs": 19
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos/50 returns correct todo",
+          "status": "passed",
+          "durationMs": 17
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos/75 returns correct todo",
+          "status": "passed",
+          "durationMs": 19
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos/100 returns correct todo",
+          "status": "passed",
+          "durationMs": 18
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos/150 returns correct todo",
+          "status": "passed",
+          "durationMs": 18
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos/180 returns correct todo",
+          "status": "passed",
+          "durationMs": 18
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos/200 returns correct todo",
+          "status": "passed",
+          "durationMs": 17
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos returns 200 todos",
+          "status": "passed",
+          "durationMs": 16
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos?completed=true returns only completed todos",
+          "status": "passed",
+          "durationMs": 16
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos?userId=1 returns todos for user 1",
+          "status": "passed",
+          "durationMs": 15
+        },
+        {
+          "key": "tests/api/users-api.spec.js::GET /users returns a list of users",
+          "status": "passed",
+          "durationMs": 17
+        },
+        {
+          "key": "tests/api/users-api.spec.js::GET /users/:id returns a single user",
+          "status": "passed",
+          "durationMs": 16
+        },
+        {
+          "key": "tests/api/users-api.spec.js::GET /users/:id/posts returns user's posts",
+          "status": "passed",
+          "durationMs": 16
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::POST /todos creates a new todo",
+          "status": "passed",
+          "durationMs": 101
+        },
+        {
+          "key": "tests/ui/checkout.spec.js::checkout requires first name @validation",
+          "status": "passed",
+          "durationMs": 783
+        },
+        {
+          "key": "tests/ui/checkout.spec.js::complete checkout with one item @smoke @critical",
+          "status": "passed",
+          "durationMs": 993
+        },
+        {
+          "key": "tests/ui/checkout.spec.js::checkout requires last name @validation",
+          "status": "passed",
+          "durationMs": 660
+        },
+        {
+          "key": "tests/ui/checkout.spec.js::checkout requires postal code @validation",
+          "status": "passed",
+          "durationMs": 739
+        },
+        {
+          "key": "tests/ui/checkout.spec.js::checkout with all 6 items shows correct count @regression",
+          "status": "passed",
+          "durationMs": 833
+        },
+        {
+          "key": "tests/ui/checkout.spec.js::cancel checkout returns to inventory @regression",
+          "status": "passed",
+          "durationMs": 666
+        },
+        {
+          "key": "tests/ui/checkout.spec.js::clicking product name opens detail page @smoke",
+          "status": "passed",
+          "durationMs": 638
+        },
+        {
+          "key": "tests/ui/checkout.spec.js::back button on detail page returns to inventory @smoke",
+          "status": "passed",
+          "durationMs": 596
+        },
+        {
+          "key": "tests/ui/checkout.spec.js::add to cart from detail page updates badge @regression",
+          "status": "passed",
+          "durationMs": 623
+        },
+        {
+          "key": "tests/ui/saucedemo.spec.js::standard user can login and add item to cart @smoke @critical @SCRUM-1",
+          "status": "passed",
+          "durationMs": 602
+        },
+        {
+          "key": "tests/ui/saucedemo.spec.js::user can remove item from cart @smoke",
+          "status": "passed",
+          "durationMs": 501
+        },
+        {
+          "key": "tests/ui/saucedemo.spec.js::user can sort products by price @regression",
+          "status": "passed",
+          "durationMs": 440
+        },
+        {
+          "key": "tests/ui/saucedemo.spec.js::locked out user sees expected error @smoke @auth",
+          "status": "passed",
+          "durationMs": 352
+        },
+        {
+          "key": "tests/ui/dedup-demo.spec.js::broken selector always fails — dedup demo @regression",
+          "status": "failed",
+          "durationMs": 3398
+        },
+        {
+          "key": "tests/ui/saucedemo.spec.js::cart icon navigates to cart page (auto-healed) @smoke @critical",
+          "status": "passed",
+          "durationMs": 431
+        },
+        {
+          "key": "tests/ui/saucedemo.spec.js::checkout button is visible on cart page (skipped-app-broken) @regression",
+          "status": "skipped",
+          "durationMs": 99
+        },
+        {
+          "key": "tests/ui/saucedemo.spec.js::intentional failure for AI analysis demo @regression",
+          "status": "failed",
+          "durationMs": 5598
+        },
+        {
+          "key": "tests/manual-results.md::Standard user can view the product catalogue",
+          "status": "passed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Product images load correctly on inventory page",
+          "status": "passed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Cart persists items after page refresh",
+          "status": "failed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::User can sort products by name Z-A",
+          "status": "passed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Standard user login with correct credentials",
+          "status": "passed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Login page shows password field as masked",
+          "status": "passed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Login error clears when user starts retyping",
+          "status": "failed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Performance glitch user experiences delayed page load",
+          "status": "skipped",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Complete checkout happy path — exploratory session",
+          "status": "passed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Checkout requires all three address fields",
+          "status": "passed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Order summary shows correct item price before finishing",
+          "status": "passed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Checkout cancel on step 2 returns to inventory",
+          "status": "failed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Product detail page shows all required information",
+          "status": "passed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Adding product from detail page updates cart badge",
+          "status": "passed",
+          "durationMs": 0
+        }
+      ]
+    },
+    {
+      "runId": "2e2d337c1359d5e4",
+      "timestamp": "2026-12-12T07:41:50.506Z",
+      "branch": "main",
+      "commit": "9377850a",
+      "passRate": 91,
+      "playwrightVersion": "1.58.2",
+      "summary": {
+        "total": 79,
+        "passed": 72,
+        "failed": 5,
+        "skipped": 2,
+        "flaky": 0,
+        "durationMs": 20336
+      },
+      "testSnapshots": [
+        {
+          "key": "tests/api/albums-api.spec.js::GET /users/2/albums returns albums for user",
+          "status": "passed",
+          "durationMs": 108
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::GET /users/1/albums returns albums for user",
+          "status": "passed",
+          "durationMs": 107
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::GET /users/4/albums returns albums for user",
+          "status": "passed",
+          "durationMs": 22
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::GET /users/3/albums returns albums for user",
+          "status": "passed",
+          "durationMs": 30
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::GET /users/5/albums returns albums for user",
+          "status": "passed",
+          "durationMs": 19
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::GET /users/6/albums returns albums for user",
+          "status": "passed",
+          "durationMs": 17
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::GET /users/7/albums returns albums for user",
+          "status": "passed",
+          "durationMs": 19
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::GET /users/8/albums returns albums for user",
+          "status": "passed",
+          "durationMs": 23
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::GET /users/9/albums returns albums for user",
+          "status": "passed",
+          "durationMs": 22
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::GET /users/10/albums returns albums for user",
+          "status": "passed",
+          "durationMs": 16
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::GET /albums returns 100 albums",
+          "status": "passed",
+          "durationMs": 17
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::GET /albums/1/photos returns photos for album",
+          "status": "passed",
+          "durationMs": 18
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::POST /albums creates a new album",
+          "status": "passed",
+          "durationMs": 24
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /posts/1/comments returns comments for post",
+          "status": "passed",
+          "durationMs": 14
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /posts/3/comments returns comments for post",
+          "status": "passed",
+          "durationMs": 15
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /posts/2/comments returns comments for post",
+          "status": "passed",
+          "durationMs": 18
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /posts/4/comments returns comments for post",
+          "status": "passed",
+          "durationMs": 16
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /posts/5/comments returns comments for post",
+          "status": "passed",
+          "durationMs": 16
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /posts/10/comments returns comments for post",
+          "status": "passed",
+          "durationMs": 16
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /posts/15/comments returns comments for post",
+          "status": "passed",
+          "durationMs": 19
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /posts/20/comments returns comments for post",
+          "status": "passed",
+          "durationMs": 19
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /posts/30/comments returns comments for post",
+          "status": "passed",
+          "durationMs": 21
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /posts/50/comments returns comments for post",
+          "status": "passed",
+          "durationMs": 18
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /comments returns 500 comments",
+          "status": "passed",
+          "durationMs": 19
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /comments?postId=1 filters by post",
+          "status": "passed",
+          "durationMs": 17
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::Each comment has a valid email format",
+          "status": "passed",
+          "durationMs": 21
+        },
+        {
+          "key": "tests/api/posts-api.spec.js::GET /posts returns a list of posts",
+          "status": "passed",
+          "durationMs": 21
+        },
+        {
+          "key": "tests/api/posts-api.spec.js::GET /posts/:id returns a single post",
+          "status": "passed",
+          "durationMs": 16
+        },
+        {
+          "key": "tests/api/posts-api.spec.js::POST /posts creates a new resource",
+          "status": "passed",
+          "durationMs": 19
+        },
+        {
+          "key": "tests/api/posts-api.spec.js::PUT /posts/:id updates an existing resource",
+          "status": "passed",
+          "durationMs": 22
+        },
+        {
+          "key": "tests/api/posts-api.spec.js::DELETE /posts/:id removes a resource",
+          "status": "passed",
+          "durationMs": 17
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos/1 returns correct todo",
+          "status": "passed",
+          "durationMs": 16
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos/5 returns correct todo",
+          "status": "passed",
+          "durationMs": 16
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos/10 returns correct todo",
+          "status": "passed",
+          "durationMs": 14
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos/25 returns correct todo",
+          "status": "passed",
+          "durationMs": 16
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos/50 returns correct todo",
+          "status": "passed",
+          "durationMs": 18
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos/75 returns correct todo",
+          "status": "passed",
+          "durationMs": 17
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos/100 returns correct todo",
+          "status": "passed",
+          "durationMs": 17
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos/150 returns correct todo",
+          "status": "passed",
+          "durationMs": 17
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos/180 returns correct todo",
+          "status": "passed",
+          "durationMs": 15
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos/200 returns correct todo",
+          "status": "passed",
+          "durationMs": 18
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos returns 200 todos",
+          "status": "passed",
+          "durationMs": 16
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos?completed=true returns only completed todos",
+          "status": "passed",
+          "durationMs": 14
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos?userId=1 returns todos for user 1",
+          "status": "passed",
+          "durationMs": 16
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::POST /todos creates a new todo",
+          "status": "passed",
+          "durationMs": 17
+        },
+        {
+          "key": "tests/api/users-api.spec.js::GET /users returns a list of users",
+          "status": "passed",
+          "durationMs": 18
+        },
+        {
+          "key": "tests/api/users-api.spec.js::GET /users/:id returns a single user",
+          "status": "passed",
+          "durationMs": 13
+        },
+        {
+          "key": "tests/api/users-api.spec.js::GET /users/:id/posts returns user's posts",
+          "status": "passed",
+          "durationMs": 15
+        },
+        {
+          "key": "tests/ui/checkout.spec.js::checkout requires first name @validation",
+          "status": "passed",
+          "durationMs": 936
+        },
+        {
+          "key": "tests/ui/checkout.spec.js::complete checkout with one item @smoke @critical",
+          "status": "passed",
+          "durationMs": 1135
+        },
+        {
+          "key": "tests/ui/checkout.spec.js::checkout requires last name @validation",
+          "status": "passed",
+          "durationMs": 715
+        },
+        {
+          "key": "tests/ui/checkout.spec.js::checkout requires postal code @validation",
+          "status": "passed",
+          "durationMs": 720
+        },
+        {
+          "key": "tests/ui/checkout.spec.js::cancel checkout returns to inventory @regression",
+          "status": "passed",
+          "durationMs": 688
+        },
+        {
+          "key": "tests/ui/checkout.spec.js::checkout with all 6 items shows correct count @regression",
+          "status": "passed",
+          "durationMs": 1024
+        },
+        {
+          "key": "tests/ui/checkout.spec.js::clicking product name opens detail page @smoke",
+          "status": "passed",
+          "durationMs": 755
+        },
+        {
+          "key": "tests/ui/checkout.spec.js::back button on detail page returns to inventory @smoke",
+          "status": "passed",
+          "durationMs": 685
+        },
+        {
+          "key": "tests/ui/checkout.spec.js::add to cart from detail page updates badge @regression",
+          "status": "passed",
+          "durationMs": 603
+        },
+        {
+          "key": "tests/ui/saucedemo.spec.js::standard user can login and add item to cart @smoke @critical @SCRUM-1",
+          "status": "passed",
+          "durationMs": 642
+        },
+        {
+          "key": "tests/ui/saucedemo.spec.js::user can remove item from cart @smoke",
+          "status": "passed",
+          "durationMs": 517
+        },
+        {
+          "key": "tests/ui/saucedemo.spec.js::user can sort products by price @regression",
+          "status": "passed",
+          "durationMs": 764
+        },
+        {
+          "key": "tests/ui/saucedemo.spec.js::locked out user sees expected error @smoke @auth",
+          "status": "passed",
+          "durationMs": 369
+        },
+        {
+          "key": "tests/ui/dedup-demo.spec.js::broken selector always fails — dedup demo @regression",
+          "status": "failed",
+          "durationMs": 3479
+        },
+        {
+          "key": "tests/ui/saucedemo.spec.js::cart icon navigates to cart page (auto-healed) @smoke @critical",
+          "status": "passed",
+          "durationMs": 436
+        },
+        {
+          "key": "tests/ui/saucedemo.spec.js::checkout button is visible on cart page (skipped-app-broken) @regression",
+          "status": "skipped",
+          "durationMs": 135
+        },
+        {
+          "key": "tests/ui/saucedemo.spec.js::intentional failure for AI analysis demo @regression",
+          "status": "failed",
+          "durationMs": 5694
+        },
+        {
+          "key": "tests/manual-results.md::Standard user can view the product catalogue",
+          "status": "passed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Product images load correctly on inventory page",
+          "status": "passed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Cart persists items after page refresh",
+          "status": "failed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::User can sort products by name Z-A",
+          "status": "passed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Standard user login with correct credentials",
+          "status": "passed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Login page shows password field as masked",
+          "status": "passed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Login error clears when user starts retyping",
+          "status": "failed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Performance glitch user experiences delayed page load",
+          "status": "skipped",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Complete checkout happy path — exploratory session",
+          "status": "passed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Checkout requires all three address fields",
+          "status": "passed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Order summary shows correct item price before finishing",
+          "status": "passed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Checkout cancel on step 2 returns to inventory",
+          "status": "failed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Product detail page shows all required information",
+          "status": "passed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Adding product from detail page updates cart badge",
+          "status": "passed",
+          "durationMs": 0
+        }
+      ]
+    },
+    {
+      "runId": "076db1720d2330a7",
+      "timestamp": "2026-12-12T08:46:47.563Z",
+      "branch": "main",
+      "commit": "7bf5f913",
+      "passRate": 94,
+      "playwrightVersion": "1.58.2",
+      "summary": {
+        "total": 79,
+        "passed": 74,
+        "failed": 3,
+        "skipped": 2,
+        "flaky": 0,
+        "durationMs": 19541
+      },
+      "testSnapshots": [
+        {
+          "key": "tests/api/albums-api.spec.js::GET /users/2/albums returns albums for user",
+          "status": "passed",
+          "durationMs": 76
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::GET /users/1/albums returns albums for user",
+          "status": "passed",
+          "durationMs": 80
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::GET /users/3/albums returns albums for user",
+          "status": "passed",
+          "durationMs": 26
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::GET /users/4/albums returns albums for user",
+          "status": "passed",
+          "durationMs": 24
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::GET /users/5/albums returns albums for user",
+          "status": "passed",
+          "durationMs": 20
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::GET /users/6/albums returns albums for user",
+          "status": "passed",
+          "durationMs": 21
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::GET /users/7/albums returns albums for user",
+          "status": "passed",
+          "durationMs": 21
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::GET /users/8/albums returns albums for user",
+          "status": "passed",
+          "durationMs": 21
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::GET /users/9/albums returns albums for user",
+          "status": "passed",
+          "durationMs": 19
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::GET /users/10/albums returns albums for user",
+          "status": "passed",
+          "durationMs": 19
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::GET /albums returns 100 albums",
+          "status": "passed",
+          "durationMs": 16
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::GET /albums/1/photos returns photos for album",
+          "status": "passed",
+          "durationMs": 18
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /posts/1/comments returns comments for post",
+          "status": "passed",
+          "durationMs": 18
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /posts/2/comments returns comments for post",
+          "status": "passed",
+          "durationMs": 17
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /posts/3/comments returns comments for post",
+          "status": "passed",
+          "durationMs": 19
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /posts/4/comments returns comments for post",
+          "status": "passed",
+          "durationMs": 19
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /posts/5/comments returns comments for post",
+          "status": "passed",
+          "durationMs": 16
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /posts/10/comments returns comments for post",
+          "status": "passed",
+          "durationMs": 17
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /posts/15/comments returns comments for post",
+          "status": "passed",
+          "durationMs": 17
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /posts/20/comments returns comments for post",
+          "status": "passed",
+          "durationMs": 18
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /posts/30/comments returns comments for post",
+          "status": "passed",
+          "durationMs": 17
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::POST /albums creates a new album",
+          "status": "passed",
+          "durationMs": 254
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /posts/50/comments returns comments for post",
+          "status": "passed",
+          "durationMs": 19
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /comments?postId=1 filters by post",
+          "status": "passed",
+          "durationMs": 17
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /comments returns 500 comments",
+          "status": "passed",
+          "durationMs": 20
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::Each comment has a valid email format",
+          "status": "passed",
+          "durationMs": 18
+        },
+        {
+          "key": "tests/api/posts-api.spec.js::GET /posts returns a list of posts",
+          "status": "passed",
+          "durationMs": 19
+        },
+        {
+          "key": "tests/api/posts-api.spec.js::GET /posts/:id returns a single post",
+          "status": "passed",
+          "durationMs": 17
+        },
+        {
+          "key": "tests/api/posts-api.spec.js::POST /posts creates a new resource",
+          "status": "passed",
+          "durationMs": 99
+        },
+        {
+          "key": "tests/api/posts-api.spec.js::DELETE /posts/:id removes a resource",
+          "status": "passed",
+          "durationMs": 97
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos/1 returns correct todo",
+          "status": "passed",
+          "durationMs": 16
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos/5 returns correct todo",
+          "status": "passed",
+          "durationMs": 16
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos/10 returns correct todo",
+          "status": "passed",
+          "durationMs": 16
+        },
+        {
+          "key": "tests/api/posts-api.spec.js::PUT /posts/:id updates an existing resource",
+          "status": "passed",
+          "durationMs": 268
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos/25 returns correct todo",
+          "status": "passed",
+          "durationMs": 18
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos/50 returns correct todo",
+          "status": "passed",
+          "durationMs": 20
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos/75 returns correct todo",
+          "status": "passed",
+          "durationMs": 18
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos/100 returns correct todo",
+          "status": "passed",
+          "durationMs": 19
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos/150 returns correct todo",
+          "status": "passed",
+          "durationMs": 19
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos/180 returns correct todo",
+          "status": "passed",
+          "durationMs": 17
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos/200 returns correct todo",
+          "status": "passed",
+          "durationMs": 17
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos returns 200 todos",
+          "status": "passed",
+          "durationMs": 16
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos?completed=true returns only completed todos",
+          "status": "passed",
+          "durationMs": 14
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos?userId=1 returns todos for user 1",
+          "status": "passed",
+          "durationMs": 16
+        },
+        {
+          "key": "tests/api/users-api.spec.js::GET /users returns a list of users",
+          "status": "passed",
+          "durationMs": 16
+        },
+        {
+          "key": "tests/api/users-api.spec.js::GET /users/:id returns a single user",
+          "status": "passed",
+          "durationMs": 15
+        },
+        {
+          "key": "tests/api/users-api.spec.js::GET /users/:id/posts returns user's posts",
+          "status": "passed",
+          "durationMs": 17
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::POST /todos creates a new todo",
+          "status": "passed",
+          "durationMs": 99
+        },
+        {
+          "key": "tests/ui/checkout.spec.js::checkout requires first name @validation",
+          "status": "passed",
+          "durationMs": 782
+        },
+        {
+          "key": "tests/ui/checkout.spec.js::complete checkout with one item @smoke @critical",
+          "status": "passed",
+          "durationMs": 965
+        },
+        {
+          "key": "tests/ui/checkout.spec.js::checkout requires last name @validation",
+          "status": "passed",
+          "durationMs": 664
+        },
+        {
+          "key": "tests/ui/checkout.spec.js::checkout requires postal code @validation",
+          "status": "passed",
+          "durationMs": 667
+        },
+        {
+          "key": "tests/ui/checkout.spec.js::checkout with all 6 items shows correct count @regression",
+          "status": "passed",
+          "durationMs": 843
+        },
+        {
+          "key": "tests/ui/checkout.spec.js::cancel checkout returns to inventory @regression",
+          "status": "passed",
+          "durationMs": 691
+        },
+        {
+          "key": "tests/ui/checkout.spec.js::clicking product name opens detail page @smoke",
+          "status": "passed",
+          "durationMs": 618
+        },
+        {
+          "key": "tests/ui/checkout.spec.js::back button on detail page returns to inventory @smoke",
+          "status": "passed",
+          "durationMs": 626
+        },
+        {
+          "key": "tests/ui/checkout.spec.js::add to cart from detail page updates badge @regression",
+          "status": "passed",
+          "durationMs": 554
+        },
+        {
+          "key": "tests/ui/saucedemo.spec.js::standard user can login and add item to cart @smoke @critical @SCRUM-1",
+          "status": "passed",
+          "durationMs": 614
+        },
+        {
+          "key": "tests/ui/saucedemo.spec.js::user can remove item from cart @smoke",
+          "status": "passed",
+          "durationMs": 452
+        },
+        {
+          "key": "tests/ui/saucedemo.spec.js::user can sort products by price @regression",
+          "status": "passed",
+          "durationMs": 418
+        },
+        {
+          "key": "tests/ui/saucedemo.spec.js::locked out user sees expected error @smoke @auth",
+          "status": "passed",
+          "durationMs": 357
+        },
+        {
+          "key": "tests/ui/dedup-demo.spec.js::broken selector always fails — dedup demo @regression",
+          "status": "passed",
+          "durationMs": 3380
+        },
+        {
+          "key": "tests/ui/saucedemo.spec.js::cart icon navigates to cart page (auto-healed) @smoke @critical",
+          "status": "passed",
+          "durationMs": 435
+        },
+        {
+          "key": "tests/ui/saucedemo.spec.js::checkout button is visible on cart page (skipped-app-broken) @regression",
+          "status": "skipped",
+          "durationMs": 117
+        },
+        {
+          "key": "tests/ui/saucedemo.spec.js::intentional failure for AI analysis demo @regression",
+          "status": "passed",
+          "durationMs": 5642
+        },
+        {
+          "key": "tests/manual-results.md::Standard user can view the product catalogue",
+          "status": "passed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Product images load correctly on inventory page",
+          "status": "passed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Cart persists items after page refresh",
+          "status": "failed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::User can sort products by name Z-A",
+          "status": "passed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Standard user login with correct credentials",
+          "status": "passed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Login page shows password field as masked",
+          "status": "passed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Login error clears when user starts retyping",
+          "status": "failed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Performance glitch user experiences delayed page load",
+          "status": "skipped",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Complete checkout happy path — exploratory session",
+          "status": "passed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Checkout requires all three address fields",
+          "status": "passed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Order summary shows correct item price before finishing",
+          "status": "passed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Checkout cancel on step 2 returns to inventory",
+          "status": "failed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Product detail page shows all required information",
+          "status": "passed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Adding product from detail page updates cart badge",
+          "status": "passed",
+          "durationMs": 0
+        }
+      ]
+    },
+    {
+      "runId": "7e3e33e522e47169",
+      "timestamp": "2026-12-12T08:53:56.005Z",
+      "branch": "45/merge",
+      "commit": "9ec68e39",
+      "passRate": 94,
+      "playwrightVersion": "1.58.2",
+      "summary": {
+        "total": 79,
+        "passed": 74,
+        "failed": 3,
+        "skipped": 2,
+        "flaky": 0,
+        "durationMs": 19569
+      },
+      "testSnapshots": [
+        {
+          "key": "tests/api/albums-api.spec.js::GET /users/2/albums returns albums for user",
+          "status": "passed",
+          "durationMs": 82
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::GET /users/1/albums returns albums for user",
+          "status": "passed",
+          "durationMs": 97
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::GET /users/3/albums returns albums for user",
+          "status": "passed",
+          "durationMs": 19
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::GET /users/4/albums returns albums for user",
+          "status": "passed",
+          "durationMs": 22
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::GET /users/5/albums returns albums for user",
+          "status": "passed",
+          "durationMs": 18
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::GET /users/6/albums returns albums for user",
+          "status": "passed",
+          "durationMs": 21
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::GET /users/7/albums returns albums for user",
+          "status": "passed",
+          "durationMs": 23
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::GET /users/8/albums returns albums for user",
+          "status": "passed",
+          "durationMs": 20
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::GET /users/9/albums returns albums for user",
+          "status": "passed",
+          "durationMs": 19
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::GET /users/10/albums returns albums for user",
+          "status": "passed",
+          "durationMs": 19
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::GET /albums returns 100 albums",
+          "status": "passed",
+          "durationMs": 16
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::GET /albums/1/photos returns photos for album",
+          "status": "passed",
+          "durationMs": 20
+        },
+        {
+          "key": "tests/api/albums-api.spec.js::POST /albums creates a new album",
+          "status": "passed",
+          "durationMs": 21
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /posts/1/comments returns comments for post",
+          "status": "passed",
+          "durationMs": 18
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /posts/2/comments returns comments for post",
+          "status": "passed",
+          "durationMs": 19
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /posts/3/comments returns comments for post",
+          "status": "passed",
+          "durationMs": 17
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /posts/4/comments returns comments for post",
+          "status": "passed",
+          "durationMs": 18
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /posts/5/comments returns comments for post",
+          "status": "passed",
+          "durationMs": 21
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /posts/10/comments returns comments for post",
+          "status": "passed",
+          "durationMs": 17
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /posts/15/comments returns comments for post",
+          "status": "passed",
+          "durationMs": 21
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /posts/20/comments returns comments for post",
+          "status": "passed",
+          "durationMs": 20
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /posts/30/comments returns comments for post",
+          "status": "passed",
+          "durationMs": 21
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /posts/50/comments returns comments for post",
+          "status": "passed",
+          "durationMs": 20
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /comments returns 500 comments",
+          "status": "passed",
+          "durationMs": 23
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::GET /comments?postId=1 filters by post",
+          "status": "passed",
+          "durationMs": 17
+        },
+        {
+          "key": "tests/api/comments-api.spec.js::Each comment has a valid email format",
+          "status": "passed",
+          "durationMs": 20
+        },
+        {
+          "key": "tests/api/posts-api.spec.js::GET /posts returns a list of posts",
+          "status": "passed",
+          "durationMs": 23
+        },
+        {
+          "key": "tests/api/posts-api.spec.js::GET /posts/:id returns a single post",
+          "status": "passed",
+          "durationMs": 19
+        },
+        {
+          "key": "tests/api/posts-api.spec.js::POST /posts creates a new resource",
+          "status": "passed",
+          "durationMs": 21
+        },
+        {
+          "key": "tests/api/posts-api.spec.js::PUT /posts/:id updates an existing resource",
+          "status": "passed",
+          "durationMs": 25
+        },
+        {
+          "key": "tests/api/posts-api.spec.js::DELETE /posts/:id removes a resource",
+          "status": "passed",
+          "durationMs": 22
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos/1 returns correct todo",
+          "status": "passed",
+          "durationMs": 19
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos/5 returns correct todo",
+          "status": "passed",
+          "durationMs": 16
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos/10 returns correct todo",
+          "status": "passed",
+          "durationMs": 17
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos/25 returns correct todo",
+          "status": "passed",
+          "durationMs": 16
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos/50 returns correct todo",
+          "status": "passed",
+          "durationMs": 19
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos/75 returns correct todo",
+          "status": "passed",
+          "durationMs": 17
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos/100 returns correct todo",
+          "status": "passed",
+          "durationMs": 19
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos/150 returns correct todo",
+          "status": "passed",
+          "durationMs": 18
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos/200 returns correct todo",
+          "status": "passed",
+          "durationMs": 18
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos/180 returns correct todo",
+          "status": "passed",
+          "durationMs": 20
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos returns 200 todos",
+          "status": "passed",
+          "durationMs": 15
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos?completed=true returns only completed todos",
+          "status": "passed",
+          "durationMs": 20
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::GET /todos?userId=1 returns todos for user 1",
+          "status": "passed",
+          "durationMs": 16
+        },
+        {
+          "key": "tests/api/todos-api.spec.js::POST /todos creates a new todo",
+          "status": "passed",
+          "durationMs": 23
+        },
+        {
+          "key": "tests/api/users-api.spec.js::GET /users returns a list of users",
+          "status": "passed",
+          "durationMs": 21
+        },
+        {
+          "key": "tests/api/users-api.spec.js::GET /users/:id returns a single user",
+          "status": "passed",
+          "durationMs": 22
+        },
+        {
+          "key": "tests/api/users-api.spec.js::GET /users/:id/posts returns user's posts",
+          "status": "passed",
+          "durationMs": 17
+        },
+        {
+          "key": "tests/ui/checkout.spec.js::checkout requires first name @validation",
+          "status": "passed",
+          "durationMs": 924
+        },
+        {
+          "key": "tests/ui/checkout.spec.js::complete checkout with one item @smoke @critical",
+          "status": "passed",
+          "durationMs": 1015
+        },
+        {
+          "key": "tests/ui/checkout.spec.js::checkout requires last name @validation",
+          "status": "passed",
+          "durationMs": 686
+        },
+        {
+          "key": "tests/ui/checkout.spec.js::checkout requires postal code @validation",
+          "status": "passed",
+          "durationMs": 728
+        },
+        {
+          "key": "tests/ui/checkout.spec.js::cancel checkout returns to inventory @regression",
+          "status": "passed",
+          "durationMs": 684
+        },
+        {
+          "key": "tests/ui/checkout.spec.js::checkout with all 6 items shows correct count @regression",
+          "status": "passed",
+          "durationMs": 846
+        },
+        {
+          "key": "tests/ui/checkout.spec.js::back button on detail page returns to inventory @smoke",
+          "status": "passed",
+          "durationMs": 568
+        },
+        {
+          "key": "tests/ui/checkout.spec.js::clicking product name opens detail page @smoke",
+          "status": "passed",
+          "durationMs": 625
+        },
+        {
+          "key": "tests/ui/checkout.spec.js::add to cart from detail page updates badge @regression",
+          "status": "passed",
+          "durationMs": 654
+        },
+        {
+          "key": "tests/ui/saucedemo.spec.js::standard user can login and add item to cart @smoke @critical @SCRUM-1",
+          "status": "passed",
+          "durationMs": 566
+        },
+        {
+          "key": "tests/ui/saucedemo.spec.js::user can remove item from cart @smoke",
+          "status": "passed",
+          "durationMs": 510
+        },
+        {
+          "key": "tests/ui/saucedemo.spec.js::user can sort products by price @regression",
+          "status": "passed",
+          "durationMs": 580
+        },
+        {
+          "key": "tests/ui/saucedemo.spec.js::locked out user sees expected error @smoke @auth",
+          "status": "passed",
+          "durationMs": 406
+        },
+        {
+          "key": "tests/ui/dedup-demo.spec.js::broken selector always fails — dedup demo @regression",
+          "status": "passed",
+          "durationMs": 3484
+        },
+        {
+          "key": "tests/ui/saucedemo.spec.js::cart icon navigates to cart page (auto-healed) @smoke @critical",
+          "status": "passed",
+          "durationMs": 466
+        },
+        {
+          "key": "tests/ui/saucedemo.spec.js::checkout button is visible on cart page (skipped-app-broken) @regression",
+          "status": "skipped",
+          "durationMs": 121
+        },
+        {
+          "key": "tests/ui/saucedemo.spec.js::intentional failure for AI analysis demo @regression",
+          "status": "passed",
+          "durationMs": 5634
+        },
+        {
+          "key": "tests/manual-results.md::Standard user can view the product catalogue",
+          "status": "passed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Product images load correctly on inventory page",
+          "status": "passed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Cart persists items after page refresh",
+          "status": "failed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::User can sort products by name Z-A",
+          "status": "passed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Standard user login with correct credentials",
+          "status": "passed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Login page shows password field as masked",
+          "status": "passed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Login error clears when user starts retyping",
+          "status": "failed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Performance glitch user experiences delayed page load",
+          "status": "skipped",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Complete checkout happy path — exploratory session",
+          "status": "passed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Checkout requires all three address fields",
+          "status": "passed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Order summary shows correct item price before finishing",
+          "status": "passed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Checkout cancel on step 2 returns to inventory",
+          "status": "failed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Product detail page shows all required information",
+          "status": "passed",
+          "durationMs": 0
+        },
+        {
+          "key": "tests/manual-results.md::Adding product from detail page updates cart badge",
+          "status": "passed",
+          "durationMs": 0
+        }
+      ]
+    }
+  ]
+}
