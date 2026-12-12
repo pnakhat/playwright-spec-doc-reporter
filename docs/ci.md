@@ -20,9 +20,17 @@ Job summaries, PR comments, sharded runs and CTRF output.
 - run: npx playwright merge-reports --reporter=playwright-spec-doc-reporter ./all-blob-reports
 ```
 
-Attachments (screenshots, videos) are referenced from `all-blob-reports/resources/`, so publish that folder alongside `spec-doc-report/`.
+Screenshots, videos and traces are copied into `spec-doc-report/spec-doc-data/`, so publishing `spec-doc-report/` is enough.
 
 **CTRF** — `spec-doc-report/ctrf.json` follows the [Common Test Report Format](https://ctrf.io), so CTRF tools (PR comments, Slack, dashboards) can read it directly.
+
+**JUnit / Xray** — `spec-doc-report/junit.xml` is standard JUnit XML (GitLab test reports, Jenkins, Azure DevOps, Zephyr, TestRail). Import it into Xray with the JUnit endpoint; a test tagged `@PROJ-123` gets `<property name="requirements" value="PROJ-123"/>`, so Xray links its result to that issue:
+
+```bash
+curl -H "Authorization: Bearer $XRAY_TOKEN" -H "Content-Type: text/xml" \
+  --data @spec-doc-report/junit.xml \
+  "https://xray.cloud.getxray.app/api/v2/import/execution/junit?projectKey=PROJ"
+```
 
 
 ## PR Comment Mode

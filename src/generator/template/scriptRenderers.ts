@@ -525,7 +525,8 @@ export function getScriptRenderers(): string {
     var errorHtml = '';
     if (isFailed && test.errorMessage) {
       var safeErr = escHtml(test.errorMessage);
-      errorHtml = '<div class="test-error"><button class="copy-btn" onclick="copyToClipboard(this.nextElementSibling.textContent, this)">Copy</button><pre>' + safeErr + '</pre></div>' + renderCodeSnippet(test.errorSnippet);
+      errorHtml = '<div class="test-error"><button class="copy-btn" onclick="copyToClipboard(this.nextElementSibling.textContent, this)">Copy</button><pre>' + safeErr + '</pre></div>' + renderCodeSnippet(test.errorSnippet) +
+        '<button class="btn-sm prompt-btn" onclick="copyFailurePrompt(\\'' + escHtml(test.id || '') + '\\', this)" title="Copy this failure as a prompt to paste into ChatGPT, Claude or Copilot">\\ud83e\\udd16 Copy prompt for AI</button>';
     }
 
     var tt = testType(test);
@@ -571,7 +572,7 @@ export function getScriptRenderers(): string {
       '</div>' +
       '<div class="test-detail-body' + (shouldExpand ? ' open' : '') + '" id="' + detailId + '">' +
         (test.scenarioDescription ? '<div class="scenario-description">' + escHtml(test.scenarioDescription) + '</div>' : '') +
-        errorHtml + renderTestAIInsight(test) + renderHealingDiffPanel(test.healingEvent) + (behaviours ? renderBehavioursSection(behaviours, isFailed) : renderStepsTable(steps, detailId)) + (apiEntries ? renderApiSection(apiEntries) : '') + ssGalleryHtml + videoHtml + renderTraces(test) + renderAttempts(test) +
+        errorHtml + renderTestAIInsight(test) + renderHealingDiffPanel(test.healingEvent) + (behaviours ? renderBehavioursSection(behaviours, isFailed) : renderStepsTable(steps, detailId)) + (apiEntries ? renderApiSection(apiEntries) : '') + ssGalleryHtml + videoHtml + renderTraces(test) + renderAttempts(test) + renderConsole(test) +
       '</div>' +
     '</div>';
   }
@@ -589,6 +590,14 @@ export function getScriptRenderers(): string {
       return '<div class="artifact-card"><div class="artifact-label">Trace' + (traces.length > 1 ? ' ' + (i + 1) : '') + '</div>' + open +
         '<a class="artifact-link" href="' + escHtml(href) + '" download>Download trace.zip</a></div>';
     }).join('') + '</div>';
+  }
+
+  function renderConsole(test) {
+    var logs = test.consoleLogs || [];
+    if (!logs.length) return '';
+    var text = logs.map(function(l) { return (l.stream === 'stderr' ? '[stderr] ' : '') + l.message; }).join('');
+    if (text.length > 20000) text = '\\u2026 (earlier output cut)\\n' + text.slice(-20000);
+    return '<details class="console-section"><summary>Console output (' + logs.length + ')</summary><pre tabindex="0">' + escHtml(text) + '</pre></details>';
   }
 
   function renderAttempts(test) {
