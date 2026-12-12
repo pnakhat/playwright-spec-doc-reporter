@@ -1,5 +1,5 @@
-## 🎭 Test Report · Run #116
-commit `bc8b6281`
+## 🎭 Test Report · Run #117
+commit `05675c74`
 
 | | Result |
 |---|---|
@@ -7,7 +7,7 @@ commit `bc8b6281`
 | ❌ Failed | 5 |
 | ⏭️ Skipped | 2 |
 | 📊 Total | 79 |
-| ⏱️ Duration | 21s |
+| ⏱️ Duration | 19s |
 
 ### ❌ Failed Tests
 - ❌ `chromium › ui/dedup-demo.spec.js › Dedup Demo › broken selector always fails — dedup demo @regression` — *Error: expect(locator).toBeVisible() failed*
