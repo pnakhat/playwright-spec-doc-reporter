@@ -30,6 +30,16 @@ export function resolveIssueCategories(
 }
 
 /**
+ * History key of a test: file::title, plus " [project]" when the run has several projects, so a
+ * test that fails in one browser only keeps its own history. Single-project keys stay as they were.
+ * The report page builds the same key (getFlakinessScore in the template).
+ */
+export function historyKeyFor(tests: NormalizedTestResult[]): (t: NormalizedTestResult) => string {
+  const multiProject = new Set(tests.map((t) => t.projectName ?? "")).size > 1;
+  return (t) => `${t.file}::${t.title}${multiProject && t.projectName ? ` [${t.projectName}]` : ""}`;
+}
+
+/**
  * Builds this run's TestSnapshot list, attaching issueCategory to
  * failed/timedOut tests when a matching (non-fallback) AI analysis exists.
  */
@@ -39,10 +49,10 @@ export function buildTestSnapshots(
 ): TestSnapshot[] {
   const categoryByTest = resolveIssueCategories(analyses);
 
-  // Deduplicate by file::title (last status wins) — same as the run summary.
+  const keyOf = historyKeyFor(tests);
   const deduped = new Map<string, NormalizedTestResult>();
   for (const t of tests) {
-    deduped.set(`${t.file}::${t.title}`, t);
+    deduped.set(keyOf(t), t);
   }
 
   return [...deduped.entries()].map(([key, t]) => {

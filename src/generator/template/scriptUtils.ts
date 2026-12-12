@@ -19,8 +19,10 @@ export function getScriptUtils(): string {
   const agenticInsights = (report.agenticInsights && typeof report.agenticInsights === 'object') ? report.agenticInsights : null;
   const galleryState = { items: [], index: 0, timer: null, title: '' };
 
+  // Same key as buildTestSnapshots (src/utils/rootCauseTrends.ts).
+  var multiProject = new Set(tests.map(function(t) { return t.projectName || ''; })).size > 1;
   function getFlakinessScore(test) {
-    var key = (test.file || '') + '::' + (test.title || '');
+    var key = (test.file || '') + '::' + (test.title || '') + (multiProject && test.projectName ? ' [' + test.projectName + ']' : '');
     return typeof flakinessScores[key] === 'number' ? flakinessScores[key] : -1;
   }
 
@@ -257,6 +259,9 @@ export function getScriptUtils(): string {
         }),
         test: test
       };
+      // With test.step() titles, those are the readable behaviours: leave out the raw actions inside them.
+      var namedSteps = scenario.steps.filter(function(s) { return s.category === 'test.step'; });
+      if (namedSteps.length > 0) scenario.steps = namedSteps;
       if (scenario.steps.length === 0 && ns === 'failed' && test.errorMessage) {
         scenario.steps.push({ name: 'Test execution', status: 'failed', duration: test.durationMs || 0, error: test.errorMessage, category: 'test' });
       } else if (scenario.steps.length === 0 && ns === 'passed') {

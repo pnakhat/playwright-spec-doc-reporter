@@ -1379,7 +1379,12 @@ export function getScriptRenderers(): string {
 
     var mapping = traceabilityIndex.mapping  || {};
     var testStatusMap = {};
-    tests.forEach(function(t) { testStatusMap[t.file] = t.status; });
+    // One status per test file: failed if any test in it failed, else passed if any passed.
+    tests.forEach(function(t) {
+      var ns = t.status === 'timedOut' ? 'failed' : t.status;
+      var cur = testStatusMap[t.file];
+      if (!cur || ns === 'failed' || (cur !== 'failed' && ns === 'passed')) testStatusMap[t.file] = ns;
+    });
 
     var healSignalHtml = '';
     if (healingSummary) {
@@ -1400,6 +1405,7 @@ export function getScriptRenderers(): string {
     var totalSpecs = traceabilityIndex.specs.length;
     var satisfiedSpecs = 0;
     var failedSpecs = 0;
+    var untestedSpecs = 0;
 
     var reqCardsHtml = traceabilityIndex.specs.map(function(spec, idx) {
       var linkedTests = Array.isArray(mapping[spec.filePath]) ? mapping[spec.filePath] : [];
@@ -1431,8 +1437,9 @@ export function getScriptRenderers(): string {
       var isNotMet = failedTests > 0;
       if (isSatisfied) satisfiedSpecs++;
       if (isNotMet) failedSpecs++;
+      if (totalLinked === 0) untestedSpecs++;
       var statusCls = isSatisfied ? 'treq-status-ok' : isNotMet ? 'treq-status-fail' : 'treq-status-partial';
-      var statusLabel = isSatisfied ? '\\u2713 Satisfied' : isNotMet ? '\\u26d4 Not Met' : '\\u25cb Partial';
+      var statusLabel = isSatisfied ? '\\u2713 Satisfied' : isNotMet ? '\\u26d4 Not Met' : totalLinked === 0 ? '\\u25cb No tests yet' : '\\u25cb Partial';
       var barColor = isSatisfied ? 'var(--pass)' : isNotMet ? 'var(--flaky)' : 'var(--text3)';
       var reqNum = 'REQ-' + String(idx + 1).padStart(3, '0');
       return '<div class="treq-card ' + (isNotMet ? 'treq-card-fail' : isSatisfied ? 'treq-card-pass' : '') + '">' +
@@ -1455,7 +1462,8 @@ export function getScriptRenderers(): string {
       '</div>';
     }).join('');
 
-    var overallCoverage = totalSpecs > 0 ? Math.round(((totalSpecs - failedSpecs) / totalSpecs) * 100) : 0;
+    // Coverage: share of requirements that have at least one test.
+    var overallCoverage = totalSpecs > 0 ? Math.round(((totalSpecs - untestedSpecs) / totalSpecs) * 100) : 0;
 
     section.innerHTML =
       '<div class="treq-page-header">' +
@@ -1470,6 +1478,7 @@ export function getScriptRenderers(): string {
           '<div class="treq-stat-label">OVERALL COVERAGE</div>' +
           '<div class="treq-stat-value" style="color:var(--accent)">' + overallCoverage + '%</div>' +
           '<div class="treq-stat-bar-bg"><div class="treq-stat-bar-fill" style="width:' + overallCoverage + '%;background:var(--accent2)"></div></div>' +
+          '<div style="font-size:0.72rem;color:var(--text3);margin-top:4px">' + untestedSpecs + (untestedSpecs === 1 ? ' requirement has' : ' requirements have') + ' no tests yet</div>' +
         '</div>' +
         '<div class="treq-stat-card">' +
           '<div class="treq-stat-label">REQUIREMENTS MET</div>' +

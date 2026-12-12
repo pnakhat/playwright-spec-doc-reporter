@@ -1008,9 +1008,9 @@ export function getStyles(): string {
     .treq-circle-skip { background: var(--text3); }
     .treq-test-name { flex: 1; font-size: 0.8rem; color: var(--text1); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .treq-test-badge { font-size: 0.65rem; font-weight: 700; padding: 1px 8px; border-radius: 4px; flex-shrink: 0; }
-    .treq-test-passed { background: rgba(15,186,129,0.12); color: var(--pass); }
-    .treq-test-failed { background: rgba(240,64,64,0.12); color: var(--fail); }
-    .treq-test-skip { background: rgba(100,100,120,0.12); color: var(--text3); }
+    .treq-test-passed { background: rgba(15,186,129,0.12); color: var(--pass-text); }
+    .treq-test-failed { background: rgba(240,64,64,0.12); color: var(--fail-text); }
+    .treq-test-skip { background: rgba(100,100,120,0.12); color: var(--text2); }
 
     /* --- Footer --- */
     .footer { text-align: center; padding: 2rem 1.5rem 2.5rem; color: var(--text3); font-size: 0.7rem; display: flex; flex-direction: column; gap: 5px; align-items: center; border-top: 1px solid var(--border); margin-top: 0.5rem; }

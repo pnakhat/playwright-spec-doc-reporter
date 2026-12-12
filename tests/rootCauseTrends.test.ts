@@ -236,3 +236,20 @@ describe("aggregateRootCauseTrends", () => {
     expect(summary.points.every(p => p.percentages.app_bug === 100)).toBe(true);
   });
 });
+
+describe("buildTestSnapshots history key", () => {
+  const t = (title: string, projectName: string | undefined, status: NormalizedTestResult["status"]) =>
+    ({ file: "a.spec.ts", title, fullName: title, projectName, status, durationMs: 1 }) as NormalizedTestResult;
+
+  it("keeps the old key when the run has one project", () => {
+    expect(buildTestSnapshots([t("x", "chromium", "passed")], []).map((s) => s.key)).toEqual(["a.spec.ts::x"]);
+  });
+
+  it("keeps each project's result when the run has several", () => {
+    const snaps = buildTestSnapshots([t("x", "chromium", "passed"), t("x", "firefox", "failed")], []);
+    expect(snaps.map((s) => [s.key, s.status])).toEqual([
+      ["a.spec.ts::x [chromium]", "passed"],
+      ["a.spec.ts::x [firefox]", "failed"],
+    ]);
+  });
+});
