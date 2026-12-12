@@ -20,7 +20,7 @@ Point the reporter at your manual results file:
 
 ## File format
 
-Create a Markdown file. `#` headings group tests into Features; `##` headings define individual tests. Tags in the heading line control status and carry through to Jira.
+Create a Markdown file. `# Feature: <name>` headings group tests into Features (a plain `#` heading is ignored); `##` headings define individual tests. Tags in the heading line control status and carry through to Jira.
 
 ```markdown
 # Feature: Checkout Flow

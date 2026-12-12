@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execSync } from "node:child_process";
+import { stripVTControlCharacters } from "node:util";
 import type {
   FullConfig,
   FullResult,
@@ -132,7 +133,7 @@ function extractSteps(steps: TestStep[], outputDirAbs: string, includeHookGherki
       category: step.category,
       durationMs: step.duration,
       status: step.error ? 'failed' : 'passed',
-      error: step.error?.message,
+      error: step.error?.message && stripVTControlCharacters(step.error.message),
       screenshots,
       startedAt: step.startTime?.toISOString()
     });
@@ -343,8 +344,8 @@ export class GlossyPlaywrightReporter implements Reporter {
       browser: browserName,
       projectName: projectName(test),
       workerIndex: result.workerIndex,
-      errorMessage: result.error?.message,
-      stackTrace: result.error?.stack,
+      errorMessage: result.error?.message && stripVTControlCharacters(result.error.message),
+      stackTrace: result.error?.stack && stripVTControlCharacters(result.error.stack),
       errorSnippet: extractErrorSnippet(result.error),
       attachments,
       artifacts: {

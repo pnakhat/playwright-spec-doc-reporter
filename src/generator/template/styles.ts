@@ -511,6 +511,7 @@ export function getStyles(): string {
     .behaviours-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.22rem; }
     .behaviour-item { display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.8rem; color: var(--text1); padding: 0.3rem 0.55rem; border-radius: 5px; background: var(--bg3); }
     .behaviour-item::before { content: "\\2713"; color: var(--pass); font-weight: 800; flex-shrink: 0; font-size: 0.72rem; margin-top: 1px; }
+    .behaviour-failed::before { content: "\\2717"; color: var(--fail); }
     .behaviour-pill { background: rgba(99,102,241,0.13) !important; color: var(--accent) !important; }
     .api-pill { background: rgba(20,184,166,0.13) !important; color: #14b8a6 !important; }
     .manual-pill { background: rgba(168,85,247,0.13) !important; color: #a855f7 !important; }

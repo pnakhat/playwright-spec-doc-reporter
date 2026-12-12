@@ -356,10 +356,12 @@ export function getScriptRenderers(): string {
       '</div>';
   }
 
-  function renderBehavioursSection(behaviours) {
+  function renderBehavioursSection(behaviours, failed) {
     if (!behaviours || behaviours.length === 0) return '';
-    var rows = behaviours.map(function(b) {
-      return '<li class="behaviour-item">' + escHtml(b) + '</li>';
+    // Behaviours are recorded as the test runs, so in a failed test the last one is where it stopped.
+    var rows = behaviours.map(function(b, i) {
+      var cls = failed && i === behaviours.length - 1 ? 'behaviour-item behaviour-failed' : 'behaviour-item';
+      return '<li class="' + cls + '">' + escHtml(b) + '</li>';
     }).join('');
     return '<div class="behaviours-section"><ul class="behaviours-list">' + rows + '</ul></div>';
   }
@@ -569,7 +571,7 @@ export function getScriptRenderers(): string {
       '</div>' +
       '<div class="test-detail-body' + (shouldExpand ? ' open' : '') + '" id="' + detailId + '">' +
         (test.scenarioDescription ? '<div class="scenario-description">' + escHtml(test.scenarioDescription) + '</div>' : '') +
-        errorHtml + renderTestAIInsight(test) + renderHealingDiffPanel(test.healingEvent) + (behaviours ? renderBehavioursSection(behaviours) : renderStepsTable(steps, detailId)) + (apiEntries ? renderApiSection(apiEntries) : '') + ssGalleryHtml + videoHtml +
+        errorHtml + renderTestAIInsight(test) + renderHealingDiffPanel(test.healingEvent) + (behaviours ? renderBehavioursSection(behaviours, isFailed) : renderStepsTable(steps, detailId)) + (apiEntries ? renderApiSection(apiEntries) : '') + ssGalleryHtml + videoHtml +
       '</div>' +
     '</div>';
   }

@@ -10,7 +10,7 @@ export const openAIConfig = {
 export const anthropicConfig = {
   enabled: true,
   provider: "anthropic",
-  model: "claude-3-7-sonnet-latest",
+  model: "claude-sonnet-5-5",
   apiKey: process.env.ANTHROPIC_API_KEY,
   maxFailuresToAnalyze: 10,
   maxTokens: 900

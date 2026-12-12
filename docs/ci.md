@@ -39,7 +39,7 @@ prComment: {
 }
 ```
 
-This writes `spec-doc-report/pr-comment.md` after each run and posts it directly into the pull request — engineers see test results without leaving GitHub or Azure DevOps:
+This writes `spec-doc-report/pr-comment.md` after each run. Add the workflow step below to post it on the pull request, so engineers see test results without leaving GitHub or Azure DevOps:
 
 ![PR Comment](screenshots/pr-comment.png)
 

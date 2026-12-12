@@ -174,7 +174,7 @@ Description:
   Summary:   The assertion checks for a heading that does not exist.
   Root cause: Sentinel heading name used for demo — element absent by design.
   Category:  assertion_issue | Confidence: 97%
-  Action:    fix_assertion
+  Action:    assertion_update
   Remediation: Replace 'Non Existing Header' with the actual heading 'Products'.
 
   Suggested Patch:
@@ -196,11 +196,14 @@ Priority: Medium
 
 ### Deduplication
 
-When `deduplicateByTestName: true` (default), the reporter runs a Jira JQL search before creating a bug:
+When `deduplicateByTestName: true` (default), each bug gets a fingerprint label derived from the test name. Before creating a bug the reporter checks two places:
+
+1. `<outputDir>/glossy-bugs.json`, a local map of fingerprint → issue key. Keep this file between CI runs (cache or artifact), or every run falls back to step 2.
+2. A Jira search for an open bug with that label:
 
 ```
-project = "QA" AND issuetype = Bug AND status != Done
-  AND summary ~ "<test name>"
+project = "QA" AND issuetype = "Bug" AND status not in (<closed statuses>)
+  AND labels = "<fingerprint>"
 ```
 
 If an open bug is found, creation is skipped and the existing issue key is logged:
@@ -246,7 +249,7 @@ Store all secrets under _Pipelines → Library → Variable groups_ and link the
 | `issueType` | `string` | `"Bug"` | Jira issue type |
 | `defaultPriority` | `string` | `"Medium"` | Issue priority |
 | `labels` | `string[]` | `["auto-generated","playwright"]` | Labels applied to the bug |
-| `onlyForAIAnalyzed` | `boolean` | `true` | Skip tests without AI analysis |
+| `onlyForAIAnalyzed` | `boolean` | `true` | Skip tests without AI analysis. With the default, no bugs are created unless `ai.enabled` is on. |
 | `deduplicateByTestName` | `boolean` | `true` | Skip if open bug exists |
 | `includeScreenshots` | `boolean` | `true` | Upload screenshots as attachments |
 | `includeVideos` | `boolean` | `true` | Upload video recordings as attachments |

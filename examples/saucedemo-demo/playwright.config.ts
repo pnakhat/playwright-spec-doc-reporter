@@ -18,7 +18,7 @@ export default defineConfig({
         ai: {
           enabled: !!process.env.ANTHROPIC_API_KEY,
           provider: "anthropic",
-          model: "claude-sonnet-4-6",
+          model: "claude-sonnet-5-5",
           apiKey: process.env.ANTHROPIC_API_KEY,
           maxFailuresToAnalyze: 5,
         },

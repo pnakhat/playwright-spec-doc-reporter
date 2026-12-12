@@ -11,7 +11,7 @@ or "show me the healing payload for the login test" and act on the answer.
 ## Quick start (stdio)
 
 ```bash
-# 1. Install the optional MCP dependencies (kept out of the core install)
+# 1. Only needed if you installed with --omit=optional (npm installs them by default)
 npm install @modelcontextprotocol/sdk zod express
 
 # 2. Run your suite so the reporter writes spec-doc-report/
@@ -147,10 +147,9 @@ To give `analyze_run` the richest signal, annotate your tests with the request/r
 import { addApiRequest, addApiResponse } from "playwright-spec-doc-reporter/annotations";
 
 test("checkout completes", async ({ page, request }) => {
+  addApiRequest("POST", "/api/orders", { cartId: "c1" });
   const res = await request.post("/api/orders", { data: { cartId: "c1" } });
-
-  addApiRequest(test, "POST", "/api/orders", { cartId: "c1" });
-  addApiResponse(test, res.status(), await res.json());
+  addApiResponse(res.status(), await res.json());
 
   // ... rest of the test
 });
@@ -189,6 +188,8 @@ export const test = base.extend({
 | `--cors <origin>` | CORS allow-origin for SSE (default `*`) |
 | `--log-level <level>` | `error` \| `warn` \| `info` \| `debug` (default `warn`) |
 | `--watch` | Watch the output dir and emit change notifications (needs `chokidar`) |
+
+> **Security:** with `--port`, the server listens on every network interface, and the `trigger_rerun` tool starts `npx playwright test`. Always pass `--token`, and keep the port behind a firewall or on localhost only.
 
 The MCP dependencies are **optional** — the core reporter stays dependency-free.
 If they are missing, the `mcp` command prints an install hint and exits.

@@ -3,7 +3,7 @@
 Every reporter option, with defaults.
 
 ```ts
-type SpecDocReporterConfig = {
+type GlossyReporterConfig = { // import type { GlossyReporterConfig } from "playwright-spec-doc-reporter"
   /** Output directory. Default: "spec-doc-report" */
   outputDir?: string;
 
