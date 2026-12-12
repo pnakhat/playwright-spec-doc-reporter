@@ -344,8 +344,9 @@ test.describe("Docs Page", () => {
     await page.locator("[data-ds-action=expand]").click();
     expect(await page.locator("#dsTree .ds-st-passed").count()).toBeGreaterThan(0);
     await expect(page.locator("#dsTree .ds-st:not(.ds-st-passed)")).toHaveCount(0);
-    const html = await preview(page);
-    expect(html).not.toMatch(/class="pill (failed|skipped)"/);
+    // The preview re-renders shortly after a filter change: poll, don't read once.
+    await expect.poll(() => page.locator("#dsPreview").evaluate((el: HTMLIFrameElement) => el.srcdoc))
+      .not.toMatch(/class="pill (failed|skipped)"/);
   });
 
   test("a tag filter keeps only scenarios with that tag", async ({ page }) => {
