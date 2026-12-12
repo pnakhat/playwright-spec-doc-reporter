@@ -19,7 +19,7 @@ Playwright's built-in HTML report is made for the engineer debugging a run. This
 - **QA leads** get results in Jira/Xray, manual test results merged into the same report, and spec-to-test traceability.
 - **Engineers** get AI root cause and a suggested fix for each failure, inline API request/response, flakiness history and locator-fix suggestions.
 
-It works with **no setup in your tests**: install it and you get the full report. Adding annotations later turns it into documentation.
+It works with **no setup in your tests**: install it and you get the full report, and the Docs tab already reads as a specification (`test.describe` → feature, test → scenario, `test.step` → behaviour). Annotations add descriptions and wording for stakeholders.
 
 ## Quick start
 
@@ -46,7 +46,7 @@ Requires Node.js 18+ and `@playwright/test` 1.44+.
 
 ## Turn tests into documentation (optional)
 
-Without annotations the report shows every test, step, screenshot, video and trace. Add three calls and it reads as a specification:
+Without annotations the Docs tab uses your `test.describe` titles as features, test titles as scenarios and `test.step` titles as behaviours. To write it for stakeholders, add three calls:
 
 ```ts
 import { test, expect } from "@playwright/test";
