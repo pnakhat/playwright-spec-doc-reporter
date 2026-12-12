@@ -1,5 +1,5 @@
-## 🎭 Test Report · Run #137
-commit `b3a0a672`
+## 🎭 Test Report · Run #143
+commit `3a482a74`
 
 | | Result |
 |---|---|
@@ -7,7 +7,7 @@ commit `b3a0a672`
 | ❌ Failed | 3 |
 | ⏭️ Skipped | 2 |
 | 📊 Total | 79 |
-| ⏱️ Duration | 19s |
+| ⏱️ Duration | 17s |
 
 ### ❌ Failed Tests
 - ❌ `Shopping Cart › Cart persists items after page refresh` — *Cart badge resets to 0 after hard refresh — session storage not persisted*

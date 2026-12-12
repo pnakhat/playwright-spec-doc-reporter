@@ -1,11 +1,11 @@
 {
   "title": "Multi-Browser Stress Test Report",
-  "generatedAt": "2026-12-12T11:00:22.409Z",
+  "generatedAt": "2026-12-12T11:45:07.422Z",
   "environment": {
     "nodeVersion": "v20.20.2",
     "platform": "linux",
     "os": "Linux",
-    "osVersion": "7.0.0-1020-azure",
+    "osVersion": "7.0.0-1018-aws",
     "ci": "true",
     "playwrightVersion": "1.65.0",
     "browsers": [
@@ -16,8 +16,8 @@
       "api",
       "chromium"
     ],
-    "startedAt": "2026-12-12T11:00:08.444Z",
-    "finishedAt": "2026-12-12T11:00:21.994Z",
+    "startedAt": "2026-12-12T11:44:52.965Z",
+    "finishedAt": "2026-12-12T11:45:07.069Z",
     "workers": 2
   },
   "summary": {
@@ -28,112 +28,10 @@
     "flaky": 0,
     "timedOut": 0,
     "interrupted": 0,
-    "durationMs": 19446,
-    "averageDurationMs": 246
+    "durationMs": 17677,
+    "averageDurationMs": 224
   },
   "tests": [
-    {
-      "id": "c161539af5170d6dea",
-      "suite": "Albums API",
-      "file": "tests/api/albums-api.spec.js",
-      "title": "GET /users/1/albums returns albums for user",
-      "fullName": " › api › api/albums-api.spec.js › Albums API › GET /users/1/albums returns albums for user",
-      "status": "passed",
-      "expectedStatus": "passed",
-      "flaky": false,
-      "retries": 0,
-      "retryIndex": 0,
-      "durationMs": 99,
-      "browser": "api",
-      "projectName": "api",
-      "workerIndex": 0,
-      "attachments": [],
-      "artifacts": {
-        "screenshots": [],
-        "videos": [],
-        "traces": []
-      },
-      "tags": [
-        "@cucumber"
-      ],
-      "featureMeta": {
-        "name": "Albums API",
-        "description": "As a developer I want to validate the JSONPlaceholder albums endpoints"
-      },
-      "scenarioDescription": "Verifies albums sub-resource returns items for user #1",
-      "behaviours": [
-        "Client sends GET /users/1/albums",
-        "Response is 200 and albums belong to the correct user"
-      ],
-      "apiEntries": [
-        {
-          "kind": "request",
-          "method": "GET",
-          "url": "https://jsonplaceholder.typicode.com/users/1/albums"
-        },
-        {
-          "kind": "response",
-          "status": 200,
-          "body": [
-            {
-              "userId": 1,
-              "id": 1,
-              "title": "quidem molestiae enim"
-            },
-            {
-              "userId": 1,
-              "id": 2,
-              "title": "sunt qui excepturi placeat culpa"
-            }
-          ]
-        }
-      ],
-      "consoleLogs": [],
-      "steps": [
-        {
-          "title": "GET",
-          "category": "pw:api",
-          "durationMs": 81,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T11:00:08.952Z"
-        },
-        {
-          "title": "Expect \"toBe\"",
-          "category": "expect",
-          "durationMs": 0,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.037Z"
-        },
-        {
-          "title": "Expect \"toBe\"",
-          "category": "expect",
-          "durationMs": 1,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.037Z"
-        },
-        {
-          "title": "Expect \"toBeGreaterThan\"",
-          "category": "expect",
-          "durationMs": 0,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.038Z"
-        },
-        {
-          "title": "Expect \"toBe\"",
-          "category": "expect",
-          "durationMs": 0,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.039Z"
-        }
-      ],
-      "startedAt": "2026-12-12T11:00:08.910Z",
-      "finishedAt": "2026-12-12T11:00:09.009Z"
-    },
     {
       "id": "e0c4cf3af29a37c19d",
       "suite": "Albums API",
@@ -145,7 +43,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 87,
+      "durationMs": 71,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 1,
@@ -195,10 +93,10 @@
         {
           "title": "GET",
           "category": "pw:api",
-          "durationMs": 70,
+          "durationMs": 54,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:08.965Z"
+          "startedAt": "2026-12-12T11:44:53.399Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -206,7 +104,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.038Z"
+          "startedAt": "2026-12-12T11:44:53.456Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -214,7 +112,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.039Z"
+          "startedAt": "2026-12-12T11:44:53.457Z"
         },
         {
           "title": "Expect \"toBeGreaterThan\"",
@@ -222,7 +120,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.039Z"
+          "startedAt": "2026-12-12T11:44:53.457Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -230,11 +128,113 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.040Z"
+          "startedAt": "2026-12-12T11:44:53.458Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:08.925Z",
-      "finishedAt": "2026-12-12T11:00:09.012Z"
+      "startedAt": "2026-12-12T11:44:53.363Z",
+      "finishedAt": "2026-12-12T11:44:53.434Z"
+    },
+    {
+      "id": "c161539af5170d6dea",
+      "suite": "Albums API",
+      "file": "tests/api/albums-api.spec.js",
+      "title": "GET /users/1/albums returns albums for user",
+      "fullName": " › api › api/albums-api.spec.js › Albums API › GET /users/1/albums returns albums for user",
+      "status": "passed",
+      "expectedStatus": "passed",
+      "flaky": false,
+      "retries": 0,
+      "retryIndex": 0,
+      "durationMs": 69,
+      "browser": "api",
+      "projectName": "api",
+      "workerIndex": 0,
+      "attachments": [],
+      "artifacts": {
+        "screenshots": [],
+        "videos": [],
+        "traces": []
+      },
+      "tags": [
+        "@cucumber"
+      ],
+      "featureMeta": {
+        "name": "Albums API",
+        "description": "As a developer I want to validate the JSONPlaceholder albums endpoints"
+      },
+      "scenarioDescription": "Verifies albums sub-resource returns items for user #1",
+      "behaviours": [
+        "Client sends GET /users/1/albums",
+        "Response is 200 and albums belong to the correct user"
+      ],
+      "apiEntries": [
+        {
+          "kind": "request",
+          "method": "GET",
+          "url": "https://jsonplaceholder.typicode.com/users/1/albums"
+        },
+        {
+          "kind": "response",
+          "status": 200,
+          "body": [
+            {
+              "userId": 1,
+              "id": 1,
+              "title": "quidem molestiae enim"
+            },
+            {
+              "userId": 1,
+              "id": 2,
+              "title": "sunt qui excepturi placeat culpa"
+            }
+          ]
+        }
+      ],
+      "consoleLogs": [],
+      "steps": [
+        {
+          "title": "GET",
+          "category": "pw:api",
+          "durationMs": 50,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T11:44:53.431Z"
+        },
+        {
+          "title": "Expect \"toBe\"",
+          "category": "expect",
+          "durationMs": 1,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T11:44:53.485Z"
+        },
+        {
+          "title": "Expect \"toBe\"",
+          "category": "expect",
+          "durationMs": 0,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T11:44:53.486Z"
+        },
+        {
+          "title": "Expect \"toBeGreaterThan\"",
+          "category": "expect",
+          "durationMs": 0,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T11:44:53.487Z"
+        },
+        {
+          "title": "Expect \"toBe\"",
+          "category": "expect",
+          "durationMs": 0,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T11:44:53.488Z"
+        }
+      ],
+      "startedAt": "2026-12-12T11:44:53.394Z",
+      "finishedAt": "2026-12-12T11:44:53.463Z"
     },
     {
       "id": "e396633887123e5e07",
@@ -247,10 +247,10 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 47,
+      "durationMs": 39,
       "browser": "api",
       "projectName": "api",
-      "workerIndex": 0,
+      "workerIndex": 1,
       "attachments": [],
       "artifacts": {
         "screenshots": [],
@@ -297,10 +297,10 @@
         {
           "title": "GET",
           "category": "pw:api",
-          "durationMs": 38,
+          "durationMs": 24,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.077Z"
+          "startedAt": "2026-12-12T11:44:53.490Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -308,7 +308,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.116Z"
+          "startedAt": "2026-12-12T11:44:53.515Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -316,7 +316,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.116Z"
+          "startedAt": "2026-12-12T11:44:53.515Z"
         },
         {
           "title": "Expect \"toBeGreaterThan\"",
@@ -324,19 +324,19 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.117Z"
+          "startedAt": "2026-12-12T11:44:53.516Z"
         },
         {
           "title": "Expect \"toBe\"",
           "category": "expect",
-          "durationMs": 0,
+          "durationMs": 1,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.117Z"
+          "startedAt": "2026-12-12T11:44:53.516Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:09.060Z",
-      "finishedAt": "2026-12-12T11:00:09.107Z"
+      "startedAt": "2026-12-12T11:44:53.475Z",
+      "finishedAt": "2026-12-12T11:44:53.514Z"
     },
     {
       "id": "b8291cf9a7f64fb3bd",
@@ -349,10 +349,10 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 44,
+      "durationMs": 34,
       "browser": "api",
       "projectName": "api",
-      "workerIndex": 1,
+      "workerIndex": 0,
       "attachments": [],
       "artifacts": {
         "screenshots": [],
@@ -399,10 +399,10 @@
         {
           "title": "GET",
           "category": "pw:api",
-          "durationMs": 32,
+          "durationMs": 26,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.084Z"
+          "startedAt": "2026-12-12T11:44:53.519Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -410,7 +410,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.120Z"
+          "startedAt": "2026-12-12T11:44:53.546Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -418,7 +418,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.121Z"
+          "startedAt": "2026-12-12T11:44:53.546Z"
         },
         {
           "title": "Expect \"toBeGreaterThan\"",
@@ -426,7 +426,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.121Z"
+          "startedAt": "2026-12-12T11:44:53.547Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -434,11 +434,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.122Z"
+          "startedAt": "2026-12-12T11:44:53.548Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:09.062Z",
-      "finishedAt": "2026-12-12T11:00:09.106Z"
+      "startedAt": "2026-12-12T11:44:53.505Z",
+      "finishedAt": "2026-12-12T11:44:53.539Z"
     },
     {
       "id": "809f74ad3512c3e5bf",
@@ -451,10 +451,10 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 38,
+      "durationMs": 25,
       "browser": "api",
       "projectName": "api",
-      "workerIndex": 0,
+      "workerIndex": 1,
       "attachments": [],
       "artifacts": {
         "screenshots": [],
@@ -501,10 +501,10 @@
         {
           "title": "GET",
           "category": "pw:api",
-          "durationMs": 32,
+          "durationMs": 21,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.145Z"
+          "startedAt": "2026-12-12T11:44:53.538Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -512,7 +512,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.178Z"
+          "startedAt": "2026-12-12T11:44:53.559Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -520,7 +520,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.178Z"
+          "startedAt": "2026-12-12T11:44:53.560Z"
         },
         {
           "title": "Expect \"toBeGreaterThan\"",
@@ -528,7 +528,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.179Z"
+          "startedAt": "2026-12-12T11:44:53.560Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -536,11 +536,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.179Z"
+          "startedAt": "2026-12-12T11:44:53.560Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:09.137Z",
-      "finishedAt": "2026-12-12T11:00:09.175Z"
+      "startedAt": "2026-12-12T11:44:53.531Z",
+      "finishedAt": "2026-12-12T11:44:53.556Z"
     },
     {
       "id": "029468b054a4047149",
@@ -553,10 +553,10 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 37,
+      "durationMs": 27,
       "browser": "api",
       "projectName": "api",
-      "workerIndex": 1,
+      "workerIndex": 0,
       "attachments": [],
       "artifacts": {
         "screenshots": [],
@@ -603,10 +603,10 @@
         {
           "title": "GET",
           "category": "pw:api",
-          "durationMs": 31,
+          "durationMs": 22,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.153Z"
+          "startedAt": "2026-12-12T11:44:53.570Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -614,7 +614,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.185Z"
+          "startedAt": "2026-12-12T11:44:53.593Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -622,7 +622,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.186Z"
+          "startedAt": "2026-12-12T11:44:53.593Z"
         },
         {
           "title": "Expect \"toBeGreaterThan\"",
@@ -630,7 +630,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.186Z"
+          "startedAt": "2026-12-12T11:44:53.594Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -638,11 +638,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.187Z"
+          "startedAt": "2026-12-12T11:44:53.594Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:09.146Z",
-      "finishedAt": "2026-12-12T11:00:09.183Z"
+      "startedAt": "2026-12-12T11:44:53.563Z",
+      "finishedAt": "2026-12-12T11:44:53.590Z"
     },
     {
       "id": "79e126c9e5808a2e26",
@@ -655,10 +655,10 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 48,
+      "durationMs": 25,
       "browser": "api",
       "projectName": "api",
-      "workerIndex": 0,
+      "workerIndex": 1,
       "attachments": [],
       "artifacts": {
         "screenshots": [],
@@ -705,10 +705,10 @@
         {
           "title": "GET",
           "category": "pw:api",
-          "durationMs": 44,
+          "durationMs": 21,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.197Z"
+          "startedAt": "2026-12-12T11:44:53.576Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -716,7 +716,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.241Z"
+          "startedAt": "2026-12-12T11:44:53.598Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -724,15 +724,15 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.242Z"
+          "startedAt": "2026-12-12T11:44:53.598Z"
         },
         {
           "title": "Expect \"toBeGreaterThan\"",
           "category": "expect",
-          "durationMs": 0,
+          "durationMs": 1,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.242Z"
+          "startedAt": "2026-12-12T11:44:53.598Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -740,11 +740,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.242Z"
+          "startedAt": "2026-12-12T11:44:53.599Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:09.189Z",
-      "finishedAt": "2026-12-12T11:00:09.237Z"
+      "startedAt": "2026-12-12T11:44:53.570Z",
+      "finishedAt": "2026-12-12T11:44:53.595Z"
     },
     {
       "id": "ebae78fd8b92ae1d75",
@@ -757,10 +757,10 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 43,
+      "durationMs": 29,
       "browser": "api",
       "projectName": "api",
-      "workerIndex": 1,
+      "workerIndex": 0,
       "attachments": [],
       "artifacts": {
         "screenshots": [],
@@ -807,10 +807,10 @@
         {
           "title": "GET",
           "category": "pw:api",
-          "durationMs": 37,
+          "durationMs": 24,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.208Z"
+          "startedAt": "2026-12-12T11:44:53.610Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -818,7 +818,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.246Z"
+          "startedAt": "2026-12-12T11:44:53.635Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -826,7 +826,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.246Z"
+          "startedAt": "2026-12-12T11:44:53.635Z"
         },
         {
           "title": "Expect \"toBeGreaterThan\"",
@@ -834,7 +834,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.246Z"
+          "startedAt": "2026-12-12T11:44:53.635Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -842,11 +842,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.247Z"
+          "startedAt": "2026-12-12T11:44:53.636Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:09.199Z",
-      "finishedAt": "2026-12-12T11:00:09.242Z"
+      "startedAt": "2026-12-12T11:44:53.602Z",
+      "finishedAt": "2026-12-12T11:44:53.631Z"
     },
     {
       "id": "0ca707fc70871fdea4",
@@ -859,10 +859,10 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 38,
+      "durationMs": 34,
       "browser": "api",
       "projectName": "api",
-      "workerIndex": 0,
+      "workerIndex": 1,
       "attachments": [],
       "artifacts": {
         "screenshots": [],
@@ -909,10 +909,10 @@
         {
           "title": "GET",
           "category": "pw:api",
-          "durationMs": 33,
+          "durationMs": 28,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.261Z"
+          "startedAt": "2026-12-12T11:44:53.613Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -920,7 +920,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.294Z"
+          "startedAt": "2026-12-12T11:44:53.643Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -928,7 +928,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.295Z"
+          "startedAt": "2026-12-12T11:44:53.643Z"
         },
         {
           "title": "Expect \"toBeGreaterThan\"",
@@ -936,19 +936,19 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.295Z"
+          "startedAt": "2026-12-12T11:44:53.643Z"
         },
         {
           "title": "Expect \"toBe\"",
           "category": "expect",
-          "durationMs": 0,
+          "durationMs": 1,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.295Z"
+          "startedAt": "2026-12-12T11:44:53.643Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:09.250Z",
-      "finishedAt": "2026-12-12T11:00:09.288Z"
+      "startedAt": "2026-12-12T11:44:53.605Z",
+      "finishedAt": "2026-12-12T11:44:53.639Z"
     },
     {
       "id": "15143e2c4d1c8036f8",
@@ -961,10 +961,10 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 42,
+      "durationMs": 27,
       "browser": "api",
       "projectName": "api",
-      "workerIndex": 1,
+      "workerIndex": 0,
       "attachments": [],
       "artifacts": {
         "screenshots": [],
@@ -1011,10 +1011,10 @@
         {
           "title": "GET",
           "category": "pw:api",
-          "durationMs": 36,
+          "durationMs": 22,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.272Z"
+          "startedAt": "2026-12-12T11:44:53.653Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -1022,7 +1022,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.309Z"
+          "startedAt": "2026-12-12T11:44:53.676Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -1030,7 +1030,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.309Z"
+          "startedAt": "2026-12-12T11:44:53.676Z"
         },
         {
           "title": "Expect \"toBeGreaterThan\"",
@@ -1038,7 +1038,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.310Z"
+          "startedAt": "2026-12-12T11:44:53.676Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -1046,11 +1046,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.310Z"
+          "startedAt": "2026-12-12T11:44:53.676Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:09.255Z",
-      "finishedAt": "2026-12-12T11:00:09.297Z"
+      "startedAt": "2026-12-12T11:44:53.642Z",
+      "finishedAt": "2026-12-12T11:44:53.669Z"
     },
     {
       "id": "2875d8f36b7e4d31c0",
@@ -1063,10 +1063,10 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 36,
+      "durationMs": 25,
       "browser": "api",
       "projectName": "api",
-      "workerIndex": 0,
+      "workerIndex": 1,
       "attachments": [],
       "artifacts": {
         "screenshots": [],
@@ -1113,10 +1113,10 @@
         {
           "title": "GET",
           "category": "pw:api",
-          "durationMs": 31,
+          "durationMs": 19,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.310Z"
+          "startedAt": "2026-12-12T11:44:53.660Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -1124,7 +1124,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.342Z"
+          "startedAt": "2026-12-12T11:44:53.680Z"
         },
         {
           "title": "Expect \"toHaveLength\"",
@@ -1132,11 +1132,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.343Z"
+          "startedAt": "2026-12-12T11:44:53.681Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:09.302Z",
-      "finishedAt": "2026-12-12T11:00:09.338Z"
+      "startedAt": "2026-12-12T11:44:53.653Z",
+      "finishedAt": "2026-12-12T11:44:53.678Z"
     },
     {
       "id": "2fd274bc3309fb35f1",
@@ -1149,10 +1149,10 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 39,
+      "durationMs": 29,
       "browser": "api",
       "projectName": "api",
-      "workerIndex": 1,
+      "workerIndex": 0,
       "attachments": [],
       "artifacts": {
         "screenshots": [],
@@ -1203,10 +1203,10 @@
         {
           "title": "GET",
           "category": "pw:api",
-          "durationMs": 35,
+          "durationMs": 23,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.325Z"
+          "startedAt": "2026-12-12T11:44:53.694Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -1214,7 +1214,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.361Z"
+          "startedAt": "2026-12-12T11:44:53.718Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -1222,7 +1222,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.361Z"
+          "startedAt": "2026-12-12T11:44:53.718Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -1230,15 +1230,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.361Z"
-        },
-        {
-          "title": "Expect \"toHaveProperty\"",
-          "category": "expect",
-          "durationMs": 1,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.361Z"
+          "startedAt": "2026-12-12T11:44:53.719Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -1246,11 +1238,19 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.362Z"
+          "startedAt": "2026-12-12T11:44:53.719Z"
+        },
+        {
+          "title": "Expect \"toHaveProperty\"",
+          "category": "expect",
+          "durationMs": 0,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T11:44:53.719Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:09.317Z",
-      "finishedAt": "2026-12-12T11:00:09.356Z"
+      "startedAt": "2026-12-12T11:44:53.685Z",
+      "finishedAt": "2026-12-12T11:44:53.714Z"
     },
     {
       "id": "e012b126f68e6e946a",
@@ -1263,10 +1263,10 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 55,
+      "durationMs": 35,
       "browser": "api",
       "projectName": "api",
-      "workerIndex": 0,
+      "workerIndex": 1,
       "attachments": [],
       "artifacts": {
         "screenshots": [],
@@ -1310,10 +1310,10 @@
         {
           "title": "POST",
           "category": "pw:api",
-          "durationMs": 49,
+          "durationMs": 29,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.356Z"
+          "startedAt": "2026-12-12T11:44:53.697Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -1321,7 +1321,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.407Z"
+          "startedAt": "2026-12-12T11:44:53.727Z"
         },
         {
           "title": "Expect \"toMatchObject\"",
@@ -1329,19 +1329,19 @@
           "durationMs": 1,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.407Z"
+          "startedAt": "2026-12-12T11:44:53.727Z"
         },
         {
           "title": "Expect \"toBeDefined\"",
           "category": "expect",
-          "durationMs": 0,
+          "durationMs": 1,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.408Z"
+          "startedAt": "2026-12-12T11:44:53.728Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:09.350Z",
-      "finishedAt": "2026-12-12T11:00:09.405Z"
+      "startedAt": "2026-12-12T11:44:53.690Z",
+      "finishedAt": "2026-12-12T11:44:53.725Z"
     },
     {
       "id": "6d0ea00ec0925634b9",
@@ -1354,10 +1354,10 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 43,
+      "durationMs": 27,
       "browser": "api",
       "projectName": "api",
-      "workerIndex": 1,
+      "workerIndex": 0,
       "attachments": [],
       "artifacts": {
         "screenshots": [],
@@ -1408,10 +1408,10 @@
         {
           "title": "GET",
           "category": "pw:api",
-          "durationMs": 36,
+          "durationMs": 21,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.383Z"
+          "startedAt": "2026-12-12T11:44:53.738Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -1419,7 +1419,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.420Z"
+          "startedAt": "2026-12-12T11:44:53.761Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -1427,7 +1427,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.420Z"
+          "startedAt": "2026-12-12T11:44:53.761Z"
         },
         {
           "title": "Expect \"toBeGreaterThan\"",
@@ -1435,7 +1435,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.421Z"
+          "startedAt": "2026-12-12T11:44:53.761Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -1443,7 +1443,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.421Z"
+          "startedAt": "2026-12-12T11:44:53.761Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -1451,7 +1451,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.422Z"
+          "startedAt": "2026-12-12T11:44:53.762Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -1459,133 +1459,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.422Z"
+          "startedAt": "2026-12-12T11:44:53.762Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:09.375Z",
-      "finishedAt": "2026-12-12T11:00:09.418Z"
-    },
-    {
-      "id": "896e3d9dd0b110f100",
-      "suite": "Comments API",
-      "file": "tests/api/comments-api.spec.js",
-      "title": "GET /posts/3/comments returns comments for post",
-      "fullName": " › api › api/comments-api.spec.js › Comments API › GET /posts/3/comments returns comments for post",
-      "status": "passed",
-      "expectedStatus": "passed",
-      "flaky": false,
-      "retries": 0,
-      "retryIndex": 0,
-      "durationMs": 37,
-      "browser": "api",
-      "projectName": "api",
-      "workerIndex": 1,
-      "attachments": [],
-      "artifacts": {
-        "screenshots": [],
-        "videos": [],
-        "traces": []
-      },
-      "tags": [
-        "@cucumber"
-      ],
-      "featureMeta": {
-        "name": "Comments API",
-        "description": "As a developer I want to validate the JSONPlaceholder comments endpoints"
-      },
-      "scenarioDescription": "Verifies comments sub-resource returns items for post #3",
-      "behaviours": [
-        "Client sends GET /posts/3/comments",
-        "Response is 200 and comments belong to the correct post"
-      ],
-      "apiEntries": [
-        {
-          "kind": "request",
-          "method": "GET",
-          "url": "https://jsonplaceholder.typicode.com/posts/3/comments"
-        },
-        {
-          "kind": "response",
-          "status": 200,
-          "body": [
-            {
-              "postId": 3,
-              "id": 11,
-              "name": "fugit labore quia mollitia quas deserunt nostrum sunt",
-              "email": "Veronica_Goodwin@timmothy.net",
-              "body": "ut dolorum nostrum id quia aut est\nfuga est inventore vel eligendi explicabo quis consectetur\naut occaecati repellat id natus quo est\nut blanditiis quia ut vel ut maiores ea"
-            },
-            {
-              "postId": 3,
-              "id": 12,
-              "name": "modi ut eos dolores illum nam dolor",
-              "email": "Oswald.Vandervort@leanne.org",
-              "body": "expedita maiores dignissimos facilis\nipsum est rem est fugit velit sequi\neum odio dolores dolor totam\noccaecati ratione eius rem velit"
-            }
-          ]
-        }
-      ],
-      "consoleLogs": [],
-      "steps": [
-        {
-          "title": "GET",
-          "category": "pw:api",
-          "durationMs": 32,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.435Z"
-        },
-        {
-          "title": "Expect \"toBe\"",
-          "category": "expect",
-          "durationMs": 0,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.468Z"
-        },
-        {
-          "title": "Expect \"toBe\"",
-          "category": "expect",
-          "durationMs": 0,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.468Z"
-        },
-        {
-          "title": "Expect \"toBeGreaterThan\"",
-          "category": "expect",
-          "durationMs": 0,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.468Z"
-        },
-        {
-          "title": "Expect \"toBe\"",
-          "category": "expect",
-          "durationMs": 0,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.469Z"
-        },
-        {
-          "title": "Expect \"toHaveProperty\"",
-          "category": "expect",
-          "durationMs": 0,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.469Z"
-        },
-        {
-          "title": "Expect \"toHaveProperty\"",
-          "category": "expect",
-          "durationMs": 0,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.469Z"
-        }
-      ],
-      "startedAt": "2026-12-12T11:00:09.428Z",
-      "finishedAt": "2026-12-12T11:00:09.465Z"
+      "startedAt": "2026-12-12T11:44:53.732Z",
+      "finishedAt": "2026-12-12T11:44:53.759Z"
     },
     {
       "id": "f19a6b302223cc16cc",
@@ -1598,10 +1476,10 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 51,
+      "durationMs": 29,
       "browser": "api",
       "projectName": "api",
-      "workerIndex": 0,
+      "workerIndex": 1,
       "attachments": [],
       "artifacts": {
         "screenshots": [],
@@ -1652,10 +1530,10 @@
         {
           "title": "GET",
           "category": "pw:api",
-          "durationMs": 43,
+          "durationMs": 24,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.431Z"
+          "startedAt": "2026-12-12T11:44:53.747Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -1663,7 +1541,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.475Z"
+          "startedAt": "2026-12-12T11:44:53.772Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -1671,7 +1549,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.475Z"
+          "startedAt": "2026-12-12T11:44:53.772Z"
         },
         {
           "title": "Expect \"toBeGreaterThan\"",
@@ -1679,7 +1557,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.475Z"
+          "startedAt": "2026-12-12T11:44:53.773Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -1687,7 +1565,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.476Z"
+          "startedAt": "2026-12-12T11:44:53.773Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -1695,7 +1573,7 @@
           "durationMs": 1,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.476Z"
+          "startedAt": "2026-12-12T11:44:53.773Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -1703,11 +1581,133 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.477Z"
+          "startedAt": "2026-12-12T11:44:53.774Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:09.421Z",
-      "finishedAt": "2026-12-12T11:00:09.472Z"
+      "startedAt": "2026-12-12T11:44:53.742Z",
+      "finishedAt": "2026-12-12T11:44:53.771Z"
+    },
+    {
+      "id": "896e3d9dd0b110f100",
+      "suite": "Comments API",
+      "file": "tests/api/comments-api.spec.js",
+      "title": "GET /posts/3/comments returns comments for post",
+      "fullName": " › api › api/comments-api.spec.js › Comments API › GET /posts/3/comments returns comments for post",
+      "status": "passed",
+      "expectedStatus": "passed",
+      "flaky": false,
+      "retries": 0,
+      "retryIndex": 0,
+      "durationMs": 29,
+      "browser": "api",
+      "projectName": "api",
+      "workerIndex": 0,
+      "attachments": [],
+      "artifacts": {
+        "screenshots": [],
+        "videos": [],
+        "traces": []
+      },
+      "tags": [
+        "@cucumber"
+      ],
+      "featureMeta": {
+        "name": "Comments API",
+        "description": "As a developer I want to validate the JSONPlaceholder comments endpoints"
+      },
+      "scenarioDescription": "Verifies comments sub-resource returns items for post #3",
+      "behaviours": [
+        "Client sends GET /posts/3/comments",
+        "Response is 200 and comments belong to the correct post"
+      ],
+      "apiEntries": [
+        {
+          "kind": "request",
+          "method": "GET",
+          "url": "https://jsonplaceholder.typicode.com/posts/3/comments"
+        },
+        {
+          "kind": "response",
+          "status": 200,
+          "body": [
+            {
+              "postId": 3,
+              "id": 11,
+              "name": "fugit labore quia mollitia quas deserunt nostrum sunt",
+              "email": "Veronica_Goodwin@timmothy.net",
+              "body": "ut dolorum nostrum id quia aut est\nfuga est inventore vel eligendi explicabo quis consectetur\naut occaecati repellat id natus quo est\nut blanditiis quia ut vel ut maiores ea"
+            },
+            {
+              "postId": 3,
+              "id": 12,
+              "name": "modi ut eos dolores illum nam dolor",
+              "email": "Oswald.Vandervort@leanne.org",
+              "body": "expedita maiores dignissimos facilis\nipsum est rem est fugit velit sequi\neum odio dolores dolor totam\noccaecati ratione eius rem velit"
+            }
+          ]
+        }
+      ],
+      "consoleLogs": [],
+      "steps": [
+        {
+          "title": "GET",
+          "category": "pw:api",
+          "durationMs": 24,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T11:44:53.774Z"
+        },
+        {
+          "title": "Expect \"toBe\"",
+          "category": "expect",
+          "durationMs": 0,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T11:44:53.799Z"
+        },
+        {
+          "title": "Expect \"toBe\"",
+          "category": "expect",
+          "durationMs": 0,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T11:44:53.799Z"
+        },
+        {
+          "title": "Expect \"toBeGreaterThan\"",
+          "category": "expect",
+          "durationMs": 0,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T11:44:53.799Z"
+        },
+        {
+          "title": "Expect \"toBe\"",
+          "category": "expect",
+          "durationMs": 0,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T11:44:53.799Z"
+        },
+        {
+          "title": "Expect \"toHaveProperty\"",
+          "category": "expect",
+          "durationMs": 0,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T11:44:53.799Z"
+        },
+        {
+          "title": "Expect \"toHaveProperty\"",
+          "category": "expect",
+          "durationMs": 0,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T11:44:53.799Z"
+        }
+      ],
+      "startedAt": "2026-12-12T11:44:53.768Z",
+      "finishedAt": "2026-12-12T11:44:53.797Z"
     },
     {
       "id": "19ae615ad2e9b174f1",
@@ -1720,7 +1720,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 40,
+      "durationMs": 27,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 1,
@@ -1774,10 +1774,10 @@
         {
           "title": "GET",
           "category": "pw:api",
-          "durationMs": 35,
+          "durationMs": 22,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.486Z"
+          "startedAt": "2026-12-12T11:44:53.787Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -1785,7 +1785,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.522Z"
+          "startedAt": "2026-12-12T11:44:53.810Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -1793,7 +1793,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.522Z"
+          "startedAt": "2026-12-12T11:44:53.810Z"
         },
         {
           "title": "Expect \"toBeGreaterThan\"",
@@ -1801,7 +1801,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.522Z"
+          "startedAt": "2026-12-12T11:44:53.810Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -1809,7 +1809,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.522Z"
+          "startedAt": "2026-12-12T11:44:53.811Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -1817,7 +1817,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.523Z"
+          "startedAt": "2026-12-12T11:44:53.811Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -1825,11 +1825,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.523Z"
+          "startedAt": "2026-12-12T11:44:53.811Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:09.477Z",
-      "finishedAt": "2026-12-12T11:00:09.517Z"
+      "startedAt": "2026-12-12T11:44:53.781Z",
+      "finishedAt": "2026-12-12T11:44:53.808Z"
     },
     {
       "id": "ea223882d7bcc6ce0c",
@@ -1842,7 +1842,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 50,
+      "durationMs": 27,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 0,
@@ -1896,10 +1896,10 @@
         {
           "title": "GET",
           "category": "pw:api",
-          "durationMs": 45,
+          "durationMs": 21,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.495Z"
+          "startedAt": "2026-12-12T11:44:53.812Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -1907,7 +1907,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.540Z"
+          "startedAt": "2026-12-12T11:44:53.834Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -1915,7 +1915,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.541Z"
+          "startedAt": "2026-12-12T11:44:53.835Z"
         },
         {
           "title": "Expect \"toBeGreaterThan\"",
@@ -1923,7 +1923,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.541Z"
+          "startedAt": "2026-12-12T11:44:53.835Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -1931,15 +1931,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.541Z"
-        },
-        {
-          "title": "Expect \"toHaveProperty\"",
-          "category": "expect",
-          "durationMs": 1,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.541Z"
+          "startedAt": "2026-12-12T11:44:53.835Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -1947,11 +1939,19 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.542Z"
+          "startedAt": "2026-12-12T11:44:53.835Z"
+        },
+        {
+          "title": "Expect \"toHaveProperty\"",
+          "category": "expect",
+          "durationMs": 0,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T11:44:53.836Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:09.488Z",
-      "finishedAt": "2026-12-12T11:00:09.538Z"
+      "startedAt": "2026-12-12T11:44:53.806Z",
+      "finishedAt": "2026-12-12T11:44:53.833Z"
     },
     {
       "id": "aed2084f3ca5a8f64c",
@@ -1964,7 +1964,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 51,
+      "durationMs": 26,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 1,
@@ -2018,10 +2018,10 @@
         {
           "title": "GET",
           "category": "pw:api",
-          "durationMs": 46,
+          "durationMs": 21,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.537Z"
+          "startedAt": "2026-12-12T11:44:53.826Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -2029,7 +2029,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.584Z"
+          "startedAt": "2026-12-12T11:44:53.848Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -2037,7 +2037,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.584Z"
+          "startedAt": "2026-12-12T11:44:53.848Z"
         },
         {
           "title": "Expect \"toBeGreaterThan\"",
@@ -2045,7 +2045,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.585Z"
+          "startedAt": "2026-12-12T11:44:53.848Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -2053,7 +2053,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.585Z"
+          "startedAt": "2026-12-12T11:44:53.848Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -2061,7 +2061,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.585Z"
+          "startedAt": "2026-12-12T11:44:53.848Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -2069,11 +2069,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.585Z"
+          "startedAt": "2026-12-12T11:44:53.849Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:09.531Z",
-      "finishedAt": "2026-12-12T11:00:09.582Z"
+      "startedAt": "2026-12-12T11:44:53.818Z",
+      "finishedAt": "2026-12-12T11:44:53.844Z"
     },
     {
       "id": "f33c887fd62e60dc3a",
@@ -2086,7 +2086,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 42,
+      "durationMs": 26,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 0,
@@ -2140,10 +2140,10 @@
         {
           "title": "GET",
           "category": "pw:api",
-          "durationMs": 37,
+          "durationMs": 22,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.556Z"
+          "startedAt": "2026-12-12T11:44:53.848Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -2151,7 +2151,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.593Z"
+          "startedAt": "2026-12-12T11:44:53.871Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -2159,7 +2159,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.594Z"
+          "startedAt": "2026-12-12T11:44:53.871Z"
         },
         {
           "title": "Expect \"toBeGreaterThan\"",
@@ -2167,7 +2167,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.594Z"
+          "startedAt": "2026-12-12T11:44:53.871Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -2175,15 +2175,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.594Z"
-        },
-        {
-          "title": "Expect \"toHaveProperty\"",
-          "category": "expect",
-          "durationMs": 1,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.594Z"
+          "startedAt": "2026-12-12T11:44:53.871Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -2191,11 +2183,19 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.595Z"
+          "startedAt": "2026-12-12T11:44:53.871Z"
+        },
+        {
+          "title": "Expect \"toHaveProperty\"",
+          "category": "expect",
+          "durationMs": 0,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T11:44:53.871Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:09.549Z",
-      "finishedAt": "2026-12-12T11:00:09.591Z"
+      "startedAt": "2026-12-12T11:44:53.843Z",
+      "finishedAt": "2026-12-12T11:44:53.869Z"
     },
     {
       "id": "7fc4de97840e8f96d8",
@@ -2208,7 +2208,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 43,
+      "durationMs": 24,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 1,
@@ -2262,10 +2262,10 @@
         {
           "title": "GET",
           "category": "pw:api",
-          "durationMs": 38,
+          "durationMs": 19,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.606Z"
+          "startedAt": "2026-12-12T11:44:53.863Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -2273,7 +2273,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.644Z"
+          "startedAt": "2026-12-12T11:44:53.883Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -2281,7 +2281,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.645Z"
+          "startedAt": "2026-12-12T11:44:53.883Z"
         },
         {
           "title": "Expect \"toBeGreaterThan\"",
@@ -2289,7 +2289,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.645Z"
+          "startedAt": "2026-12-12T11:44:53.884Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -2297,7 +2297,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.645Z"
+          "startedAt": "2026-12-12T11:44:53.884Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -2305,7 +2305,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.645Z"
+          "startedAt": "2026-12-12T11:44:53.884Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -2313,11 +2313,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.645Z"
+          "startedAt": "2026-12-12T11:44:53.884Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:09.591Z",
-      "finishedAt": "2026-12-12T11:00:09.634Z"
+      "startedAt": "2026-12-12T11:44:53.855Z",
+      "finishedAt": "2026-12-12T11:44:53.879Z"
     },
     {
       "id": "cd93a3332d9a55b573",
@@ -2330,7 +2330,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 44,
+      "durationMs": 24,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 0,
@@ -2384,18 +2384,10 @@
         {
           "title": "GET",
           "category": "pw:api",
-          "durationMs": 39,
+          "durationMs": 19,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.616Z"
-        },
-        {
-          "title": "Expect \"toBe\"",
-          "category": "expect",
-          "durationMs": 1,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.655Z"
+          "startedAt": "2026-12-12T11:44:53.887Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -2403,7 +2395,15 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.656Z"
+          "startedAt": "2026-12-12T11:44:53.907Z"
+        },
+        {
+          "title": "Expect \"toBe\"",
+          "category": "expect",
+          "durationMs": 0,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T11:44:53.907Z"
         },
         {
           "title": "Expect \"toBeGreaterThan\"",
@@ -2411,7 +2411,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.656Z"
+          "startedAt": "2026-12-12T11:44:53.908Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -2419,15 +2419,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.656Z"
-        },
-        {
-          "title": "Expect \"toHaveProperty\"",
-          "category": "expect",
-          "durationMs": 1,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.656Z"
+          "startedAt": "2026-12-12T11:44:53.908Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -2435,11 +2427,19 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.657Z"
+          "startedAt": "2026-12-12T11:44:53.908Z"
+        },
+        {
+          "title": "Expect \"toHaveProperty\"",
+          "category": "expect",
+          "durationMs": 0,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T11:44:53.908Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:09.605Z",
-      "finishedAt": "2026-12-12T11:00:09.649Z"
+      "startedAt": "2026-12-12T11:44:53.878Z",
+      "finishedAt": "2026-12-12T11:44:53.902Z"
     },
     {
       "id": "e0625e9beb6aeddbe3",
@@ -2452,7 +2452,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 41,
+      "durationMs": 32,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 1,
@@ -2506,10 +2506,10 @@
         {
           "title": "GET",
           "category": "pw:api",
-          "durationMs": 36,
+          "durationMs": 25,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.659Z"
+          "startedAt": "2026-12-12T11:44:53.897Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -2517,7 +2517,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.695Z"
+          "startedAt": "2026-12-12T11:44:53.923Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -2525,7 +2525,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.696Z"
+          "startedAt": "2026-12-12T11:44:53.923Z"
         },
         {
           "title": "Expect \"toBeGreaterThan\"",
@@ -2533,7 +2533,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.696Z"
+          "startedAt": "2026-12-12T11:44:53.924Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -2541,7 +2541,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.696Z"
+          "startedAt": "2026-12-12T11:44:53.924Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -2549,7 +2549,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.696Z"
+          "startedAt": "2026-12-12T11:44:53.924Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -2557,11 +2557,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.696Z"
+          "startedAt": "2026-12-12T11:44:53.925Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:09.651Z",
-      "finishedAt": "2026-12-12T11:00:09.692Z"
+      "startedAt": "2026-12-12T11:44:53.890Z",
+      "finishedAt": "2026-12-12T11:44:53.922Z"
     },
     {
       "id": "8d702c75798f66d61a",
@@ -2574,7 +2574,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 51,
+      "durationMs": 27,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 0,
@@ -2628,10 +2628,10 @@
         {
           "title": "GET",
           "category": "pw:api",
-          "durationMs": 46,
+          "durationMs": 22,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.672Z"
+          "startedAt": "2026-12-12T11:44:53.922Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -2639,7 +2639,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.719Z"
+          "startedAt": "2026-12-12T11:44:53.946Z"
         },
         {
           "title": "Expect \"toHaveLength\"",
@@ -2647,11 +2647,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.719Z"
+          "startedAt": "2026-12-12T11:44:53.946Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:09.665Z",
-      "finishedAt": "2026-12-12T11:00:09.716Z"
+      "startedAt": "2026-12-12T11:44:53.914Z",
+      "finishedAt": "2026-12-12T11:44:53.941Z"
     },
     {
       "id": "8d1c6b723feea4fbd5",
@@ -2664,7 +2664,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 44,
+      "durationMs": 28,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 1,
@@ -2739,10 +2739,10 @@
         {
           "title": "GET",
           "category": "pw:api",
-          "durationMs": 39,
+          "durationMs": 23,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.708Z"
+          "startedAt": "2026-12-12T11:44:53.939Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -2750,7 +2750,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.748Z"
+          "startedAt": "2026-12-12T11:44:53.963Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -2758,7 +2758,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.748Z"
+          "startedAt": "2026-12-12T11:44:53.963Z"
         },
         {
           "title": "Expect \"toHaveLength\"",
@@ -2766,11 +2766,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.749Z"
+          "startedAt": "2026-12-12T11:44:53.964Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:09.702Z",
-      "finishedAt": "2026-12-12T11:00:09.746Z"
+      "startedAt": "2026-12-12T11:44:53.933Z",
+      "finishedAt": "2026-12-12T11:44:53.961Z"
     },
     {
       "id": "e1c60322c93579932d",
@@ -2783,7 +2783,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 44,
+      "durationMs": 30,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 0,
@@ -2893,10 +2893,10 @@
         {
           "title": "GET",
           "category": "pw:api",
-          "durationMs": 37,
+          "durationMs": 21,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.732Z"
+          "startedAt": "2026-12-12T11:44:53.956Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -2904,7 +2904,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.769Z"
+          "startedAt": "2026-12-12T11:44:53.978Z"
         },
         {
           "title": "Expect \"toMatch\"",
@@ -2912,7 +2912,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.770Z"
+          "startedAt": "2026-12-12T11:44:53.978Z"
         },
         {
           "title": "Expect \"toMatch\"",
@@ -2920,7 +2920,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.770Z"
+          "startedAt": "2026-12-12T11:44:53.979Z"
         },
         {
           "title": "Expect \"toMatch\"",
@@ -2928,7 +2928,15 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.770Z"
+          "startedAt": "2026-12-12T11:44:53.979Z"
+        },
+        {
+          "title": "Expect \"toMatch\"",
+          "category": "expect",
+          "durationMs": 1,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T11:44:53.979Z"
         },
         {
           "title": "Expect \"toMatch\"",
@@ -2936,7 +2944,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.771Z"
+          "startedAt": "2026-12-12T11:44:53.980Z"
         },
         {
           "title": "Expect \"toMatch\"",
@@ -2944,7 +2952,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.771Z"
+          "startedAt": "2026-12-12T11:44:53.980Z"
         },
         {
           "title": "Expect \"toMatch\"",
@@ -2952,7 +2960,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.771Z"
+          "startedAt": "2026-12-12T11:44:53.981Z"
         },
         {
           "title": "Expect \"toMatch\"",
@@ -2960,7 +2968,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.772Z"
+          "startedAt": "2026-12-12T11:44:53.981Z"
         },
         {
           "title": "Expect \"toMatch\"",
@@ -2968,7 +2976,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.772Z"
+          "startedAt": "2026-12-12T11:44:53.982Z"
         },
         {
           "title": "Expect \"toMatch\"",
@@ -2976,19 +2984,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.772Z"
-        },
-        {
-          "title": "Expect \"toMatch\"",
-          "category": "expect",
-          "durationMs": 0,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.772Z"
+          "startedAt": "2026-12-12T11:44:53.982Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:09.725Z",
-      "finishedAt": "2026-12-12T11:00:09.769Z"
+      "startedAt": "2026-12-12T11:44:53.951Z",
+      "finishedAt": "2026-12-12T11:44:53.981Z"
     },
     {
       "id": "e1f7b721b55aabcd32",
@@ -3001,7 +3001,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 43,
+      "durationMs": 26,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 1,
@@ -3059,10 +3059,10 @@
         {
           "title": "GET",
           "category": "pw:api",
-          "durationMs": 38,
+          "durationMs": 20,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.769Z"
+          "startedAt": "2026-12-12T11:44:53.988Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -3070,7 +3070,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.808Z"
+          "startedAt": "2026-12-12T11:44:54.009Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -3078,7 +3078,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.808Z"
+          "startedAt": "2026-12-12T11:44:54.009Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -3086,19 +3086,19 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.808Z"
+          "startedAt": "2026-12-12T11:44:54.009Z"
         },
         {
           "title": "Expect \"toMatchObject\"",
           "category": "expect",
-          "durationMs": 0,
+          "durationMs": 1,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.809Z"
+          "startedAt": "2026-12-12T11:44:54.009Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:09.761Z",
-      "finishedAt": "2026-12-12T11:00:09.804Z"
+      "startedAt": "2026-12-12T11:44:53.977Z",
+      "finishedAt": "2026-12-12T11:44:54.003Z"
     },
     {
       "id": "fd5759d56f18a270a5",
@@ -3111,7 +3111,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 43,
+      "durationMs": 22,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 0,
@@ -3155,10 +3155,10 @@
         {
           "title": "GET",
           "category": "pw:api",
-          "durationMs": 38,
+          "durationMs": 18,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.797Z"
+          "startedAt": "2026-12-12T11:44:54.006Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -3166,7 +3166,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.836Z"
+          "startedAt": "2026-12-12T11:44:54.024Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -3174,7 +3174,15 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.836Z"
+          "startedAt": "2026-12-12T11:44:54.024Z"
+        },
+        {
+          "title": "Expect \"toHaveProperty\"",
+          "category": "expect",
+          "durationMs": 1,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T11:44:54.024Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -3182,7 +3190,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.836Z"
+          "startedAt": "2026-12-12T11:44:54.025Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -3190,19 +3198,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.837Z"
-        },
-        {
-          "title": "Expect \"toHaveProperty\"",
-          "category": "expect",
-          "durationMs": 0,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.837Z"
+          "startedAt": "2026-12-12T11:44:54.025Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:09.787Z",
-      "finishedAt": "2026-12-12T11:00:09.830Z"
+      "startedAt": "2026-12-12T11:44:53.997Z",
+      "finishedAt": "2026-12-12T11:44:54.019Z"
     },
     {
       "id": "7226e7402101c6e319",
@@ -3215,7 +3215,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 51,
+      "durationMs": 32,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 1,
@@ -3267,10 +3267,10 @@
         {
           "title": "POST",
           "category": "pw:api",
-          "durationMs": 47,
+          "durationMs": 29,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.826Z"
+          "startedAt": "2026-12-12T11:44:54.021Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -3278,7 +3278,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.874Z"
+          "startedAt": "2026-12-12T11:44:54.051Z"
         },
         {
           "title": "Expect \"toMatchObject\"",
@@ -3286,7 +3286,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.874Z"
+          "startedAt": "2026-12-12T11:44:54.051Z"
         },
         {
           "title": "Expect \"toBeDefined\"",
@@ -3294,11 +3294,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.874Z"
+          "startedAt": "2026-12-12T11:44:54.051Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:09.817Z",
-      "finishedAt": "2026-12-12T11:00:09.868Z"
+      "startedAt": "2026-12-12T11:44:54.016Z",
+      "finishedAt": "2026-12-12T11:44:54.048Z"
     },
     {
       "id": "e9acd76ead4663d4b3",
@@ -3311,7 +3311,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 53,
+      "durationMs": 30,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 0,
@@ -3361,10 +3361,10 @@
         {
           "title": "PUT",
           "category": "pw:api",
-          "durationMs": 50,
+          "durationMs": 27,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.850Z"
+          "startedAt": "2026-12-12T11:44:54.036Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -3372,7 +3372,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.900Z"
+          "startedAt": "2026-12-12T11:44:54.064Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -3380,11 +3380,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.901Z"
+          "startedAt": "2026-12-12T11:44:54.064Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:09.844Z",
-      "finishedAt": "2026-12-12T11:00:09.897Z"
+      "startedAt": "2026-12-12T11:44:54.031Z",
+      "finishedAt": "2026-12-12T11:44:54.061Z"
     },
     {
       "id": "b8ecebaab8447e1a83",
@@ -3397,7 +3397,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 50,
+      "durationMs": 26,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 1,
@@ -3436,10 +3436,10 @@
         {
           "title": "DELETE",
           "category": "pw:api",
-          "durationMs": 48,
+          "durationMs": 23,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.887Z"
+          "startedAt": "2026-12-12T11:44:54.063Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -3447,11 +3447,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.936Z"
+          "startedAt": "2026-12-12T11:44:54.087Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:09.881Z",
-      "finishedAt": "2026-12-12T11:00:09.931Z"
+      "startedAt": "2026-12-12T11:44:54.057Z",
+      "finishedAt": "2026-12-12T11:44:54.083Z"
     },
     {
       "id": "8e86cae7d2aa857e0e",
@@ -3464,7 +3464,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 40,
+      "durationMs": 24,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 0,
@@ -3508,10 +3508,10 @@
         {
           "title": "GET",
           "category": "pw:api",
-          "durationMs": 36,
+          "durationMs": 19,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.923Z"
+          "startedAt": "2026-12-12T11:44:54.081Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -3519,7 +3519,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.960Z"
+          "startedAt": "2026-12-12T11:44:54.100Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -3527,7 +3527,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.960Z"
+          "startedAt": "2026-12-12T11:44:54.101Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -3535,15 +3535,15 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.960Z"
+          "startedAt": "2026-12-12T11:44:54.101Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
           "category": "expect",
-          "durationMs": 1,
+          "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.960Z"
+          "startedAt": "2026-12-12T11:44:54.101Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -3551,11 +3551,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.961Z"
+          "startedAt": "2026-12-12T11:44:54.102Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:09.912Z",
-      "finishedAt": "2026-12-12T11:00:09.952Z"
+      "startedAt": "2026-12-12T11:44:54.075Z",
+      "finishedAt": "2026-12-12T11:44:54.099Z"
     },
     {
       "id": "9dd7abe7e0623f3801",
@@ -3568,7 +3568,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 56,
+      "durationMs": 25,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 1,
@@ -3612,10 +3612,10 @@
         {
           "title": "GET",
           "category": "pw:api",
-          "durationMs": 49,
+          "durationMs": 20,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.959Z"
+          "startedAt": "2026-12-12T11:44:54.107Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -3623,7 +3623,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.010Z"
+          "startedAt": "2026-12-12T11:44:54.128Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -3631,7 +3631,15 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.010Z"
+          "startedAt": "2026-12-12T11:44:54.128Z"
+        },
+        {
+          "title": "Expect \"toHaveProperty\"",
+          "category": "expect",
+          "durationMs": 1,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T11:44:54.128Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -3639,15 +3647,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.011Z"
-        },
-        {
-          "title": "Expect \"toHaveProperty\"",
-          "category": "expect",
-          "durationMs": 0,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.011Z"
+          "startedAt": "2026-12-12T11:44:54.129Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -3655,11 +3655,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.012Z"
+          "startedAt": "2026-12-12T11:44:54.129Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:09.953Z",
-      "finishedAt": "2026-12-12T11:00:10.009Z"
+      "startedAt": "2026-12-12T11:44:54.102Z",
+      "finishedAt": "2026-12-12T11:44:54.127Z"
     },
     {
       "id": "8b6243a934201158e5",
@@ -3672,7 +3672,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 42,
+      "durationMs": 31,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 0,
@@ -3716,10 +3716,10 @@
         {
           "title": "GET",
           "category": "pw:api",
-          "durationMs": 36,
+          "durationMs": 27,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:09.974Z"
+          "startedAt": "2026-12-12T11:44:54.115Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -3727,15 +3727,15 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.011Z"
+          "startedAt": "2026-12-12T11:44:54.142Z"
         },
         {
           "title": "Expect \"toBe\"",
           "category": "expect",
-          "durationMs": 0,
+          "durationMs": 1,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.011Z"
+          "startedAt": "2026-12-12T11:44:54.142Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -3743,7 +3743,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.011Z"
+          "startedAt": "2026-12-12T11:44:54.143Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -3751,7 +3751,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.012Z"
+          "startedAt": "2026-12-12T11:44:54.143Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -3759,115 +3759,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.012Z"
+          "startedAt": "2026-12-12T11:44:54.143Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:09.967Z",
-      "finishedAt": "2026-12-12T11:00:10.009Z"
-    },
-    {
-      "id": "3c6adeac95267236d7",
-      "suite": "Todos API",
-      "file": "tests/api/todos-api.spec.js",
-      "title": "GET /todos/50 returns correct todo",
-      "fullName": " › api › api/todos-api.spec.js › Todos API › GET /todos/50 returns correct todo",
-      "status": "passed",
-      "expectedStatus": "passed",
-      "flaky": false,
-      "retries": 0,
-      "retryIndex": 0,
-      "durationMs": 40,
-      "browser": "api",
-      "projectName": "api",
-      "workerIndex": 0,
-      "attachments": [],
-      "artifacts": {
-        "screenshots": [],
-        "videos": [],
-        "traces": []
-      },
-      "tags": [
-        "@cucumber"
-      ],
-      "featureMeta": {
-        "name": "Todos API",
-        "description": "As a developer I want to validate the JSONPlaceholder todos endpoints"
-      },
-      "scenarioDescription": "Verifies todo #50 can be fetched and has required fields",
-      "behaviours": [
-        "Client sends GET /todos/50",
-        "Response is 200 with a valid todo object"
-      ],
-      "apiEntries": [
-        {
-          "kind": "request",
-          "method": "GET",
-          "url": "https://jsonplaceholder.typicode.com/todos/50"
-        },
-        {
-          "kind": "response",
-          "status": 200,
-          "body": {
-            "userId": 3,
-            "id": 50,
-            "title": "cupiditate necessitatibus ullam aut quis dolor voluptate",
-            "completed": true
-          }
-        }
-      ],
-      "consoleLogs": [],
-      "steps": [
-        {
-          "title": "GET",
-          "category": "pw:api",
-          "durationMs": 34,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.029Z"
-        },
-        {
-          "title": "Expect \"toBe\"",
-          "category": "expect",
-          "durationMs": 0,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.064Z"
-        },
-        {
-          "title": "Expect \"toBe\"",
-          "category": "expect",
-          "durationMs": 0,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.064Z"
-        },
-        {
-          "title": "Expect \"toHaveProperty\"",
-          "category": "expect",
-          "durationMs": 0,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.065Z"
-        },
-        {
-          "title": "Expect \"toHaveProperty\"",
-          "category": "expect",
-          "durationMs": 0,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.065Z"
-        },
-        {
-          "title": "Expect \"toBe\"",
-          "category": "expect",
-          "durationMs": 0,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.065Z"
-        }
-      ],
-      "startedAt": "2026-12-12T11:00:10.022Z",
-      "finishedAt": "2026-12-12T11:00:10.062Z"
+      "startedAt": "2026-12-12T11:44:54.109Z",
+      "finishedAt": "2026-12-12T11:44:54.140Z"
     },
     {
       "id": "618028bd72c316dc5d",
@@ -3880,7 +3776,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 39,
+      "durationMs": 21,
       "browser": "api",
       "projectName": "api",
       "workerIndex": 1,
@@ -3924,10 +3820,10 @@
         {
           "title": "GET",
           "category": "pw:api",
-          "durationMs": 33,
+          "durationMs": 19,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.033Z"
+          "startedAt": "2026-12-12T11:44:54.142Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -3935,7 +3831,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.067Z"
+          "startedAt": "2026-12-12T11:44:54.161Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -3943,7 +3839,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.067Z"
+          "startedAt": "2026-12-12T11:44:54.161Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -3951,7 +3847,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.068Z"
+          "startedAt": "2026-12-12T11:44:54.162Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -3959,19 +3855,123 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.068Z"
+          "startedAt": "2026-12-12T11:44:54.162Z"
         },
         {
           "title": "Expect \"toBe\"",
+          "category": "expect",
+          "durationMs": 0,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T11:44:54.162Z"
+        }
+      ],
+      "startedAt": "2026-12-12T11:44:54.136Z",
+      "finishedAt": "2026-12-12T11:44:54.157Z"
+    },
+    {
+      "id": "3c6adeac95267236d7",
+      "suite": "Todos API",
+      "file": "tests/api/todos-api.spec.js",
+      "title": "GET /todos/50 returns correct todo",
+      "fullName": " › api › api/todos-api.spec.js › Todos API › GET /todos/50 returns correct todo",
+      "status": "passed",
+      "expectedStatus": "passed",
+      "flaky": false,
+      "retries": 0,
+      "retryIndex": 0,
+      "durationMs": 30,
+      "browser": "api",
+      "projectName": "api",
+      "workerIndex": 0,
+      "attachments": [],
+      "artifacts": {
+        "screenshots": [],
+        "videos": [],
+        "traces": []
+      },
+      "tags": [
+        "@cucumber"
+      ],
+      "featureMeta": {
+        "name": "Todos API",
+        "description": "As a developer I want to validate the JSONPlaceholder todos endpoints"
+      },
+      "scenarioDescription": "Verifies todo #50 can be fetched and has required fields",
+      "behaviours": [
+        "Client sends GET /todos/50",
+        "Response is 200 with a valid todo object"
+      ],
+      "apiEntries": [
+        {
+          "kind": "request",
+          "method": "GET",
+          "url": "https://jsonplaceholder.typicode.com/todos/50"
+        },
+        {
+          "kind": "response",
+          "status": 200,
+          "body": {
+            "userId": 3,
+            "id": 50,
+            "title": "cupiditate necessitatibus ullam aut quis dolor voluptate",
+            "completed": true
+          }
+        }
+      ],
+      "consoleLogs": [],
+      "steps": [
+        {
+          "title": "GET",
+          "category": "pw:api",
+          "durationMs": 24,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T11:44:54.153Z"
+        },
+        {
+          "title": "Expect \"toBe\"",
+          "category": "expect",
+          "durationMs": 0,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T11:44:54.178Z"
+        },
+        {
+          "title": "Expect \"toBe\"",
+          "category": "expect",
+          "durationMs": 0,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T11:44:54.178Z"
+        },
+        {
+          "title": "Expect \"toHaveProperty\"",
           "category": "expect",
           "durationMs": 1,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.068Z"
+          "startedAt": "2026-12-12T11:44:54.178Z"
+        },
+        {
+          "title": "Expect \"toHaveProperty\"",
+          "category": "expect",
+          "durationMs": 0,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T11:44:54.179Z"
+        },
+        {
+          "title": "Expect \"toBe\"",
+          "category": "expect",
+          "durationMs": 0,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T11:44:54.179Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:10.022Z",
-      "finishedAt": "2026-12-12T11:00:10.061Z"
+      "startedAt": "2026-12-12T11:44:54.149Z",
+      "finishedAt": "2026-12-12T11:44:54.179Z"
     },
     {
       "id": "9c7c32d6f7a615d33f",
@@ -3984,10 +3984,10 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 33,
+      "durationMs": 24,
       "browser": "api",
       "projectName": "api",
-      "workerIndex": 0,
+      "workerIndex": 1,
       "attachments": [],
       "artifacts": {
         "screenshots": [],
@@ -4028,10 +4028,10 @@
         {
           "title": "GET",
           "category": "pw:api",
-          "durationMs": 29,
+          "durationMs": 20,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.081Z"
+          "startedAt": "2026-12-12T11:44:54.174Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -4039,7 +4039,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.111Z"
+          "startedAt": "2026-12-12T11:44:54.194Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -4047,15 +4047,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.111Z"
-        },
-        {
-          "title": "Expect \"toHaveProperty\"",
-          "category": "expect",
-          "durationMs": 1,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.111Z"
+          "startedAt": "2026-12-12T11:44:54.195Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -4063,7 +4055,15 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.112Z"
+          "startedAt": "2026-12-12T11:44:54.195Z"
+        },
+        {
+          "title": "Expect \"toHaveProperty\"",
+          "category": "expect",
+          "durationMs": 0,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T11:44:54.195Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -4071,11 +4071,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.112Z"
+          "startedAt": "2026-12-12T11:44:54.195Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:10.073Z",
-      "finishedAt": "2026-12-12T11:00:10.106Z"
+      "startedAt": "2026-12-12T11:44:54.168Z",
+      "finishedAt": "2026-12-12T11:44:54.192Z"
     },
     {
       "id": "3b4e1abaa8822628c5",
@@ -4088,10 +4088,10 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 40,
+      "durationMs": 25,
       "browser": "api",
       "projectName": "api",
-      "workerIndex": 1,
+      "workerIndex": 0,
       "attachments": [],
       "artifacts": {
         "screenshots": [],
@@ -4132,10 +4132,10 @@
         {
           "title": "GET",
           "category": "pw:api",
-          "durationMs": 34,
+          "durationMs": 22,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.083Z"
+          "startedAt": "2026-12-12T11:44:54.192Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -4143,15 +4143,15 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.118Z"
+          "startedAt": "2026-12-12T11:44:54.215Z"
         },
         {
           "title": "Expect \"toBe\"",
           "category": "expect",
-          "durationMs": 1,
+          "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.118Z"
+          "startedAt": "2026-12-12T11:44:54.215Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -4159,7 +4159,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.119Z"
+          "startedAt": "2026-12-12T11:44:54.215Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -4167,7 +4167,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.119Z"
+          "startedAt": "2026-12-12T11:44:54.215Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -4175,11 +4175,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.120Z"
+          "startedAt": "2026-12-12T11:44:54.215Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:10.076Z",
-      "finishedAt": "2026-12-12T11:00:10.116Z"
+      "startedAt": "2026-12-12T11:44:54.187Z",
+      "finishedAt": "2026-12-12T11:44:54.212Z"
     },
     {
       "id": "c62cdb6886e4c4873e",
@@ -4192,10 +4192,10 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 38,
+      "durationMs": 27,
       "browser": "api",
       "projectName": "api",
-      "workerIndex": 0,
+      "workerIndex": 1,
       "attachments": [],
       "artifacts": {
         "screenshots": [],
@@ -4236,10 +4236,18 @@
         {
           "title": "GET",
           "category": "pw:api",
-          "durationMs": 33,
+          "durationMs": 21,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.132Z"
+          "startedAt": "2026-12-12T11:44:54.208Z"
+        },
+        {
+          "title": "Expect \"toBe\"",
+          "category": "expect",
+          "durationMs": 1,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T11:44:54.230Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -4247,15 +4255,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.166Z"
-        },
-        {
-          "title": "Expect \"toBe\"",
-          "category": "expect",
-          "durationMs": 0,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.166Z"
+          "startedAt": "2026-12-12T11:44:54.231Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -4263,7 +4263,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.167Z"
+          "startedAt": "2026-12-12T11:44:54.231Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -4271,7 +4271,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.167Z"
+          "startedAt": "2026-12-12T11:44:54.231Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -4279,11 +4279,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.167Z"
+          "startedAt": "2026-12-12T11:44:54.232Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:10.121Z",
-      "finishedAt": "2026-12-12T11:00:10.159Z"
+      "startedAt": "2026-12-12T11:44:54.201Z",
+      "finishedAt": "2026-12-12T11:44:54.228Z"
     },
     {
       "id": "b92ae4a5e00c12f96b",
@@ -4296,10 +4296,10 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 44,
+      "durationMs": 30,
       "browser": "api",
       "projectName": "api",
-      "workerIndex": 1,
+      "workerIndex": 0,
       "attachments": [],
       "artifacts": {
         "screenshots": [],
@@ -4340,10 +4340,10 @@
         {
           "title": "GET",
           "category": "pw:api",
-          "durationMs": 38,
+          "durationMs": 25,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.141Z"
+          "startedAt": "2026-12-12T11:44:54.227Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -4351,7 +4351,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.180Z"
+          "startedAt": "2026-12-12T11:44:54.253Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -4359,7 +4359,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.180Z"
+          "startedAt": "2026-12-12T11:44:54.253Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -4367,7 +4367,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.180Z"
+          "startedAt": "2026-12-12T11:44:54.253Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -4375,19 +4375,19 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.181Z"
+          "startedAt": "2026-12-12T11:44:54.254Z"
         },
         {
           "title": "Expect \"toBe\"",
           "category": "expect",
-          "durationMs": 1,
+          "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.181Z"
+          "startedAt": "2026-12-12T11:44:54.254Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:10.132Z",
-      "finishedAt": "2026-12-12T11:00:10.176Z"
+      "startedAt": "2026-12-12T11:44:54.222Z",
+      "finishedAt": "2026-12-12T11:44:54.252Z"
     },
     {
       "id": "e2026097cbe8b3e7c0",
@@ -4400,10 +4400,10 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 38,
+      "durationMs": 24,
       "browser": "api",
       "projectName": "api",
-      "workerIndex": 0,
+      "workerIndex": 1,
       "attachments": [],
       "artifacts": {
         "screenshots": [],
@@ -4444,10 +4444,10 @@
         {
           "title": "GET",
           "category": "pw:api",
-          "durationMs": 34,
+          "durationMs": 18,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.183Z"
+          "startedAt": "2026-12-12T11:44:54.243Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -4455,7 +4455,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.218Z"
+          "startedAt": "2026-12-12T11:44:54.263Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -4463,7 +4463,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.218Z"
+          "startedAt": "2026-12-12T11:44:54.263Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -4471,7 +4471,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.218Z"
+          "startedAt": "2026-12-12T11:44:54.264Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -4479,7 +4479,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.218Z"
+          "startedAt": "2026-12-12T11:44:54.264Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -4487,11 +4487,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.219Z"
+          "startedAt": "2026-12-12T11:44:54.264Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:10.176Z",
-      "finishedAt": "2026-12-12T11:00:10.214Z"
+      "startedAt": "2026-12-12T11:44:54.238Z",
+      "finishedAt": "2026-12-12T11:44:54.262Z"
     },
     {
       "id": "f5f1810e10b3c3b5d3",
@@ -4504,10 +4504,10 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 43,
+      "durationMs": 24,
       "browser": "api",
       "projectName": "api",
-      "workerIndex": 1,
+      "workerIndex": 0,
       "attachments": [],
       "artifacts": {
         "screenshots": [],
@@ -4562,10 +4562,10 @@
         {
           "title": "GET",
           "category": "pw:api",
-          "durationMs": 40,
+          "durationMs": 20,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.198Z"
+          "startedAt": "2026-12-12T11:44:54.270Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -4573,7 +4573,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.238Z"
+          "startedAt": "2026-12-12T11:44:54.291Z"
         },
         {
           "title": "Expect \"toHaveLength\"",
@@ -4581,11 +4581,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.239Z"
+          "startedAt": "2026-12-12T11:44:54.291Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:10.192Z",
-      "finishedAt": "2026-12-12T11:00:10.235Z"
+      "startedAt": "2026-12-12T11:44:54.260Z",
+      "finishedAt": "2026-12-12T11:44:54.284Z"
     },
     {
       "id": "3c8d57c1376b533682",
@@ -4598,10 +4598,10 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 45,
+      "durationMs": 24,
       "browser": "api",
       "projectName": "api",
-      "workerIndex": 0,
+      "workerIndex": 1,
       "attachments": [],
       "artifacts": {
         "screenshots": [],
@@ -4650,10 +4650,10 @@
         {
           "title": "GET",
           "category": "pw:api",
-          "durationMs": 42,
+          "durationMs": 20,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.233Z"
+          "startedAt": "2026-12-12T11:44:54.277Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -4661,7 +4661,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.276Z"
+          "startedAt": "2026-12-12T11:44:54.298Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -4669,11 +4669,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.276Z"
+          "startedAt": "2026-12-12T11:44:54.298Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:10.226Z",
-      "finishedAt": "2026-12-12T11:00:10.271Z"
+      "startedAt": "2026-12-12T11:44:54.272Z",
+      "finishedAt": "2026-12-12T11:44:54.296Z"
     },
     {
       "id": "f2ffd2c7d05c60a8f8",
@@ -4686,10 +4686,10 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 39,
+      "durationMs": 24,
       "browser": "api",
       "projectName": "api",
-      "workerIndex": 1,
+      "workerIndex": 0,
       "attachments": [],
       "artifacts": {
         "screenshots": [],
@@ -4738,10 +4738,10 @@
         {
           "title": "GET",
           "category": "pw:api",
-          "durationMs": 33,
+          "durationMs": 20,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.251Z"
+          "startedAt": "2026-12-12T11:44:54.302Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -4749,7 +4749,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.285Z"
+          "startedAt": "2026-12-12T11:44:54.323Z"
         },
         {
           "title": "Expect \"toBeGreaterThan\"",
@@ -4757,7 +4757,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.285Z"
+          "startedAt": "2026-12-12T11:44:54.323Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -4765,11 +4765,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.285Z"
+          "startedAt": "2026-12-12T11:44:54.323Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:10.245Z",
-      "finishedAt": "2026-12-12T11:00:10.284Z"
+      "startedAt": "2026-12-12T11:44:54.296Z",
+      "finishedAt": "2026-12-12T11:44:54.320Z"
     },
     {
       "id": "1ff86073a100b0fe52",
@@ -4782,10 +4782,10 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 46,
+      "durationMs": 34,
       "browser": "api",
       "projectName": "api",
-      "workerIndex": 0,
+      "workerIndex": 1,
       "attachments": [],
       "artifacts": {
         "screenshots": [],
@@ -4831,10 +4831,10 @@
         {
           "title": "POST",
           "category": "pw:api",
-          "durationMs": 42,
+          "durationMs": 31,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.291Z"
+          "startedAt": "2026-12-12T11:44:54.310Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -4842,7 +4842,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.334Z"
+          "startedAt": "2026-12-12T11:44:54.341Z"
         },
         {
           "title": "Expect \"toMatchObject\"",
@@ -4850,7 +4850,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.334Z"
+          "startedAt": "2026-12-12T11:44:54.342Z"
         },
         {
           "title": "Expect \"toBeDefined\"",
@@ -4858,11 +4858,11 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.334Z"
+          "startedAt": "2026-12-12T11:44:54.342Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:10.282Z",
-      "finishedAt": "2026-12-12T11:00:10.328Z"
+      "startedAt": "2026-12-12T11:44:54.304Z",
+      "finishedAt": "2026-12-12T11:44:54.338Z"
     },
     {
       "id": "7bb4068bd032ba2549",
@@ -4875,10 +4875,10 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 40,
+      "durationMs": 22,
       "browser": "api",
       "projectName": "api",
-      "workerIndex": 1,
+      "workerIndex": 0,
       "attachments": [],
       "artifacts": {
         "screenshots": [],
@@ -4961,42 +4961,34 @@
         {
           "title": "GET",
           "category": "pw:api",
-          "durationMs": 36,
+          "durationMs": 18,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.305Z"
+          "startedAt": "2026-12-12T11:44:54.340Z"
         },
         {
           "title": "Expect \"toBe\"",
-          "category": "expect",
-          "durationMs": 0,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.342Z"
-        },
-        {
-          "title": "Expect \"toBe\"",
-          "category": "expect",
-          "durationMs": 0,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.342Z"
-        },
-        {
-          "title": "Expect \"toBe\"",
-          "category": "expect",
-          "durationMs": 0,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.342Z"
-        },
-        {
-          "title": "Expect \"toHaveProperty\"",
           "category": "expect",
           "durationMs": 1,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.342Z"
+          "startedAt": "2026-12-12T11:44:54.358Z"
+        },
+        {
+          "title": "Expect \"toBe\"",
+          "category": "expect",
+          "durationMs": 0,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T11:44:54.359Z"
+        },
+        {
+          "title": "Expect \"toBe\"",
+          "category": "expect",
+          "durationMs": 0,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T11:44:54.359Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -5004,115 +4996,19 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.343Z"
+          "startedAt": "2026-12-12T11:44:54.359Z"
+        },
+        {
+          "title": "Expect \"toHaveProperty\"",
+          "category": "expect",
+          "durationMs": 0,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T11:44:54.359Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:10.299Z",
-      "finishedAt": "2026-12-12T11:00:10.339Z"
-    },
-    {
-      "id": "3065590043908ed378",
-      "suite": "Users API",
-      "file": "tests/api/users-api.spec.js",
-      "title": "GET /users/:id/posts returns user's posts",
-      "fullName": " › api › api/users-api.spec.js › Users API › GET /users/:id/posts returns user's posts",
-      "status": "passed",
-      "expectedStatus": "passed",
-      "flaky": false,
-      "retries": 0,
-      "retryIndex": 0,
-      "durationMs": 36,
-      "browser": "api",
-      "projectName": "api",
-      "workerIndex": 1,
-      "attachments": [],
-      "artifacts": {
-        "screenshots": [],
-        "videos": [],
-        "traces": []
-      },
-      "tags": [
-        "@cucumber"
-      ],
-      "featureMeta": {
-        "name": "Users API",
-        "description": "As a developer I want to validate the JSONPlaceholder users endpoints"
-      },
-      "scenarioDescription": "Verifies the user sub-resource posts endpoint returns related posts",
-      "behaviours": [
-        "Client sends GET request to /users/1/posts",
-        "Response is 200 with posts belonging to user 1"
-      ],
-      "apiEntries": [
-        {
-          "kind": "request",
-          "method": "GET",
-          "url": "https://jsonplaceholder.typicode.com/users/1/posts"
-        },
-        {
-          "kind": "response",
-          "status": 200,
-          "body": [
-            {
-              "userId": 1,
-              "id": 1,
-              "title": "sunt aut facere repellat provident occaecati excepturi optio reprehenderit",
-              "body": "quia et suscipit\nsuscipit recusandae consequuntur expedita et cum\nreprehenderit molestiae ut ut quas totam\nnostrum rerum est autem sunt rem eveniet architecto"
-            },
-            {
-              "userId": 1,
-              "id": 2,
-              "title": "qui est esse",
-              "body": "est rerum tempore vitae\nsequi sint nihil reprehenderit dolor beatae ea dolores neque\nfugiat blanditiis voluptate porro vel nihil molestiae ut reiciendis\nqui aperiam non debitis possimus qui neque nisi nulla"
-            }
-          ]
-        }
-      ],
-      "consoleLogs": [],
-      "steps": [
-        {
-          "title": "GET",
-          "category": "pw:api",
-          "durationMs": 32,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.358Z"
-        },
-        {
-          "title": "Expect \"toBe\"",
-          "category": "expect",
-          "durationMs": 0,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.390Z"
-        },
-        {
-          "title": "Expect \"toBe\"",
-          "category": "expect",
-          "durationMs": 0,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.390Z"
-        },
-        {
-          "title": "Expect \"toBeGreaterThan\"",
-          "category": "expect",
-          "durationMs": 0,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.391Z"
-        },
-        {
-          "title": "Expect \"toBe\"",
-          "category": "expect",
-          "durationMs": 0,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.391Z"
-        }
-      ],
-      "startedAt": "2026-12-12T11:00:10.351Z",
-      "finishedAt": "2026-12-12T11:00:10.387Z"
+      "startedAt": "2026-12-12T11:44:54.334Z",
+      "finishedAt": "2026-12-12T11:44:54.356Z"
     },
     {
       "id": "ab11d4c2990f17a765",
@@ -5125,10 +5021,10 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 46,
+      "durationMs": 22,
       "browser": "api",
       "projectName": "api",
-      "workerIndex": 0,
+      "workerIndex": 1,
       "attachments": [],
       "artifacts": {
         "screenshots": [],
@@ -5186,10 +5082,10 @@
         {
           "title": "GET",
           "category": "pw:api",
-          "durationMs": 40,
+          "durationMs": 18,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.354Z"
+          "startedAt": "2026-12-12T11:44:54.358Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -5197,7 +5093,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.395Z"
+          "startedAt": "2026-12-12T11:44:54.377Z"
         },
         {
           "title": "Expect \"toBe\"",
@@ -5205,7 +5101,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.395Z"
+          "startedAt": "2026-12-12T11:44:54.377Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -5213,7 +5109,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.396Z"
+          "startedAt": "2026-12-12T11:44:54.377Z"
         },
         {
           "title": "Expect \"toHaveProperty\"",
@@ -5221,7 +5117,7 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.396Z"
+          "startedAt": "2026-12-12T11:44:54.377Z"
         },
         {
           "title": "Expect \"toMatch\"",
@@ -5229,11 +5125,115 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:10.397Z"
+          "startedAt": "2026-12-12T11:44:54.378Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:10.347Z",
-      "finishedAt": "2026-12-12T11:00:10.393Z"
+      "startedAt": "2026-12-12T11:44:54.353Z",
+      "finishedAt": "2026-12-12T11:44:54.375Z"
+    },
+    {
+      "id": "3065590043908ed378",
+      "suite": "Users API",
+      "file": "tests/api/users-api.spec.js",
+      "title": "GET /users/:id/posts returns user's posts",
+      "fullName": " › api › api/users-api.spec.js › Users API › GET /users/:id/posts returns user's posts",
+      "status": "passed",
+      "expectedStatus": "passed",
+      "flaky": false,
+      "retries": 0,
+      "retryIndex": 0,
+      "durationMs": 24,
+      "browser": "api",
+      "projectName": "api",
+      "workerIndex": 0,
+      "attachments": [],
+      "artifacts": {
+        "screenshots": [],
+        "videos": [],
+        "traces": []
+      },
+      "tags": [
+        "@cucumber"
+      ],
+      "featureMeta": {
+        "name": "Users API",
+        "description": "As a developer I want to validate the JSONPlaceholder users endpoints"
+      },
+      "scenarioDescription": "Verifies the user sub-resource posts endpoint returns related posts",
+      "behaviours": [
+        "Client sends GET request to /users/1/posts",
+        "Response is 200 with posts belonging to user 1"
+      ],
+      "apiEntries": [
+        {
+          "kind": "request",
+          "method": "GET",
+          "url": "https://jsonplaceholder.typicode.com/users/1/posts"
+        },
+        {
+          "kind": "response",
+          "status": 200,
+          "body": [
+            {
+              "userId": 1,
+              "id": 1,
+              "title": "sunt aut facere repellat provident occaecati excepturi optio reprehenderit",
+              "body": "quia et suscipit\nsuscipit recusandae consequuntur expedita et cum\nreprehenderit molestiae ut ut quas totam\nnostrum rerum est autem sunt rem eveniet architecto"
+            },
+            {
+              "userId": 1,
+              "id": 2,
+              "title": "qui est esse",
+              "body": "est rerum tempore vitae\nsequi sint nihil reprehenderit dolor beatae ea dolores neque\nfugiat blanditiis voluptate porro vel nihil molestiae ut reiciendis\nqui aperiam non debitis possimus qui neque nisi nulla"
+            }
+          ]
+        }
+      ],
+      "consoleLogs": [],
+      "steps": [
+        {
+          "title": "GET",
+          "category": "pw:api",
+          "durationMs": 21,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T11:44:54.371Z"
+        },
+        {
+          "title": "Expect \"toBe\"",
+          "category": "expect",
+          "durationMs": 0,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T11:44:54.393Z"
+        },
+        {
+          "title": "Expect \"toBe\"",
+          "category": "expect",
+          "durationMs": 0,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T11:44:54.393Z"
+        },
+        {
+          "title": "Expect \"toBeGreaterThan\"",
+          "category": "expect",
+          "durationMs": 0,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T11:44:54.393Z"
+        },
+        {
+          "title": "Expect \"toBe\"",
+          "category": "expect",
+          "durationMs": 0,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T11:44:54.393Z"
+        }
+      ],
+      "startedAt": "2026-12-12T11:44:54.365Z",
+      "finishedAt": "2026-12-12T11:44:54.389Z"
     },
     {
       "id": "20eee914fd033a7e31",
@@ -5246,7 +5246,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 818,
+      "durationMs": 751,
       "browser": "chromium",
       "projectName": "chromium",
       "workerIndex": 3,
@@ -5290,34 +5290,34 @@
         {
           "title": "Navigate",
           "category": "pw:api",
-          "durationMs": 178,
+          "durationMs": 123,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:11.215Z"
+          "startedAt": "2026-12-12T11:44:56.961Z"
         },
         {
           "title": "Fill \"standard_user\"",
           "category": "pw:api",
-          "durationMs": 64,
+          "durationMs": 79,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:11.398Z"
+          "startedAt": "2026-12-12T11:44:57.089Z"
         },
         {
           "title": "Fill \"secret_sauce\"",
           "category": "pw:api",
-          "durationMs": 33,
+          "durationMs": 13,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:11.466Z"
+          "startedAt": "2026-12-12T11:44:57.170Z"
         },
         {
           "title": "Click",
           "category": "pw:api",
-          "durationMs": 47,
+          "durationMs": 63,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:11.501Z"
+          "startedAt": "2026-12-12T11:44:57.184Z"
         },
         {
           "title": "Wait for load state",
@@ -5325,23 +5325,23 @@
           "durationMs": 1,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:11.549Z"
+          "startedAt": "2026-12-12T11:44:57.248Z"
         },
         {
           "title": "Expect \"toBeVisible\"",
           "category": "expect",
-          "durationMs": 49,
+          "durationMs": 59,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:11.554Z"
+          "startedAt": "2026-12-12T11:44:57.254Z"
         },
         {
           "title": "Click",
           "category": "pw:api",
-          "durationMs": 38,
+          "durationMs": 33,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:11.608Z"
+          "startedAt": "2026-12-12T11:44:57.315Z"
         },
         {
           "title": "Click",
@@ -5349,37 +5349,37 @@
           "durationMs": 35,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:11.647Z"
+          "startedAt": "2026-12-12T11:44:57.349Z"
         },
         {
           "title": "Click",
           "category": "pw:api",
-          "durationMs": 77,
+          "durationMs": 64,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:11.683Z"
+          "startedAt": "2026-12-12T11:44:57.385Z"
         },
         {
           "title": "Click",
           "category": "pw:api",
-          "durationMs": 105,
+          "durationMs": 103,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:11.761Z"
+          "startedAt": "2026-12-12T11:44:57.449Z"
         },
         {
           "title": "Expect \"toContainText\"",
           "category": "expect",
-          "durationMs": 3,
+          "durationMs": 2,
           "status": "passed",
           "screenshots": [
             "spec-doc-data/733e1a1b8012148f4ee9.png"
           ],
-          "startedAt": "2026-12-12T11:00:11.867Z"
+          "startedAt": "2026-12-12T11:44:57.553Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:10.904Z",
-      "finishedAt": "2026-12-12T11:00:11.722Z"
+      "startedAt": "2026-12-12T11:44:54.809Z",
+      "finishedAt": "2026-12-12T11:44:55.560Z"
     },
     {
       "id": "43d2a3ef84314cc313",
@@ -5392,7 +5392,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 881,
+      "durationMs": 777,
       "browser": "chromium",
       "projectName": "chromium",
       "workerIndex": 2,
@@ -5441,74 +5441,74 @@
         {
           "title": "Navigate",
           "category": "pw:api",
-          "durationMs": 177,
+          "durationMs": 114,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:11.219Z"
+          "startedAt": "2026-12-12T11:44:56.956Z"
         },
         {
           "title": "Fill \"standard_user\"",
           "category": "pw:api",
-          "durationMs": 67,
+          "durationMs": 82,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:11.403Z"
+          "startedAt": "2026-12-12T11:44:57.073Z"
         },
         {
           "title": "Fill \"secret_sauce\"",
           "category": "pw:api",
-          "durationMs": 34,
+          "durationMs": 14,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:11.471Z"
+          "startedAt": "2026-12-12T11:44:57.157Z"
         },
         {
           "title": "Click",
           "category": "pw:api",
-          "durationMs": 76,
+          "durationMs": 50,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:11.506Z"
+          "startedAt": "2026-12-12T11:44:57.172Z"
         },
         {
           "title": "Wait for load state",
           "category": "pw:api",
-          "durationMs": 1,
+          "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:11.584Z"
+          "startedAt": "2026-12-12T11:44:57.223Z"
         },
         {
           "title": "Expect \"toBeVisible\"",
           "category": "expect",
-          "durationMs": 32,
+          "durationMs": 59,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:11.593Z"
+          "startedAt": "2026-12-12T11:44:57.229Z"
         },
         {
           "title": "Click",
           "category": "pw:api",
-          "durationMs": 37,
+          "durationMs": 34,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:11.626Z"
+          "startedAt": "2026-12-12T11:44:57.290Z"
         },
         {
           "title": "Expect \"toHaveText\"",
           "category": "expect",
-          "durationMs": 3,
+          "durationMs": 6,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:11.664Z"
+          "startedAt": "2026-12-12T11:44:57.325Z"
         },
         {
           "title": "Click",
           "category": "pw:api",
-          "durationMs": 44,
+          "durationMs": 34,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:11.668Z"
+          "startedAt": "2026-12-12T11:44:57.332Z"
         },
         {
           "title": "Expect \"toHaveURL\"",
@@ -5516,7 +5516,7 @@
           "durationMs": 8,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:11.712Z"
+          "startedAt": "2026-12-12T11:44:57.367Z"
         },
         {
           "title": "Expect \"toHaveCount\"",
@@ -5524,15 +5524,15 @@
           "durationMs": 6,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:11.721Z"
+          "startedAt": "2026-12-12T11:44:57.376Z"
         },
         {
           "title": "Click",
           "category": "pw:api",
-          "durationMs": 33,
+          "durationMs": 37,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:11.727Z"
+          "startedAt": "2026-12-12T11:44:57.383Z"
         },
         {
           "title": "Expect \"toHaveURL\"",
@@ -5540,39 +5540,39 @@
           "durationMs": 2,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:11.761Z"
+          "startedAt": "2026-12-12T11:44:57.420Z"
         },
         {
           "title": "Fill \"Test\"",
           "category": "pw:api",
-          "durationMs": 31,
+          "durationMs": 30,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:11.763Z"
+          "startedAt": "2026-12-12T11:44:57.423Z"
         },
         {
           "title": "Fill \"User\"",
           "category": "pw:api",
-          "durationMs": 9,
+          "durationMs": 6,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:11.795Z"
+          "startedAt": "2026-12-12T11:44:57.454Z"
         },
         {
           "title": "Fill \"12345\"",
           "category": "pw:api",
-          "durationMs": 10,
+          "durationMs": 6,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:11.805Z"
+          "startedAt": "2026-12-12T11:44:57.461Z"
         },
         {
           "title": "Click",
           "category": "pw:api",
-          "durationMs": 44,
+          "durationMs": 29,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:11.815Z"
+          "startedAt": "2026-12-12T11:44:57.468Z"
         },
         {
           "title": "Expect \"toHaveURL\"",
@@ -5580,7 +5580,7 @@
           "durationMs": 2,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:11.860Z"
+          "startedAt": "2026-12-12T11:44:57.497Z"
         },
         {
           "title": "Click",
@@ -5588,29 +5588,29 @@
           "durationMs": 64,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:11.863Z"
+          "startedAt": "2026-12-12T11:44:57.500Z"
         },
         {
           "title": "Expect \"toHaveURL\"",
           "category": "expect",
-          "durationMs": 3,
+          "durationMs": 2,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:11.927Z"
+          "startedAt": "2026-12-12T11:44:57.564Z"
         },
         {
           "title": "Expect \"toBeVisible\"",
           "category": "expect",
-          "durationMs": 12,
+          "durationMs": 29,
           "status": "passed",
           "screenshots": [
             "spec-doc-data/7ad90d98d8ebc9777f8c.png"
           ],
-          "startedAt": "2026-12-12T11:00:11.931Z"
+          "startedAt": "2026-12-12T11:44:57.567Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:10.931Z",
-      "finishedAt": "2026-12-12T11:00:11.812Z"
+      "startedAt": "2026-12-12T11:44:54.799Z",
+      "finishedAt": "2026-12-12T11:44:55.576Z"
     },
     {
       "id": "11f57bd10e6375bcf9",
@@ -5623,7 +5623,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 637,
+      "durationMs": 623,
       "browser": "chromium",
       "projectName": "chromium",
       "workerIndex": 3,
@@ -5667,74 +5667,74 @@
         {
           "title": "Navigate",
           "category": "pw:api",
-          "durationMs": 127,
+          "durationMs": 92,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:12.032Z"
+          "startedAt": "2026-12-12T11:44:57.711Z"
         },
         {
           "title": "Fill \"standard_user\"",
           "category": "pw:api",
-          "durationMs": 47,
+          "durationMs": 70,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:12.161Z"
+          "startedAt": "2026-12-12T11:44:57.804Z"
         },
         {
           "title": "Fill \"secret_sauce\"",
           "category": "pw:api",
-          "durationMs": 11,
+          "durationMs": 21,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:12.209Z"
+          "startedAt": "2026-12-12T11:44:57.875Z"
         },
         {
           "title": "Click",
           "category": "pw:api",
-          "durationMs": 80,
+          "durationMs": 54,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:12.221Z"
+          "startedAt": "2026-12-12T11:44:57.897Z"
         },
         {
           "title": "Wait for load state",
           "category": "pw:api",
-          "durationMs": 1,
+          "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:12.303Z"
+          "startedAt": "2026-12-12T11:44:57.952Z"
         },
         {
           "title": "Expect \"toBeVisible\"",
           "category": "expect",
-          "durationMs": 26,
+          "durationMs": 52,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:12.305Z"
+          "startedAt": "2026-12-12T11:44:57.952Z"
         },
         {
           "title": "Click",
           "category": "pw:api",
-          "durationMs": 45,
+          "durationMs": 46,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:12.331Z"
+          "startedAt": "2026-12-12T11:44:58.005Z"
         },
         {
           "title": "Click",
           "category": "pw:api",
-          "durationMs": 42,
+          "durationMs": 30,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:12.377Z"
+          "startedAt": "2026-12-12T11:44:58.052Z"
         },
         {
           "title": "Click",
           "category": "pw:api",
-          "durationMs": 40,
+          "durationMs": 66,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:12.420Z"
+          "startedAt": "2026-12-12T11:44:58.082Z"
         },
         {
           "title": "Fill \"Test\"",
@@ -5742,15 +5742,15 @@
           "durationMs": 27,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:12.460Z"
+          "startedAt": "2026-12-12T11:44:58.148Z"
         },
         {
           "title": "Click",
           "category": "pw:api",
-          "durationMs": 44,
+          "durationMs": 43,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:12.488Z"
+          "startedAt": "2026-12-12T11:44:58.176Z"
         },
         {
           "title": "Expect \"toContainText\"",
@@ -5760,11 +5760,11 @@
           "screenshots": [
             "spec-doc-data/6ebfd391b084ac8106df.png"
           ],
-          "startedAt": "2026-12-12T11:00:12.532Z"
+          "startedAt": "2026-12-12T11:44:58.219Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:11.990Z",
-      "finishedAt": "2026-12-12T11:00:12.627Z"
+      "startedAt": "2026-12-12T11:44:57.664Z",
+      "finishedAt": "2026-12-12T11:44:58.287Z"
     },
     {
       "id": "42e24ee718a00a7c93",
@@ -5777,7 +5777,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 631,
+      "durationMs": 615,
       "browser": "chromium",
       "projectName": "chromium",
       "workerIndex": 2,
@@ -5821,34 +5821,34 @@
         {
           "title": "Navigate",
           "category": "pw:api",
-          "durationMs": 147,
+          "durationMs": 92,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:12.092Z"
+          "startedAt": "2026-12-12T11:44:57.738Z"
         },
         {
           "title": "Fill \"standard_user\"",
           "category": "pw:api",
-          "durationMs": 72,
+          "durationMs": 76,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:12.240Z"
+          "startedAt": "2026-12-12T11:44:57.831Z"
         },
         {
           "title": "Fill \"secret_sauce\"",
           "category": "pw:api",
-          "durationMs": 16,
+          "durationMs": 17,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:12.313Z"
+          "startedAt": "2026-12-12T11:44:57.907Z"
         },
         {
           "title": "Click",
           "category": "pw:api",
-          "durationMs": 34,
+          "durationMs": 46,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:12.329Z"
+          "startedAt": "2026-12-12T11:44:57.925Z"
         },
         {
           "title": "Wait for load state",
@@ -5856,77 +5856,77 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:12.363Z"
+          "startedAt": "2026-12-12T11:44:57.972Z"
         },
         {
           "title": "Expect \"toBeVisible\"",
           "category": "expect",
-          "durationMs": 53,
+          "durationMs": 43,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:12.364Z"
+          "startedAt": "2026-12-12T11:44:57.973Z"
         },
         {
           "title": "Click",
           "category": "pw:api",
-          "durationMs": 28,
+          "durationMs": 31,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:12.417Z"
+          "startedAt": "2026-12-12T11:44:58.017Z"
         },
         {
           "title": "Click",
           "category": "pw:api",
-          "durationMs": 30,
+          "durationMs": 34,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:12.446Z"
+          "startedAt": "2026-12-12T11:44:58.048Z"
         },
         {
           "title": "Click",
           "category": "pw:api",
-          "durationMs": 49,
+          "durationMs": 66,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:12.477Z"
+          "startedAt": "2026-12-12T11:44:58.082Z"
         },
         {
           "title": "Fill \"Test\"",
           "category": "pw:api",
-          "durationMs": 26,
+          "durationMs": 29,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:12.527Z"
+          "startedAt": "2026-12-12T11:44:58.149Z"
         },
         {
           "title": "Fill \"User\"",
           "category": "pw:api",
-          "durationMs": 7,
+          "durationMs": 9,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:12.554Z"
+          "startedAt": "2026-12-12T11:44:58.179Z"
         },
         {
           "title": "Click",
           "category": "pw:api",
-          "durationMs": 37,
+          "durationMs": 47,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:12.561Z"
+          "startedAt": "2026-12-12T11:44:58.189Z"
         },
         {
           "title": "Expect \"toContainText\"",
           "category": "expect",
-          "durationMs": 2,
+          "durationMs": 3,
           "status": "passed",
           "screenshots": [
             "spec-doc-data/727c73e30d7e13b1c014.png"
           ],
-          "startedAt": "2026-12-12T11:00:12.599Z"
+          "startedAt": "2026-12-12T11:44:58.237Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:12.055Z",
-      "finishedAt": "2026-12-12T11:00:12.686Z"
+      "startedAt": "2026-12-12T11:44:57.694Z",
+      "finishedAt": "2026-12-12T11:44:58.309Z"
     },
     {
       "id": "07f0339a6de7d099ce",
@@ -5939,7 +5939,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 658,
+      "durationMs": 599,
       "browser": "chromium",
       "projectName": "chromium",
       "workerIndex": 2,
@@ -5983,34 +5983,34 @@
         {
           "title": "Navigate",
           "category": "pw:api",
-          "durationMs": 135,
+          "durationMs": 109,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:12.738Z"
+          "startedAt": "2026-12-12T11:44:58.362Z"
         },
         {
           "title": "Fill \"standard_user\"",
           "category": "pw:api",
-          "durationMs": 55,
+          "durationMs": 88,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:12.874Z"
+          "startedAt": "2026-12-12T11:44:58.471Z"
         },
         {
           "title": "Fill \"secret_sauce\"",
           "category": "pw:api",
-          "durationMs": 19,
+          "durationMs": 15,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:12.929Z"
+          "startedAt": "2026-12-12T11:44:58.560Z"
         },
         {
           "title": "Click",
           "category": "pw:api",
-          "durationMs": 71,
+          "durationMs": 43,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:12.949Z"
+          "startedAt": "2026-12-12T11:44:58.575Z"
         },
         {
           "title": "Wait for load state",
@@ -6018,47 +6018,47 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:13.021Z"
+          "startedAt": "2026-12-12T11:44:58.619Z"
         },
         {
           "title": "Expect \"toBeVisible\"",
           "category": "expect",
-          "durationMs": 23,
+          "durationMs": 67,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:13.024Z"
+          "startedAt": "2026-12-12T11:44:58.619Z"
         },
         {
           "title": "Click",
           "category": "pw:api",
-          "durationMs": 46,
+          "durationMs": 12,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:13.048Z"
+          "startedAt": "2026-12-12T11:44:58.686Z"
         },
         {
           "title": "Click",
           "category": "pw:api",
-          "durationMs": 34,
+          "durationMs": 38,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:13.094Z"
+          "startedAt": "2026-12-12T11:44:58.698Z"
         },
         {
           "title": "Click",
           "category": "pw:api",
-          "durationMs": 66,
+          "durationMs": 60,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:13.128Z"
+          "startedAt": "2026-12-12T11:44:58.737Z"
         },
         {
           "title": "Click",
           "category": "pw:api",
-          "durationMs": 66,
+          "durationMs": 50,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:13.194Z"
+          "startedAt": "2026-12-12T11:44:58.797Z"
         },
         {
           "title": "Expect \"toHaveURL\"",
@@ -6068,11 +6068,11 @@
           "screenshots": [
             "spec-doc-data/af7942d245e735cd0f81.png"
           ],
-          "startedAt": "2026-12-12T11:00:13.260Z"
+          "startedAt": "2026-12-12T11:44:58.847Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:12.700Z",
-      "finishedAt": "2026-12-12T11:00:13.358Z"
+      "startedAt": "2026-12-12T11:44:58.327Z",
+      "finishedAt": "2026-12-12T11:44:58.926Z"
     },
     {
       "id": "fd2a6548dbccf297b0",
@@ -6085,7 +6085,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 767,
+      "durationMs": 674,
       "browser": "chromium",
       "projectName": "chromium",
       "workerIndex": 3,
@@ -6129,10 +6129,10 @@
         {
           "title": "Navigate",
           "category": "pw:api",
-          "durationMs": 122,
+          "durationMs": 89,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:12.678Z"
+          "startedAt": "2026-12-12T11:44:58.337Z"
         },
         {
           "title": "Fill \"standard_user\"",
@@ -6140,23 +6140,23 @@
           "durationMs": 53,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:12.800Z"
+          "startedAt": "2026-12-12T11:44:58.427Z"
         },
         {
           "title": "Fill \"secret_sauce\"",
           "category": "pw:api",
-          "durationMs": 33,
+          "durationMs": 14,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:12.854Z"
+          "startedAt": "2026-12-12T11:44:58.481Z"
         },
         {
           "title": "Click",
           "category": "pw:api",
-          "durationMs": 80,
+          "durationMs": 45,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:12.887Z"
+          "startedAt": "2026-12-12T11:44:58.496Z"
         },
         {
           "title": "Wait for load state",
@@ -6164,39 +6164,39 @@
           "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:12.970Z"
+          "startedAt": "2026-12-12T11:44:58.542Z"
         },
         {
           "title": "Expect \"toBeVisible\"",
           "category": "expect",
-          "durationMs": 20,
+          "durationMs": 47,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:12.970Z"
+          "startedAt": "2026-12-12T11:44:58.543Z"
         },
         {
           "title": "Query count",
           "category": "pw:api",
-          "durationMs": 3,
+          "durationMs": 8,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:12.991Z"
+          "startedAt": "2026-12-12T11:44:58.592Z"
         },
         {
           "title": "Click",
           "category": "pw:api",
-          "durationMs": 40,
+          "durationMs": 38,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:12.995Z"
+          "startedAt": "2026-12-12T11:44:58.600Z"
         },
         {
           "title": "Expect \"toHaveCount\"",
           "category": "expect",
-          "durationMs": 6,
+          "durationMs": 7,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:13.036Z"
+          "startedAt": "2026-12-12T11:44:58.638Z"
         },
         {
           "title": "Click",
@@ -6204,7 +6204,7 @@
           "durationMs": 34,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:13.042Z"
+          "startedAt": "2026-12-12T11:44:58.646Z"
         },
         {
           "title": "Expect \"toHaveCount\"",
@@ -6212,55 +6212,7 @@
           "durationMs": 3,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:13.076Z"
-        },
-        {
-          "title": "Click",
-          "category": "pw:api",
-          "durationMs": 31,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T11:00:13.079Z"
-        },
-        {
-          "title": "Expect \"toHaveCount\"",
-          "category": "expect",
-          "durationMs": 3,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T11:00:13.110Z"
-        },
-        {
-          "title": "Click",
-          "category": "pw:api",
-          "durationMs": 32,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T11:00:13.113Z"
-        },
-        {
-          "title": "Expect \"toHaveCount\"",
-          "category": "expect",
-          "durationMs": 2,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T11:00:13.145Z"
-        },
-        {
-          "title": "Click",
-          "category": "pw:api",
-          "durationMs": 29,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T11:00:13.148Z"
-        },
-        {
-          "title": "Expect \"toHaveCount\"",
-          "category": "expect",
-          "durationMs": 3,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T11:00:13.177Z"
+          "startedAt": "2026-12-12T11:44:58.681Z"
         },
         {
           "title": "Click",
@@ -6268,7 +6220,23 @@
           "durationMs": 30,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:13.180Z"
+          "startedAt": "2026-12-12T11:44:58.684Z"
+        },
+        {
+          "title": "Expect \"toHaveCount\"",
+          "category": "expect",
+          "durationMs": 4,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T11:44:58.714Z"
+        },
+        {
+          "title": "Click",
+          "category": "pw:api",
+          "durationMs": 32,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T11:44:58.718Z"
         },
         {
           "title": "Expect \"toHaveCount\"",
@@ -6276,7 +6244,39 @@
           "durationMs": 2,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:13.211Z"
+          "startedAt": "2026-12-12T11:44:58.751Z"
+        },
+        {
+          "title": "Click",
+          "category": "pw:api",
+          "durationMs": 27,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T11:44:58.753Z"
+        },
+        {
+          "title": "Expect \"toHaveCount\"",
+          "category": "expect",
+          "durationMs": 2,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T11:44:58.780Z"
+        },
+        {
+          "title": "Click",
+          "category": "pw:api",
+          "durationMs": 33,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T11:44:58.782Z"
+        },
+        {
+          "title": "Expect \"toHaveCount\"",
+          "category": "expect",
+          "durationMs": 2,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T11:44:58.816Z"
         },
         {
           "title": "Expect \"toHaveText\"",
@@ -6284,29 +6284,29 @@
           "durationMs": 2,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:13.214Z"
+          "startedAt": "2026-12-12T11:44:58.818Z"
         },
         {
           "title": "Click",
           "category": "pw:api",
-          "durationMs": 42,
+          "durationMs": 26,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:13.217Z"
+          "startedAt": "2026-12-12T11:44:58.821Z"
         },
         {
           "title": "Expect \"toHaveCount\"",
           "category": "expect",
-          "durationMs": 24,
+          "durationMs": 26,
           "status": "passed",
           "screenshots": [
             "spec-doc-data/6b8baa0456d1c5e16504.png"
           ],
-          "startedAt": "2026-12-12T11:00:13.260Z"
+          "startedAt": "2026-12-12T11:44:58.848Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:12.642Z",
-      "finishedAt": "2026-12-12T11:00:13.409Z"
+      "startedAt": "2026-12-12T11:44:58.303Z",
+      "finishedAt": "2026-12-12T11:44:58.977Z"
     },
     {
       "id": "373e2ec0b6203a5981",
@@ -6319,7 +6319,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 532,
+      "durationMs": 505,
       "browser": "chromium",
       "projectName": "chromium",
       "workerIndex": 2,
@@ -6362,96 +6362,96 @@
         {
           "title": "Navigate",
           "category": "pw:api",
-          "durationMs": 130,
+          "durationMs": 101,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:13.449Z"
+          "startedAt": "2026-12-12T11:44:58.972Z"
         },
         {
           "title": "Fill \"standard_user\"",
           "category": "pw:api",
-          "durationMs": 64,
+          "durationMs": 76,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:13.580Z"
+          "startedAt": "2026-12-12T11:44:59.074Z"
         },
         {
           "title": "Fill \"secret_sauce\"",
           "category": "pw:api",
-          "durationMs": 9,
+          "durationMs": 11,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:13.645Z"
+          "startedAt": "2026-12-12T11:44:59.152Z"
         },
         {
           "title": "Click",
           "category": "pw:api",
-          "durationMs": 48,
+          "durationMs": 39,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:13.655Z"
+          "startedAt": "2026-12-12T11:44:59.164Z"
         },
         {
           "title": "Wait for load state",
           "category": "pw:api",
-          "durationMs": 0,
+          "durationMs": 1,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:13.704Z"
+          "startedAt": "2026-12-12T11:44:59.203Z"
         },
         {
           "title": "Expect \"toBeVisible\"",
           "category": "expect",
-          "durationMs": 53,
+          "durationMs": 66,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:13.705Z"
+          "startedAt": "2026-12-12T11:44:59.204Z"
         },
         {
           "title": "Click",
           "category": "pw:api",
-          "durationMs": 38,
+          "durationMs": 45,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:13.759Z"
+          "startedAt": "2026-12-12T11:44:59.271Z"
         },
         {
           "title": "Expect \"toHaveURL\"",
           "category": "expect",
-          "durationMs": 2,
+          "durationMs": 4,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:13.797Z"
+          "startedAt": "2026-12-12T11:44:59.316Z"
         },
         {
           "title": "Expect \"toBeVisible\"",
           "category": "expect",
-          "durationMs": 47,
+          "durationMs": 11,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:13.800Z"
-        },
-        {
-          "title": "Expect \"toBeVisible\"",
-          "category": "expect",
-          "durationMs": 2,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T11:00:13.848Z"
+          "startedAt": "2026-12-12T11:44:59.320Z"
         },
         {
           "title": "Expect \"toBeVisible\"",
           "category": "expect",
           "durationMs": 2,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T11:44:59.332Z"
+        },
+        {
+          "title": "Expect \"toBeVisible\"",
+          "category": "expect",
+          "durationMs": 4,
           "status": "passed",
           "screenshots": [
             "spec-doc-data/0c15c696d5c267ceb08c.png"
           ],
-          "startedAt": "2026-12-12T11:00:13.851Z"
+          "startedAt": "2026-12-12T11:44:59.334Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:13.416Z",
-      "finishedAt": "2026-12-12T11:00:13.948Z"
+      "startedAt": "2026-12-12T11:44:58.938Z",
+      "finishedAt": "2026-12-12T11:44:59.443Z"
     },
     {
       "id": "727a2d29fa5263badf",
@@ -6464,7 +6464,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 601,
+      "durationMs": 512,
       "browser": "chromium",
       "projectName": "chromium",
       "workerIndex": 3,
@@ -6508,18 +6508,18 @@
         {
           "title": "Navigate",
           "category": "pw:api",
-          "durationMs": 136,
+          "durationMs": 97,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:13.491Z"
+          "startedAt": "2026-12-12T11:44:59.022Z"
         },
         {
           "title": "Fill \"standard_user\"",
           "category": "pw:api",
-          "durationMs": 60,
+          "durationMs": 65,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:13.628Z"
+          "startedAt": "2026-12-12T11:44:59.123Z"
         },
         {
           "title": "Fill \"secret_sauce\"",
@@ -6527,69 +6527,69 @@
           "durationMs": 16,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:13.689Z"
+          "startedAt": "2026-12-12T11:44:59.188Z"
         },
         {
           "title": "Click",
           "category": "pw:api",
-          "durationMs": 46,
+          "durationMs": 49,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:13.705Z"
+          "startedAt": "2026-12-12T11:44:59.205Z"
         },
         {
           "title": "Wait for load state",
           "category": "pw:api",
-          "durationMs": 1,
+          "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:13.752Z"
+          "startedAt": "2026-12-12T11:44:59.254Z"
         },
         {
           "title": "Expect \"toBeVisible\"",
           "category": "expect",
-          "durationMs": 58,
+          "durationMs": 35,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:13.754Z"
+          "startedAt": "2026-12-12T11:44:59.255Z"
         },
         {
           "title": "Click",
           "category": "pw:api",
-          "durationMs": 48,
+          "durationMs": 26,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:13.813Z"
+          "startedAt": "2026-12-12T11:44:59.291Z"
         },
         {
           "title": "Expect \"toHaveURL\"",
           "category": "expect",
-          "durationMs": 4,
+          "durationMs": 3,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:13.862Z"
+          "startedAt": "2026-12-12T11:44:59.317Z"
         },
         {
           "title": "Click",
           "category": "pw:api",
-          "durationMs": 59,
+          "durationMs": 60,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:13.866Z"
+          "startedAt": "2026-12-12T11:44:59.320Z"
         },
         {
           "title": "Expect \"toHaveURL\"",
           "category": "expect",
-          "durationMs": 2,
+          "durationMs": 1,
           "status": "passed",
           "screenshots": [
             "spec-doc-data/68ff4ae2bb6ae0b71d8d.png"
           ],
-          "startedAt": "2026-12-12T11:00:13.926Z"
+          "startedAt": "2026-12-12T11:44:59.381Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:13.450Z",
-      "finishedAt": "2026-12-12T11:00:14.051Z"
+      "startedAt": "2026-12-12T11:44:58.986Z",
+      "finishedAt": "2026-12-12T11:44:59.498Z"
     },
     {
       "id": "5af7b0bf576dec09fd",
@@ -6602,7 +6602,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 507,
+      "durationMs": 455,
       "browser": "chromium",
       "projectName": "chromium",
       "workerIndex": 2,
@@ -6646,88 +6646,88 @@
         {
           "title": "Navigate",
           "category": "pw:api",
-          "durationMs": 117,
+          "durationMs": 89,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:14.022Z"
+          "startedAt": "2026-12-12T11:44:59.485Z"
         },
         {
           "title": "Fill \"standard_user\"",
           "category": "pw:api",
-          "durationMs": 56,
+          "durationMs": 60,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:14.140Z"
+          "startedAt": "2026-12-12T11:44:59.575Z"
         },
         {
           "title": "Fill \"secret_sauce\"",
           "category": "pw:api",
-          "durationMs": 10,
+          "durationMs": 12,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:14.196Z"
+          "startedAt": "2026-12-12T11:44:59.636Z"
         },
         {
           "title": "Click",
           "category": "pw:api",
-          "durationMs": 44,
+          "durationMs": 66,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:14.208Z"
+          "startedAt": "2026-12-12T11:44:59.649Z"
         },
         {
           "title": "Wait for load state",
           "category": "pw:api",
-          "durationMs": 1,
+          "durationMs": 0,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:14.253Z"
+          "startedAt": "2026-12-12T11:44:59.716Z"
         },
         {
           "title": "Expect \"toBeVisible\"",
           "category": "expect",
-          "durationMs": 58,
+          "durationMs": 22,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:14.254Z"
+          "startedAt": "2026-12-12T11:44:59.716Z"
         },
         {
           "title": "Click",
           "category": "pw:api",
-          "durationMs": 33,
+          "durationMs": 24,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:14.313Z"
+          "startedAt": "2026-12-12T11:44:59.739Z"
         },
         {
           "title": "Expect \"toBeVisible\"",
           "category": "expect",
-          "durationMs": 33,
+          "durationMs": 32,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:14.346Z"
+          "startedAt": "2026-12-12T11:44:59.763Z"
         },
         {
           "title": "Click",
           "category": "pw:api",
-          "durationMs": 29,
+          "durationMs": 37,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:14.380Z"
+          "startedAt": "2026-12-12T11:44:59.796Z"
         },
         {
           "title": "Expect \"toHaveText\"",
           "category": "expect",
-          "durationMs": 2,
+          "durationMs": 1,
           "status": "passed",
           "screenshots": [
             "spec-doc-data/7feb988159ad0ba9e528.png"
           ],
-          "startedAt": "2026-12-12T11:00:14.410Z"
+          "startedAt": "2026-12-12T11:44:59.834Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:13.984Z",
-      "finishedAt": "2026-12-12T11:00:14.491Z"
+      "startedAt": "2026-12-12T11:44:59.452Z",
+      "finishedAt": "2026-12-12T11:44:59.907Z"
     },
     {
       "id": "e79246489167f4fba3",
@@ -6740,7 +6740,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 544,
+      "durationMs": 462,
       "browser": "chromium",
       "projectName": "chromium",
       "workerIndex": 2,
@@ -6794,10 +6794,10 @@
         {
           "title": "Navigate",
           "category": "pw:api",
-          "durationMs": 108,
+          "durationMs": 81,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:14.557Z"
+          "startedAt": "2026-12-12T11:44:59.961Z"
         },
         {
           "title": "Fill \"standard_user\"",
@@ -6805,31 +6805,31 @@
           "durationMs": 41,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:14.666Z"
+          "startedAt": "2026-12-12T11:45:00.042Z"
         },
         {
           "title": "Fill \"secret_sauce\"",
           "category": "pw:api",
-          "durationMs": 9,
+          "durationMs": 13,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:14.708Z"
+          "startedAt": "2026-12-12T11:45:00.084Z"
         },
         {
           "title": "Click",
           "category": "pw:api",
-          "durationMs": 44,
+          "durationMs": 36,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:14.717Z"
+          "startedAt": "2026-12-12T11:45:00.097Z"
         },
         {
           "title": "Expect \"toHaveURL\"",
           "category": "expect",
-          "durationMs": 3,
+          "durationMs": 2,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:14.761Z"
+          "startedAt": "2026-12-12T11:45:00.134Z"
         },
         {
           "title": "Expect \"toBeVisible\"",
@@ -6837,15 +6837,15 @@
           "durationMs": 56,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:14.764Z"
+          "startedAt": "2026-12-12T11:45:00.136Z"
         },
         {
           "title": "Screenshot",
           "category": "pw:api",
-          "durationMs": 43,
+          "durationMs": 40,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:14.820Z"
+          "startedAt": "2026-12-12T11:45:00.193Z"
         },
         {
           "title": "Attach \"products-page\"",
@@ -6853,15 +6853,15 @@
           "durationMs": 1,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:14.864Z"
+          "startedAt": "2026-12-12T11:45:00.233Z"
         },
         {
           "title": "Click",
           "category": "pw:api",
-          "durationMs": 42,
+          "durationMs": 12,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:14.867Z"
+          "startedAt": "2026-12-12T11:45:00.235Z"
         },
         {
           "title": "Expect \"toHaveText\"",
@@ -6869,15 +6869,15 @@
           "durationMs": 2,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:14.909Z"
+          "startedAt": "2026-12-12T11:45:00.247Z"
         },
         {
           "title": "Screenshot",
           "category": "pw:api",
-          "durationMs": 50,
+          "durationMs": 47,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:14.912Z"
+          "startedAt": "2026-12-12T11:45:00.249Z"
         },
         {
           "title": "Attach \"cart-badge-visible\"",
@@ -6887,11 +6887,11 @@
           "screenshots": [
             "spec-doc-data/c7daf57fb2272de6db44.png"
           ],
-          "startedAt": "2026-12-12T11:00:14.963Z"
+          "startedAt": "2026-12-12T11:45:00.296Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:14.524Z",
-      "finishedAt": "2026-12-12T11:00:15.068Z"
+      "startedAt": "2026-12-12T11:44:59.932Z",
+      "finishedAt": "2026-12-12T11:45:00.394Z"
     },
     {
       "id": "d90e8a065ec4ed2162",
@@ -6904,7 +6904,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 467,
+      "durationMs": 429,
       "browser": "chromium",
       "projectName": "chromium",
       "workerIndex": 2,
@@ -6948,34 +6948,34 @@
         {
           "title": "Navigate",
           "category": "pw:api",
-          "durationMs": 117,
+          "durationMs": 97,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:15.113Z"
+          "startedAt": "2026-12-12T11:45:00.434Z"
         },
         {
           "title": "Fill \"standard_user\"",
           "category": "pw:api",
-          "durationMs": 44,
+          "durationMs": 45,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:15.231Z"
+          "startedAt": "2026-12-12T11:45:00.531Z"
         },
         {
           "title": "Fill \"secret_sauce\"",
           "category": "pw:api",
-          "durationMs": 13,
+          "durationMs": 12,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:15.276Z"
+          "startedAt": "2026-12-12T11:45:00.577Z"
         },
         {
           "title": "Click",
           "category": "pw:api",
-          "durationMs": 40,
+          "durationMs": 50,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:15.289Z"
+          "startedAt": "2026-12-12T11:45:00.589Z"
         },
         {
           "title": "Expect \"toHaveURL\"",
@@ -6983,15 +6983,15 @@
           "durationMs": 3,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:15.329Z"
+          "startedAt": "2026-12-12T11:45:00.639Z"
         },
         {
           "title": "Click",
           "category": "pw:api",
-          "durationMs": 76,
+          "durationMs": 54,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:15.332Z"
+          "startedAt": "2026-12-12T11:45:00.643Z"
         },
         {
           "title": "Expect \"toHaveText\"",
@@ -6999,7 +6999,7 @@
           "durationMs": 2,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:15.409Z"
+          "startedAt": "2026-12-12T11:45:00.697Z"
         },
         {
           "title": "Click",
@@ -7007,21 +7007,21 @@
           "durationMs": 29,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:15.412Z"
+          "startedAt": "2026-12-12T11:45:00.700Z"
         },
         {
           "title": "Expect \"not toBeVisible\"",
           "category": "expect",
-          "durationMs": 3,
+          "durationMs": 2,
           "status": "passed",
           "screenshots": [
             "spec-doc-data/9b5755e2541b530990f6.png"
           ],
-          "startedAt": "2026-12-12T11:00:15.441Z"
+          "startedAt": "2026-12-12T11:45:00.729Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:15.082Z",
-      "finishedAt": "2026-12-12T11:00:15.549Z"
+      "startedAt": "2026-12-12T11:45:00.404Z",
+      "finishedAt": "2026-12-12T11:45:00.833Z"
     },
     {
       "id": "35bab596ed092a9293",
@@ -7034,7 +7034,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 438,
+      "durationMs": 360,
       "browser": "chromium",
       "projectName": "chromium",
       "workerIndex": 2,
@@ -7078,34 +7078,34 @@
         {
           "title": "Navigate",
           "category": "pw:api",
-          "durationMs": 107,
+          "durationMs": 76,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:15.591Z"
+          "startedAt": "2026-12-12T11:45:00.870Z"
         },
         {
           "title": "Fill \"standard_user\"",
           "category": "pw:api",
-          "durationMs": 47,
+          "durationMs": 39,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:15.698Z"
+          "startedAt": "2026-12-12T11:45:00.947Z"
         },
         {
           "title": "Fill \"secret_sauce\"",
           "category": "pw:api",
-          "durationMs": 8,
+          "durationMs": 10,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:15.745Z"
+          "startedAt": "2026-12-12T11:45:00.987Z"
         },
         {
           "title": "Click",
           "category": "pw:api",
-          "durationMs": 41,
+          "durationMs": 34,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:15.754Z"
+          "startedAt": "2026-12-12T11:45:00.998Z"
         },
         {
           "title": "Expect \"toHaveURL\"",
@@ -7113,23 +7113,23 @@
           "durationMs": 2,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:15.795Z"
+          "startedAt": "2026-12-12T11:45:01.033Z"
         },
         {
           "title": "Select option",
           "category": "pw:api",
-          "durationMs": 45,
+          "durationMs": 43,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:15.798Z"
+          "startedAt": "2026-12-12T11:45:01.036Z"
         },
         {
           "title": "Evaluate",
           "category": "pw:api",
-          "durationMs": 26,
+          "durationMs": 19,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:15.844Z"
+          "startedAt": "2026-12-12T11:45:01.080Z"
         },
         {
           "title": "Expect \"toBeLessThanOrEqual\"",
@@ -7139,11 +7139,11 @@
           "screenshots": [
             "spec-doc-data/83c9fcfd03bb225b2440.png"
           ],
-          "startedAt": "2026-12-12T11:00:15.871Z"
+          "startedAt": "2026-12-12T11:45:01.099Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:15.559Z",
-      "finishedAt": "2026-12-12T11:00:15.997Z"
+      "startedAt": "2026-12-12T11:45:00.843Z",
+      "finishedAt": "2026-12-12T11:45:01.203Z"
     },
     {
       "id": "c228c04c9c2a38eb08",
@@ -7156,7 +7156,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 314,
+      "durationMs": 295,
       "browser": "chromium",
       "projectName": "chromium",
       "workerIndex": 2,
@@ -7200,34 +7200,34 @@
         {
           "title": "Navigate",
           "category": "pw:api",
-          "durationMs": 113,
+          "durationMs": 109,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:16.042Z"
+          "startedAt": "2026-12-12T11:45:01.239Z"
         },
         {
           "title": "Fill \"locked_out_user\"",
           "category": "pw:api",
-          "durationMs": 44,
+          "durationMs": 43,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:16.155Z"
+          "startedAt": "2026-12-12T11:45:01.349Z"
         },
         {
           "title": "Fill \"secret_sauce\"",
           "category": "pw:api",
-          "durationMs": 7,
+          "durationMs": 6,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:16.200Z"
+          "startedAt": "2026-12-12T11:45:01.393Z"
         },
         {
           "title": "Click",
           "category": "pw:api",
-          "durationMs": 41,
+          "durationMs": 39,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:16.208Z"
+          "startedAt": "2026-12-12T11:45:01.400Z"
         },
         {
           "title": "Expect \"toContainText\"",
@@ -7237,11 +7237,11 @@
           "screenshots": [
             "spec-doc-data/2795bb42841ead716be8.png"
           ],
-          "startedAt": "2026-12-12T11:00:16.249Z"
+          "startedAt": "2026-12-12T11:45:01.439Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:16.009Z",
-      "finishedAt": "2026-12-12T11:00:16.323Z"
+      "startedAt": "2026-12-12T11:45:01.211Z",
+      "finishedAt": "2026-12-12T11:45:01.506Z"
     },
     {
       "id": "e188c6b2cdcddd200d",
@@ -7254,7 +7254,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 3332,
+      "durationMs": 3262,
       "browser": "chromium",
       "projectName": "chromium",
       "workerIndex": 3,
@@ -7346,25 +7346,25 @@
         {
           "title": "Navigate",
           "category": "pw:api",
-          "durationMs": 145,
+          "durationMs": 99,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:14.114Z"
+          "startedAt": "2026-12-12T11:44:59.552Z"
         },
         {
           "title": "Expect \"toBeVisible\"",
           "category": "expect",
-          "durationMs": 3003,
+          "durationMs": 3004,
           "status": "failed",
           "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: locator('#this-element-does-not-exist')\nExpected: visible\nTimeout: 3000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" locator('#this-element-does-not-exist') with timeout 3000ms\n  - waiting for locator('#this-element-does-not-exist')\n",
           "screenshots": [
             "spec-doc-data/415e58f43c16aa6216a6.png"
           ],
-          "startedAt": "2026-12-12T11:00:14.260Z"
+          "startedAt": "2026-12-12T11:44:59.651Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:14.076Z",
-      "finishedAt": "2026-12-12T11:00:17.408Z"
+      "startedAt": "2026-12-12T11:44:59.519Z",
+      "finishedAt": "2026-12-12T11:45:02.781Z"
     },
     {
       "id": "c419f0672bff1ecbb1",
@@ -7377,7 +7377,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 424,
+      "durationMs": 353,
       "browser": "chromium",
       "projectName": "chromium",
       "workerIndex": 3,
@@ -7422,64 +7422,64 @@
         {
           "title": "Navigate",
           "category": "pw:api",
-          "durationMs": 122,
+          "durationMs": 83,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:17.475Z"
+          "startedAt": "2026-12-12T11:45:02.839Z"
         },
         {
           "title": "Fill \"standard_user\"",
           "category": "pw:api",
-          "durationMs": 47,
+          "durationMs": 37,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:17.598Z"
+          "startedAt": "2026-12-12T11:45:02.923Z"
         },
         {
           "title": "Fill \"secret_sauce\"",
           "category": "pw:api",
-          "durationMs": 10,
+          "durationMs": 11,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:17.646Z"
+          "startedAt": "2026-12-12T11:45:02.961Z"
         },
         {
           "title": "Click",
           "category": "pw:api",
-          "durationMs": 37,
+          "durationMs": 44,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:17.657Z"
-        },
-        {
-          "title": "Expect \"toHaveURL\"",
-          "category": "expect",
-          "durationMs": 2,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T11:00:17.695Z"
-        },
-        {
-          "title": "Click",
-          "category": "pw:api",
-          "durationMs": 62,
-          "status": "passed",
-          "screenshots": [],
-          "startedAt": "2026-12-12T11:00:17.698Z"
+          "startedAt": "2026-12-12T11:45:02.972Z"
         },
         {
           "title": "Expect \"toHaveURL\"",
           "category": "expect",
           "durationMs": 3,
           "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T11:45:03.016Z"
+        },
+        {
+          "title": "Click",
+          "category": "pw:api",
+          "durationMs": 63,
+          "status": "passed",
+          "screenshots": [],
+          "startedAt": "2026-12-12T11:45:03.019Z"
+        },
+        {
+          "title": "Expect \"toHaveURL\"",
+          "category": "expect",
+          "durationMs": 6,
+          "status": "passed",
           "screenshots": [
             "spec-doc-data/1ff1387b88a72b1c156e.png"
           ],
-          "startedAt": "2026-12-12T11:00:17.760Z"
+          "startedAt": "2026-12-12T11:45:03.082Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:17.441Z",
-      "finishedAt": "2026-12-12T11:00:17.865Z",
+      "startedAt": "2026-12-12T11:45:02.810Z",
+      "finishedAt": "2026-12-12T11:45:03.163Z",
       "healingEvent": {
         "outcome": "auto-healed",
         "reason": "page.locator('.shopping_cart_link') was stale after app update. Healer matched page.getByRole('link', { name: /cart/i }) with 94% confidence. Patched automatically."
@@ -7496,7 +7496,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 112,
+      "durationMs": 99,
       "browser": "chromium",
       "projectName": "chromium",
       "workerIndex": 3,
@@ -7532,8 +7532,8 @@
       "scenarioDescription": "Verifies that the Proceed to Checkout button is visible on the cart page",
       "consoleLogs": [],
       "steps": [],
-      "startedAt": "2026-12-12T11:00:17.878Z",
-      "finishedAt": "2026-12-12T11:00:17.990Z",
+      "startedAt": "2026-12-12T11:45:03.174Z",
+      "finishedAt": "2026-12-12T11:45:03.273Z",
       "healingEvent": {
         "outcome": "skipped-app-broken",
         "reason": "page.getByRole('button', { name: 'Proceed to Checkout' }) — element not found after redesign. Healer could not match with sufficient confidence. Skipped for manual review."
@@ -7550,7 +7550,7 @@
       "flaky": false,
       "retries": 0,
       "retryIndex": 0,
-      "durationMs": 5604,
+      "durationMs": 5510,
       "browser": "chromium",
       "projectName": "chromium",
       "workerIndex": 2,
@@ -7642,49 +7642,49 @@
         {
           "title": "Navigate",
           "category": "pw:api",
-          "durationMs": 119,
+          "durationMs": 78,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:16.365Z"
+          "startedAt": "2026-12-12T11:45:01.545Z"
         },
         {
           "title": "Fill \"standard_user\"",
           "category": "pw:api",
-          "durationMs": 61,
+          "durationMs": 37,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:16.484Z"
+          "startedAt": "2026-12-12T11:45:01.623Z"
         },
         {
           "title": "Fill \"secret_sauce\"",
           "category": "pw:api",
-          "durationMs": 6,
+          "durationMs": 9,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:16.546Z"
+          "startedAt": "2026-12-12T11:45:01.661Z"
         },
         {
           "title": "Click",
           "category": "pw:api",
-          "durationMs": 42,
+          "durationMs": 47,
           "status": "passed",
           "screenshots": [],
-          "startedAt": "2026-12-12T11:00:16.553Z"
+          "startedAt": "2026-12-12T11:45:01.670Z"
         },
         {
           "title": "Expect \"toBeVisible\"",
           "category": "expect",
-          "durationMs": 5001,
+          "durationMs": 5003,
           "status": "failed",
           "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('heading', { name: 'Non Existing Header' })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('heading', { name: 'Non Existing Header' }) with timeout 5000ms\n  - waiting for getByRole('heading', { name: 'Non Existing Header' })\n",
           "screenshots": [
             "spec-doc-data/bd11db7f7146605475f3.png"
           ],
-          "startedAt": "2026-12-12T11:00:16.595Z"
+          "startedAt": "2026-12-12T11:45:01.717Z"
         }
       ],
-      "startedAt": "2026-12-12T11:00:16.335Z",
-      "finishedAt": "2026-12-12T11:00:21.939Z"
+      "startedAt": "2026-12-12T11:45:01.516Z",
+      "finishedAt": "2026-12-12T11:45:07.026Z"
     },
     {
       "id": "1ccb9a952719",
@@ -8486,7 +8486,7 @@
       "testName": "Shopping Cart › Cart persists items after page refresh",
       "file": "tests/manual-results.md",
       "summary": "AI analysis unavailable for this test.",
-      "likelyRootCause": "Anthropic request failed (400): {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"`temperature` is deprecated for this model.\"},\"request_id\":\"req_011ChwiUmduNbMFhXk3PvkBe\"}",
+      "likelyRootCause": "Anthropic request failed (400): {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"`temperature` is deprecated for this model.\"},\"request_id\":\"req_011ChwmthKi42TS8UiQJkwgq\"}",
       "confidence": 0,
       "suggestedRemediation": "Inspect test logs and rerun with trace enabled.",
       "issueCategory": "unknown",
@@ -8499,7 +8499,7 @@
       "testName": "Authentication › Login error clears when user starts retyping",
       "file": "tests/manual-results.md",
       "summary": "AI analysis unavailable for this test.",
-      "likelyRootCause": "Anthropic request failed (400): {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"`temperature` is deprecated for this model.\"},\"request_id\":\"req_011ChwiUnCP73i931FDNySFo\"}",
+      "likelyRootCause": "Anthropic request failed (400): {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"`temperature` is deprecated for this model.\"},\"request_id\":\"req_011ChwmthqU1miAn79ueKU6g\"}",
       "confidence": 0,
       "suggestedRemediation": "Inspect test logs and rerun with trace enabled.",
       "issueCategory": "unknown",
@@ -8512,7 +8512,7 @@
       "testName": "Product Detail › Checkout cancel on step 2 returns to inventory",
       "file": "tests/manual-results.md",
       "summary": "AI analysis unavailable for this test.",
-      "likelyRootCause": "Anthropic request failed (400): {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"`temperature` is deprecated for this model.\"},\"request_id\":\"req_011ChwiUncgfEdLHv4rZsRuv\"}",
+      "likelyRootCause": "Anthropic request failed (400): {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"`temperature` is deprecated for this model.\"},\"request_id\":\"req_011ChwmtiDYKq482HZx3SCZW\"}",
       "confidence": 0,
       "suggestedRemediation": "Inspect test logs and rerun with trace enabled.",
       "issueCategory": "unknown",
