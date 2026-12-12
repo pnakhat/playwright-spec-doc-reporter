@@ -12,14 +12,14 @@
       "pending": 0,
       "skipped": 2,
       "other": 0,
-      "start": 1797066393309,
-      "stop": 1797066407694
+      "start": 1797067668958,
+      "stop": 1797067683858
     },
     "tests": [
       {
-        "name": "api › api/albums-api.spec.js › Albums API › GET /users/1/albums returns albums for user",
+        "name": "api › api/albums-api.spec.js › Albums API › GET /users/2/albums returns albums for user",
         "status": "passed",
-        "duration": 106,
+        "duration": 83,
         "suite": "Albums API",
         "filePath": "tests/api/albums-api.spec.js",
         "retries": 0,
@@ -30,9 +30,9 @@
         "browser": "api"
       },
       {
-        "name": "api › api/albums-api.spec.js › Albums API › GET /users/2/albums returns albums for user",
+        "name": "api › api/albums-api.spec.js › Albums API › GET /users/1/albums returns albums for user",
         "status": "passed",
-        "duration": 90,
+        "duration": 78,
         "suite": "Albums API",
         "filePath": "tests/api/albums-api.spec.js",
         "retries": 0,
@@ -45,7 +45,7 @@
       {
         "name": "api › api/albums-api.spec.js › Albums API › GET /users/3/albums returns albums for user",
         "status": "passed",
-        "duration": 25,
+        "duration": 31,
         "suite": "Albums API",
         "filePath": "tests/api/albums-api.spec.js",
         "retries": 0,
@@ -58,7 +58,7 @@
       {
         "name": "api › api/albums-api.spec.js › Albums API › GET /users/4/albums returns albums for user",
         "status": "passed",
-        "duration": 22,
+        "duration": 31,
         "suite": "Albums API",
         "filePath": "tests/api/albums-api.spec.js",
         "retries": 0,
@@ -71,7 +71,7 @@
       {
         "name": "api › api/albums-api.spec.js › Albums API › GET /users/5/albums returns albums for user",
         "status": "passed",
-        "duration": 25,
+        "duration": 16,
         "suite": "Albums API",
         "filePath": "tests/api/albums-api.spec.js",
         "retries": 0,
@@ -84,20 +84,7 @@
       {
         "name": "api › api/albums-api.spec.js › Albums API › GET /users/6/albums returns albums for user",
         "status": "passed",
-        "duration": 22,
-        "suite": "Albums API",
-        "filePath": "tests/api/albums-api.spec.js",
-        "retries": 0,
-        "flaky": false,
-        "tags": [
-          "@cucumber"
-        ],
-        "browser": "api"
-      },
-      {
-        "name": "api › api/albums-api.spec.js › Albums API › GET /users/8/albums returns albums for user",
-        "status": "passed",
-        "duration": 31,
+        "duration": 17,
         "suite": "Albums API",
         "filePath": "tests/api/albums-api.spec.js",
         "retries": 0,
@@ -110,7 +97,20 @@
       {
         "name": "api › api/albums-api.spec.js › Albums API › GET /users/7/albums returns albums for user",
         "status": "passed",
-        "duration": 36,
+        "duration": 19,
+        "suite": "Albums API",
+        "filePath": "tests/api/albums-api.spec.js",
+        "retries": 0,
+        "flaky": false,
+        "tags": [
+          "@cucumber"
+        ],
+        "browser": "api"
+      },
+      {
+        "name": "api › api/albums-api.spec.js › Albums API › GET /users/8/albums returns albums for user",
+        "status": "passed",
+        "duration": 18,
         "suite": "Albums API",
         "filePath": "tests/api/albums-api.spec.js",
         "retries": 0,
@@ -123,7 +123,7 @@
       {
         "name": "api › api/albums-api.spec.js › Albums API › GET /users/9/albums returns albums for user",
         "status": "passed",
-        "duration": 21,
+        "duration": 14,
         "suite": "Albums API",
         "filePath": "tests/api/albums-api.spec.js",
         "retries": 0,
@@ -136,7 +136,7 @@
       {
         "name": "api › api/albums-api.spec.js › Albums API › GET /users/10/albums returns albums for user",
         "status": "passed",
-        "duration": 23,
+        "duration": 14,
         "suite": "Albums API",
         "filePath": "tests/api/albums-api.spec.js",
         "retries": 0,
@@ -149,7 +149,7 @@
       {
         "name": "api › api/albums-api.spec.js › Albums API › GET /albums returns 100 albums",
         "status": "passed",
-        "duration": 20,
+        "duration": 14,
         "suite": "Albums API",
         "filePath": "tests/api/albums-api.spec.js",
         "retries": 0,
@@ -162,7 +162,20 @@
       {
         "name": "api › api/albums-api.spec.js › Albums API › GET /albums/1/photos returns photos for album",
         "status": "passed",
-        "duration": 22,
+        "duration": 14,
+        "suite": "Albums API",
+        "filePath": "tests/api/albums-api.spec.js",
+        "retries": 0,
+        "flaky": false,
+        "tags": [
+          "@cucumber"
+        ],
+        "browser": "api"
+      },
+      {
+        "name": "api › api/albums-api.spec.js › Albums API › POST /albums creates a new album",
+        "status": "passed",
+        "duration": 23,
         "suite": "Albums API",
         "filePath": "tests/api/albums-api.spec.js",
         "retries": 0,
@@ -175,7 +188,7 @@
       {
         "name": "api › api/comments-api.spec.js › Comments API › GET /posts/1/comments returns comments for post",
         "status": "passed",
-        "duration": 20,
+        "duration": 17,
         "suite": "Comments API",
         "filePath": "tests/api/comments-api.spec.js",
         "retries": 0,
@@ -188,7 +201,7 @@
       {
         "name": "api › api/comments-api.spec.js › Comments API › GET /posts/2/comments returns comments for post",
         "status": "passed",
-        "duration": 20,
+        "duration": 18,
         "suite": "Comments API",
         "filePath": "tests/api/comments-api.spec.js",
         "retries": 0,
@@ -201,7 +214,7 @@
       {
         "name": "api › api/comments-api.spec.js › Comments API › GET /posts/3/comments returns comments for post",
         "status": "passed",
-        "duration": 20,
+        "duration": 16,
         "suite": "Comments API",
         "filePath": "tests/api/comments-api.spec.js",
         "retries": 0,
@@ -214,7 +227,7 @@
       {
         "name": "api › api/comments-api.spec.js › Comments API › GET /posts/4/comments returns comments for post",
         "status": "passed",
-        "duration": 21,
+        "duration": 13,
         "suite": "Comments API",
         "filePath": "tests/api/comments-api.spec.js",
         "retries": 0,
@@ -227,7 +240,20 @@
       {
         "name": "api › api/comments-api.spec.js › Comments API › GET /posts/5/comments returns comments for post",
         "status": "passed",
-        "duration": 21,
+        "duration": 14,
+        "suite": "Comments API",
+        "filePath": "tests/api/comments-api.spec.js",
+        "retries": 0,
+        "flaky": false,
+        "tags": [
+          "@cucumber"
+        ],
+        "browser": "api"
+      },
+      {
+        "name": "api › api/comments-api.spec.js › Comments API › GET /posts/15/comments returns comments for post",
+        "status": "passed",
+        "duration": 16,
         "suite": "Comments API",
         "filePath": "tests/api/comments-api.spec.js",
         "retries": 0,
@@ -240,7 +266,7 @@
       {
         "name": "api › api/comments-api.spec.js › Comments API › GET /posts/10/comments returns comments for post",
         "status": "passed",
-        "duration": 19,
+        "duration": 22,
         "suite": "Comments API",
         "filePath": "tests/api/comments-api.spec.js",
         "retries": 0,
@@ -251,22 +277,9 @@
         "browser": "api"
       },
       {
-        "name": "api › api/albums-api.spec.js › Albums API › POST /albums creates a new album",
-        "status": "passed",
-        "duration": 217,
-        "suite": "Albums API",
-        "filePath": "tests/api/albums-api.spec.js",
-        "retries": 0,
-        "flaky": false,
-        "tags": [
-          "@cucumber"
-        ],
-        "browser": "api"
-      },
-      {
         "name": "api › api/comments-api.spec.js › Comments API › GET /posts/20/comments returns comments for post",
         "status": "passed",
-        "duration": 22,
+        "duration": 15,
         "suite": "Comments API",
         "filePath": "tests/api/comments-api.spec.js",
         "retries": 0,
@@ -279,7 +292,7 @@
       {
         "name": "api › api/comments-api.spec.js › Comments API › GET /posts/30/comments returns comments for post",
         "status": "passed",
-        "duration": 20,
+        "duration": 16,
         "suite": "Comments API",
         "filePath": "tests/api/comments-api.spec.js",
         "retries": 0,
@@ -292,7 +305,7 @@
       {
         "name": "api › api/comments-api.spec.js › Comments API › GET /posts/50/comments returns comments for post",
         "status": "passed",
-        "duration": 21,
+        "duration": 14,
         "suite": "Comments API",
         "filePath": "tests/api/comments-api.spec.js",
         "retries": 0,
@@ -316,22 +329,9 @@
         "browser": "api"
       },
       {
-        "name": "api › api/comments-api.spec.js › Comments API › GET /posts/15/comments returns comments for post",
-        "status": "passed",
-        "duration": 173,
-        "suite": "Comments API",
-        "filePath": "tests/api/comments-api.spec.js",
-        "retries": 0,
-        "flaky": false,
-        "tags": [
-          "@cucumber"
-        ],
-        "browser": "api"
-      },
-      {
         "name": "api › api/comments-api.spec.js › Comments API › GET /comments?postId=1 filters by post",
         "status": "passed",
-        "duration": 22,
+        "duration": 15,
         "suite": "Comments API",
         "filePath": "tests/api/comments-api.spec.js",
         "retries": 0,
@@ -344,7 +344,7 @@
       {
         "name": "api › api/comments-api.spec.js › Comments API › Each comment has a valid email format",
         "status": "passed",
-        "duration": 36,
+        "duration": 16,
         "suite": "Comments API",
         "filePath": "tests/api/comments-api.spec.js",
         "retries": 0,
@@ -355,9 +355,9 @@
         "browser": "api"
       },
       {
-        "name": "api › api/posts-api.spec.js › Posts API › GET /posts returns a list of posts",
+        "name": "api › api/posts-api.spec.js › Posts API › GET /posts/:id returns a single post",
         "status": "passed",
-        "duration": 25,
+        "duration": 12,
         "suite": "Posts API",
         "filePath": "tests/api/posts-api.spec.js",
         "retries": 0,
@@ -368,9 +368,9 @@
         "browser": "api"
       },
       {
-        "name": "api › api/posts-api.spec.js › Posts API › GET /posts/:id returns a single post",
+        "name": "api › api/posts-api.spec.js › Posts API › GET /posts returns a list of posts",
         "status": "passed",
-        "duration": 20,
+        "duration": 18,
         "suite": "Posts API",
         "filePath": "tests/api/posts-api.spec.js",
         "retries": 0,
@@ -383,7 +383,20 @@
       {
         "name": "api › api/posts-api.spec.js › Posts API › POST /posts creates a new resource",
         "status": "passed",
-        "duration": 86,
+        "duration": 18,
+        "suite": "Posts API",
+        "filePath": "tests/api/posts-api.spec.js",
+        "retries": 0,
+        "flaky": false,
+        "tags": [
+          "@cucumber"
+        ],
+        "browser": "api"
+      },
+      {
+        "name": "api › api/posts-api.spec.js › Posts API › PUT /posts/:id updates an existing resource",
+        "status": "passed",
+        "duration": 20,
         "suite": "Posts API",
         "filePath": "tests/api/posts-api.spec.js",
         "retries": 0,
@@ -396,7 +409,7 @@
       {
         "name": "api › api/posts-api.spec.js › Posts API › DELETE /posts/:id removes a resource",
         "status": "passed",
-        "duration": 85,
+        "duration": 21,
         "suite": "Posts API",
         "filePath": "tests/api/posts-api.spec.js",
         "retries": 0,
@@ -409,7 +422,20 @@
       {
         "name": "api › api/todos-api.spec.js › Todos API › GET /todos/1 returns correct todo",
         "status": "passed",
-        "duration": 20,
+        "duration": 12,
+        "suite": "Todos API",
+        "filePath": "tests/api/todos-api.spec.js",
+        "retries": 0,
+        "flaky": false,
+        "tags": [
+          "@cucumber"
+        ],
+        "browser": "api"
+      },
+      {
+        "name": "api › api/todos-api.spec.js › Todos API › GET /todos/10 returns correct todo",
+        "status": "passed",
+        "duration": 14,
         "suite": "Todos API",
         "filePath": "tests/api/todos-api.spec.js",
         "retries": 0,
@@ -422,33 +448,7 @@
       {
         "name": "api › api/todos-api.spec.js › Todos API › GET /todos/5 returns correct todo",
         "status": "passed",
-        "duration": 20,
-        "suite": "Todos API",
-        "filePath": "tests/api/todos-api.spec.js",
-        "retries": 0,
-        "flaky": false,
-        "tags": [
-          "@cucumber"
-        ],
-        "browser": "api"
-      },
-      {
-        "name": "api › api/posts-api.spec.js › Posts API › PUT /posts/:id updates an existing resource",
-        "status": "passed",
-        "duration": 224,
-        "suite": "Posts API",
-        "filePath": "tests/api/posts-api.spec.js",
-        "retries": 0,
-        "flaky": false,
-        "tags": [
-          "@cucumber"
-        ],
-        "browser": "api"
-      },
-      {
-        "name": "api › api/todos-api.spec.js › Todos API › GET /todos/10 returns correct todo",
-        "status": "passed",
-        "duration": 28,
+        "duration": 15,
         "suite": "Todos API",
         "filePath": "tests/api/todos-api.spec.js",
         "retries": 0,
@@ -461,7 +461,7 @@
       {
         "name": "api › api/todos-api.spec.js › Todos API › GET /todos/25 returns correct todo",
         "status": "passed",
-        "duration": 20,
+        "duration": 14,
         "suite": "Todos API",
         "filePath": "tests/api/todos-api.spec.js",
         "retries": 0,
@@ -474,7 +474,7 @@
       {
         "name": "api › api/todos-api.spec.js › Todos API › GET /todos/50 returns correct todo",
         "status": "passed",
-        "duration": 19,
+        "duration": 14,
         "suite": "Todos API",
         "filePath": "tests/api/todos-api.spec.js",
         "retries": 0,
@@ -487,7 +487,7 @@
       {
         "name": "api › api/todos-api.spec.js › Todos API › GET /todos/75 returns correct todo",
         "status": "passed",
-        "duration": 24,
+        "duration": 16,
         "suite": "Todos API",
         "filePath": "tests/api/todos-api.spec.js",
         "retries": 0,
@@ -500,7 +500,7 @@
       {
         "name": "api › api/todos-api.spec.js › Todos API › GET /todos/100 returns correct todo",
         "status": "passed",
-        "duration": 22,
+        "duration": 14,
         "suite": "Todos API",
         "filePath": "tests/api/todos-api.spec.js",
         "retries": 0,
@@ -513,7 +513,7 @@
       {
         "name": "api › api/todos-api.spec.js › Todos API › GET /todos/150 returns correct todo",
         "status": "passed",
-        "duration": 19,
+        "duration": 13,
         "suite": "Todos API",
         "filePath": "tests/api/todos-api.spec.js",
         "retries": 0,
@@ -526,7 +526,7 @@
       {
         "name": "api › api/todos-api.spec.js › Todos API › GET /todos/180 returns correct todo",
         "status": "passed",
-        "duration": 19,
+        "duration": 13,
         "suite": "Todos API",
         "filePath": "tests/api/todos-api.spec.js",
         "retries": 0,
@@ -539,7 +539,7 @@
       {
         "name": "api › api/todos-api.spec.js › Todos API › GET /todos/200 returns correct todo",
         "status": "passed",
-        "duration": 20,
+        "duration": 18,
         "suite": "Todos API",
         "filePath": "tests/api/todos-api.spec.js",
         "retries": 0,
@@ -552,20 +552,7 @@
       {
         "name": "api › api/todos-api.spec.js › Todos API › GET /todos returns 200 todos",
         "status": "passed",
-        "duration": 18,
-        "suite": "Todos API",
-        "filePath": "tests/api/todos-api.spec.js",
-        "retries": 0,
-        "flaky": false,
-        "tags": [
-          "@cucumber"
-        ],
-        "browser": "api"
-      },
-      {
-        "name": "api › api/todos-api.spec.js › Todos API › GET /todos?completed=true returns only completed todos",
-        "status": "passed",
-        "duration": 19,
+        "duration": 11,
         "suite": "Todos API",
         "filePath": "tests/api/todos-api.spec.js",
         "retries": 0,
@@ -578,7 +565,33 @@
       {
         "name": "api › api/todos-api.spec.js › Todos API › GET /todos?userId=1 returns todos for user 1",
         "status": "passed",
-        "duration": 17,
+        "duration": 12,
+        "suite": "Todos API",
+        "filePath": "tests/api/todos-api.spec.js",
+        "retries": 0,
+        "flaky": false,
+        "tags": [
+          "@cucumber"
+        ],
+        "browser": "api"
+      },
+      {
+        "name": "api › api/todos-api.spec.js › Todos API › GET /todos?completed=true returns only completed todos",
+        "status": "passed",
+        "duration": 13,
+        "suite": "Todos API",
+        "filePath": "tests/api/todos-api.spec.js",
+        "retries": 0,
+        "flaky": false,
+        "tags": [
+          "@cucumber"
+        ],
+        "browser": "api"
+      },
+      {
+        "name": "api › api/todos-api.spec.js › Todos API › POST /todos creates a new todo",
+        "status": "passed",
+        "duration": 18,
         "suite": "Todos API",
         "filePath": "tests/api/todos-api.spec.js",
         "retries": 0,
@@ -591,7 +604,7 @@
       {
         "name": "api › api/users-api.spec.js › Users API › GET /users returns a list of users",
         "status": "passed",
-        "duration": 19,
+        "duration": 17,
         "suite": "Users API",
         "filePath": "tests/api/users-api.spec.js",
         "retries": 0,
@@ -604,7 +617,7 @@
       {
         "name": "api › api/users-api.spec.js › Users API › GET /users/:id returns a single user",
         "status": "passed",
-        "duration": 19,
+        "duration": 12,
         "suite": "Users API",
         "filePath": "tests/api/users-api.spec.js",
         "retries": 0,
@@ -615,22 +628,9 @@
         "browser": "api"
       },
       {
-        "name": "api › api/todos-api.spec.js › Todos API › POST /todos creates a new todo",
-        "status": "passed",
-        "duration": 87,
-        "suite": "Todos API",
-        "filePath": "tests/api/todos-api.spec.js",
-        "retries": 0,
-        "flaky": false,
-        "tags": [
-          "@cucumber"
-        ],
-        "browser": "api"
-      },
-      {
         "name": "api › api/users-api.spec.js › Users API › GET /users/:id/posts returns user's posts",
         "status": "passed",
-        "duration": 23,
+        "duration": 13,
         "suite": "Users API",
         "filePath": "tests/api/users-api.spec.js",
         "retries": 0,
@@ -643,7 +643,7 @@
       {
         "name": "chromium › ui/checkout.spec.js › Checkout Flow › checkout requires first name @validation",
         "status": "passed",
-        "duration": 880,
+        "duration": 775,
         "suite": "Checkout Flow",
         "filePath": "tests/ui/checkout.spec.js",
         "retries": 0,
@@ -657,7 +657,7 @@
       {
         "name": "chromium › ui/checkout.spec.js › Checkout Flow › complete checkout with one item @smoke @critical",
         "status": "passed",
-        "duration": 1200,
+        "duration": 912,
         "suite": "Checkout Flow",
         "filePath": "tests/ui/checkout.spec.js",
         "retries": 0,
@@ -672,7 +672,7 @@
       {
         "name": "chromium › ui/checkout.spec.js › Checkout Flow › checkout requires last name @validation",
         "status": "passed",
-        "duration": 695,
+        "duration": 636,
         "suite": "Checkout Flow",
         "filePath": "tests/ui/checkout.spec.js",
         "retries": 0,
@@ -686,7 +686,7 @@
       {
         "name": "chromium › ui/checkout.spec.js › Checkout Flow › checkout requires postal code @validation",
         "status": "passed",
-        "duration": 704,
+        "duration": 662,
         "suite": "Checkout Flow",
         "filePath": "tests/ui/checkout.spec.js",
         "retries": 0,
@@ -698,9 +698,9 @@
         "browser": "chromium"
       },
       {
-        "name": "chromium › ui/checkout.spec.js › Checkout Flow › checkout with all 6 items shows correct count @regression",
+        "name": "chromium › ui/checkout.spec.js › Checkout Flow › cancel checkout returns to inventory @regression",
         "status": "passed",
-        "duration": 776,
+        "duration": 568,
         "suite": "Checkout Flow",
         "filePath": "tests/ui/checkout.spec.js",
         "retries": 0,
@@ -712,9 +712,9 @@
         "browser": "chromium"
       },
       {
-        "name": "chromium › ui/checkout.spec.js › Checkout Flow › cancel checkout returns to inventory @regression",
+        "name": "chromium › ui/checkout.spec.js › Checkout Flow › checkout with all 6 items shows correct count @regression",
         "status": "passed",
-        "duration": 700,
+        "duration": 829,
         "suite": "Checkout Flow",
         "filePath": "tests/ui/checkout.spec.js",
         "retries": 0,
@@ -728,7 +728,7 @@
       {
         "name": "chromium › ui/checkout.spec.js › Product Detail › clicking product name opens detail page @smoke",
         "status": "passed",
-        "duration": 630,
+        "duration": 593,
         "suite": "Product Detail",
         "filePath": "tests/ui/checkout.spec.js",
         "retries": 0,
@@ -742,7 +742,7 @@
       {
         "name": "chromium › ui/checkout.spec.js › Product Detail › back button on detail page returns to inventory @smoke",
         "status": "passed",
-        "duration": 625,
+        "duration": 612,
         "suite": "Product Detail",
         "filePath": "tests/ui/checkout.spec.js",
         "retries": 0,
@@ -756,7 +756,7 @@
       {
         "name": "chromium › ui/checkout.spec.js › Product Detail › add to cart from detail page updates badge @regression",
         "status": "passed",
-        "duration": 635,
+        "duration": 599,
         "suite": "Product Detail",
         "filePath": "tests/ui/checkout.spec.js",
         "retries": 0,
@@ -770,7 +770,7 @@
       {
         "name": "chromium › ui/saucedemo.spec.js › Shopping Cart › standard user can login and add item to cart @smoke @critical @SCRUM-1",
         "status": "passed",
-        "duration": 643,
+        "duration": 536,
         "suite": "Shopping Cart",
         "filePath": "tests/ui/saucedemo.spec.js",
         "retries": 0,
@@ -786,7 +786,7 @@
       {
         "name": "chromium › ui/saucedemo.spec.js › Shopping Cart › user can remove item from cart @smoke",
         "status": "passed",
-        "duration": 475,
+        "duration": 435,
         "suite": "Shopping Cart",
         "filePath": "tests/ui/saucedemo.spec.js",
         "retries": 0,
@@ -800,7 +800,7 @@
       {
         "name": "chromium › ui/saucedemo.spec.js › Shopping Cart › user can sort products by price @regression",
         "status": "passed",
-        "duration": 438,
+        "duration": 396,
         "suite": "Shopping Cart",
         "filePath": "tests/ui/saucedemo.spec.js",
         "retries": 0,
@@ -814,7 +814,7 @@
       {
         "name": "chromium › ui/saucedemo.spec.js › Authentication › locked out user sees expected error @smoke @auth",
         "status": "passed",
-        "duration": 356,
+        "duration": 278,
         "suite": "Authentication",
         "filePath": "tests/ui/saucedemo.spec.js",
         "retries": 0,
@@ -829,7 +829,7 @@
       {
         "name": "chromium › ui/dedup-demo.spec.js › Dedup Demo › broken selector always fails — dedup demo @regression",
         "status": "passed",
-        "duration": 3386,
+        "duration": 3360,
         "message": "Error: expect(locator).toBeVisible() failed\n\nLocator: locator('#this-element-does-not-exist')\nExpected: visible\nTimeout: 3000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" with timeout 3000ms\n  - waiting for locator('#this-element-does-not-exist')\n",
         "trace": "Error: expect(locator).toBeVisible() failed\n\nLocator: locator('#this-element-does-not-exist')\nExpected: visible\nTimeout: 3000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" with timeout 3000ms\n  - waiting for locator('#this-element-does-not-exist')\n\n    at /home/runner/work/playwright-spec-doc-reporter/playwright-spec-doc-reporter/examples/js-es6-demo/tests/ui/dedup-demo.spec.js:25:64",
         "suite": "Dedup Demo",
@@ -845,7 +845,7 @@
       {
         "name": "chromium › ui/saucedemo.spec.js › Healer Simulation › cart icon navigates to cart page (auto-healed) @smoke @critical",
         "status": "passed",
-        "duration": 424,
+        "duration": 384,
         "suite": "Healer Simulation",
         "filePath": "tests/ui/saucedemo.spec.js",
         "retries": 0,
@@ -860,7 +860,7 @@
       {
         "name": "chromium › ui/saucedemo.spec.js › Healer Simulation › checkout button is visible on cart page (skipped-app-broken) @regression",
         "status": "skipped",
-        "duration": 125,
+        "duration": 133,
         "suite": "Healer Simulation",
         "filePath": "tests/ui/saucedemo.spec.js",
         "retries": 0,
@@ -874,7 +874,7 @@
       {
         "name": "chromium › ui/saucedemo.spec.js › AI Failure Analysis › intentional failure for AI analysis demo @regression",
         "status": "passed",
-        "duration": 5604,
+        "duration": 5546,
         "message": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('heading', { name: 'Non Existing Header' })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" with timeout 5000ms\n  - waiting for getByRole('heading', { name: 'Non Existing Header' })\n",
         "trace": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('heading', { name: 'Non Existing Header' })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" with timeout 5000ms\n  - waiting for getByRole('heading', { name: 'Non Existing Header' })\n\n    at /home/runner/work/playwright-spec-doc-reporter/playwright-spec-doc-reporter/examples/js-es6-demo/tests/ui/saucedemo.spec.js:116:78",
         "suite": "AI Failure Analysis",
