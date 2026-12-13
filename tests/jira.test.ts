@@ -200,6 +200,37 @@ describe("postJiraTestResults", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it.each([
+    { envUrl: "not a URL", baseUrl: undefined },
+    { envUrl: "ftp://env.atlassian.net", baseUrl: "" },
+    { envUrl: "https://jira-user@env.atlassian.net", baseUrl: undefined },
+    { envUrl: "https://:jira-password@env.atlassian.net", baseUrl: undefined },
+  ])("rejects without posting when JIRA_BASE_URL is $envUrl", async ({ envUrl, baseUrl }) => {
+    vi.stubEnv("JIRA_BASE_URL", envUrl);
+    await expect(postJiraTestResults([baseTest()], { jira: baseJiraConfig({ baseUrl }) }))
+      .rejects.toThrow("Set jira.baseUrl or JIRA_BASE_URL to post Jira comments.");
+
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("logs only the Jira base URL origin after posting a comment", async () => {
+    vi.stubEnv("JIRA_BASE_URL", "http://jira.example.com:8080/jira");
+    const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
+    try {
+      await postJiraTestResults([baseTest()], { jira: baseJiraConfig({ baseUrl: undefined }) });
+
+      expect(fetchMock).toHaveBeenCalledWith(
+        "http://jira.example.com:8080/jira/rest/api/3/issue/SCRUM-1/comment",
+        expect.objectContaining({ method: "POST" })
+      );
+      expect(logSpy).toHaveBeenCalledWith(
+        "[glossy-reporter] Jira comment posted for SCRUM-1 on http://jira.example.com:8080 (1 test(s))"
+      );
+    } finally {
+      logSpy.mockRestore();
+    }
+  });
+
   it("uses Basic auth header with base64 email:token", async () => {
     await postJiraTestResults(
       [baseTest()],

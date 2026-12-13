@@ -91,9 +91,23 @@ function shouldComment(status: string, cfg: JiraConfig): boolean {
   return false;
 }
 
+function parseJiraUrl(value: string): URL | undefined {
+  try {
+    return new URL(value);
+  } catch {
+    return undefined;
+  }
+}
+
 export function resolveJiraBaseUrl(baseUrl?: string): string | undefined {
   const envBaseUrl = process.env.JIRA_BASE_URL;
-  return envBaseUrl ? baseUrl || envBaseUrl : baseUrl;
+  if (baseUrl || !envBaseUrl) return baseUrl;
+
+  const url = parseJiraUrl(envBaseUrl);
+  if (!url || (url.protocol !== "http:" && url.protocol !== "https:") || url.username || url.password) {
+    return undefined;
+  }
+  return envBaseUrl;
 }
 
 /**
@@ -151,6 +165,7 @@ export async function postJiraTestResults(
 
   if (issueMap.size === 0) return;
 
+  const origin = parseJiraUrl(baseUrl)?.origin;
   const results = await Promise.allSettled(
     [...issueMap.entries()].map(async ([issueKey, issueTests]) => {
       // Upload screenshots for each test and build a testId → attachments map
@@ -184,7 +199,7 @@ export async function postJiraTestResults(
 
       const adf = buildJiraCommentAdf(issueKey, issueTests, runMeta, includeApiTraffic, screenshotsByTestId);
       await client.addComment(issueKey, adf);
-      console.log(`[glossy-reporter] Jira comment posted → ${baseUrl}/browse/${issueKey} (${issueTests.length} test(s))`);
+      console.log(`[glossy-reporter] Jira comment posted for ${issueKey}${origin ? ` on ${origin}` : ""} (${issueTests.length} test(s))`);
     })
   );
 

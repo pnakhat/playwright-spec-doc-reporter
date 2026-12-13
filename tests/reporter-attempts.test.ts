@@ -130,6 +130,12 @@ describe("reporter: Jira auto-bug creation", () => {
       envUrl: undefined,
       expectedRequests: [],
     },
+    {
+      scenario: "skips creation when the environment URL contains credentials",
+      baseUrl: undefined,
+      envUrl: "https://jira-user:jira-password@env.atlassian.net",
+      expectedRequests: [],
+    },
   ])("$scenario", async ({ baseUrl, envUrl, expectedRequests }) => {
     vi.stubEnv("JIRA_BASE_URL", envUrl);
     const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ key: "QA-1" }) });
