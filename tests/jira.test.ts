@@ -171,13 +171,33 @@ describe("postJiraTestResults", () => {
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
-  it("posts to the correct Jira comment endpoint", async () => {
+  it("prefers jira.baseUrl over JIRA_BASE_URL", async () => {
+    vi.stubEnv("JIRA_BASE_URL", "https://env.atlassian.net");
     await postJiraTestResults(
       [baseTest({ tags: ["@SCRUM-42"] })],
       { jira: baseJiraConfig({ baseUrl: "https://myorg.atlassian.net" }) }
     );
     const [url] = fetchMock.mock.calls[0] as [string, unknown];
     expect(url).toBe("https://myorg.atlassian.net/rest/api/3/issue/SCRUM-42/comment");
+  });
+
+  it.each([undefined, ""])("falls back to JIRA_BASE_URL when jira.baseUrl is %j", async (baseUrl) => {
+    vi.stubEnv("JIRA_BASE_URL", "https://env.atlassian.net/");
+    await postJiraTestResults([baseTest()], { jira: baseJiraConfig({ baseUrl }) });
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      "https://env.atlassian.net/rest/api/3/issue/SCRUM-1/comment",
+      expect.objectContaining({ method: "POST" })
+    );
+  });
+
+  it("rejects without posting when neither Jira base URL is set", async () => {
+    vi.stubEnv("JIRA_BASE_URL", undefined);
+    await expect(postJiraTestResults([baseTest()], {
+      jira: baseJiraConfig({ baseUrl: undefined }),
+    })).rejects.toThrow(TypeError);
+
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it("uses Basic auth header with base64 email:token", async () => {

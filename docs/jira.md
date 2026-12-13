@@ -97,7 +97,7 @@ jira: {
 |---|---|
 | `JIRA_EMAIL` | Jira account email (Basic auth) |
 | `JIRA_API_TOKEN` | Jira API token |
-| `JIRA_BASE_URL` | Optional — overrides `baseUrl` in config |
+| `JIRA_BASE_URL` | Jira instance URL used when `baseUrl` is omitted or empty |
 
 
 ## Jira Auto-Bug Creation

@@ -20,7 +20,7 @@ import { writePrComment, writeGithubSummary } from "../prComment/generator.js";
 import { buildCtrfReport } from "../ctrf.js";
 import { buildJUnitXml } from "../junit.js";
 import { createRedactor, type Redactor } from "../redact.js";
-import { postJiraTestResults, createJiraBugs } from "../jira/index.js";
+import { postJiraTestResults, createJiraBugs, resolveJiraBaseUrl } from "../jira/index.js";
 import { generateAutofixPR } from "../autofix/prGenerator.js";
 import { parseManualResults } from "../manual/parser.js";
 import type { AIAnalysisResult, ApiEntry, AttachmentInfo, GlossyReporterConfig, NormalizedTestResult, TestStepInfo } from "../types/index.js";
@@ -572,7 +572,7 @@ export class GlossyPlaywrightReporter implements Reporter {
     if (bugCfg?.enabled) {
       const email = this.config.jira?.email ?? process.env.JIRA_EMAIL ?? "";
       const apiToken = this.config.jira?.apiToken ?? process.env.JIRA_API_TOKEN ?? "";
-      const baseUrl = this.config.jira?.baseUrl ?? "";
+      const baseUrl = resolveJiraBaseUrl(this.config.jira?.baseUrl);
       if (email && apiToken && baseUrl) {
         const outputDirAbs = path.resolve(process.cwd(), this.config.outputDir ?? defaultConfig.outputDir);
         await createJiraBugs({

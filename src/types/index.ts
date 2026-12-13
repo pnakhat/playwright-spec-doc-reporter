@@ -363,8 +363,8 @@ export interface PrCommentConfig {
 export interface JiraConfig {
   /** Enable Jira comment posting. */
   enabled: boolean;
-  /** Jira base URL, e.g. https://yourorg.atlassian.net */
-  baseUrl: string;
+  /** Jira base URL, e.g. https://yourorg.atlassian.net. Falls back to JIRA_BASE_URL. */
+  baseUrl?: string;
   /**
    * Jira account email for Basic auth.
    * Falls back to JIRA_EMAIL env var.
