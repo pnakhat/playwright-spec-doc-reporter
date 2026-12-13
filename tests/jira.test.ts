@@ -175,10 +175,10 @@ describe("postJiraTestResults", () => {
     vi.stubEnv("JIRA_BASE_URL", "https://env.atlassian.net");
     await postJiraTestResults(
       [baseTest({ tags: ["@SCRUM-42"] })],
-      { jira: baseJiraConfig({ baseUrl: "https://myorg.atlassian.net" }) }
+      { jira: baseJiraConfig({ baseUrl: "http://myorg.atlassian.net" }) }
     );
     const [url] = fetchMock.mock.calls[0] as [string, unknown];
-    expect(url).toBe("https://myorg.atlassian.net/rest/api/3/issue/SCRUM-42/comment");
+    expect(url).toBe("http://myorg.atlassian.net/rest/api/3/issue/SCRUM-42/comment");
   });
 
   it.each([undefined, ""])("falls back to JIRA_BASE_URL when jira.baseUrl is %j", async (baseUrl) => {
@@ -203,6 +203,7 @@ describe("postJiraTestResults", () => {
   it.each([
     { envUrl: "not a URL", baseUrl: undefined },
     { envUrl: "ftp://env.atlassian.net", baseUrl: "" },
+    { envUrl: "http://jira.example.com:8080/jira", baseUrl: undefined },
     { envUrl: "https://jira-user@env.atlassian.net", baseUrl: undefined },
     { envUrl: "https://:jira-password@env.atlassian.net", baseUrl: undefined },
   ])("rejects without posting when JIRA_BASE_URL is $envUrl", async ({ envUrl, baseUrl }) => {
@@ -213,18 +214,29 @@ describe("postJiraTestResults", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it("logs only the Jira base URL origin after posting a comment", async () => {
-    vi.stubEnv("JIRA_BASE_URL", "http://jira.example.com:8080/jira");
+  it.each(["localhost", "127.0.0.1", "[::1]"])("allows HTTP Jira fallback on %s", async (hostname) => {
+    const envUrl = `http://${hostname}:8080/jira`;
+    vi.stubEnv("JIRA_BASE_URL", envUrl);
+    await postJiraTestResults([baseTest()], { jira: baseJiraConfig({ baseUrl: undefined }) });
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      `${envUrl}/rest/api/3/issue/SCRUM-1/comment`,
+      expect.objectContaining({ method: "POST" })
+    );
+  });
+
+  it("strips query and fragment from the Jira environment URL before sending and logging", async () => {
+    vi.stubEnv("JIRA_BASE_URL", "HTTPS://JIRA.EXAMPLE.COM:8443/jira/?token=query-value#fragment-value");
     const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
     try {
       await postJiraTestResults([baseTest()], { jira: baseJiraConfig({ baseUrl: undefined }) });
 
       expect(fetchMock).toHaveBeenCalledWith(
-        "http://jira.example.com:8080/jira/rest/api/3/issue/SCRUM-1/comment",
+        "https://jira.example.com:8443/jira/rest/api/3/issue/SCRUM-1/comment",
         expect.objectContaining({ method: "POST" })
       );
       expect(logSpy).toHaveBeenCalledWith(
-        "[glossy-reporter] Jira comment posted for SCRUM-1 on http://jira.example.com:8080 (1 test(s))"
+        "[glossy-reporter] Jira comment posted for SCRUM-1 on https://jira.example.com:8443 (1 test(s))"
       );
     } finally {
       logSpy.mockRestore();

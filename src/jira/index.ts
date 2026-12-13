@@ -104,10 +104,14 @@ export function resolveJiraBaseUrl(baseUrl?: string): string | undefined {
   if (baseUrl || !envBaseUrl) return baseUrl;
 
   const url = parseJiraUrl(envBaseUrl);
-  if (!url || (url.protocol !== "http:" && url.protocol !== "https:") || url.username || url.password) {
-    return undefined;
-  }
-  return envBaseUrl;
+  if (!url || url.username || url.password) return undefined;
+
+  const isLocalHttp = url.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname);
+  if (url.protocol !== "https:" && !isLocalHttp) return undefined;
+
+  url.search = "";
+  url.hash = "";
+  return url.href;
 }
 
 /**
