@@ -35,6 +35,33 @@ import { writeJson, writeText } from "../utils/fs.js";
 import { extractCucumberMeta, parseGherkinStepTitle, gherkinStepCategory } from "../cucumber/cucumberDetector.js";
 import { enrichBddTest } from "../cucumber/bddEnricher.js";
 import { parseCucumberJsonReports } from "../cucumber/adapter.js";
+import { preservePreviousRun, runBehaviourDiff } from "../behaviourDiff/index.js";
+import type { BehaviourDiffResult } from "../behaviourDiff/types.js";
+
+// --project is not listed: scenarios of projects that did not run are recognised by their project.
+const FILTER_FLAGS = ["-g", "--grep", "-gv", "--grep-invert", "--last-failed", "--only-changed"];
+
+/**
+ * A run narrowed to some tests (grep, last-failed, file:line…): tests that did not run
+ * were not removed. Playwright does not pass CLI filters to reporters, so read them from argv.
+ */
+export function isFilteredRun(config: FullConfig | undefined, argv: string[] = process.argv): boolean {
+  const greps = ([] as RegExp[]).concat(config?.grep ?? []);
+  if (greps.some(g => g instanceof RegExp && g.source !== ".*" && g.source !== "(?:)")) return true;
+  if (config?.grepInvert != null && ([] as RegExp[]).concat(config.grepInvert).length > 0) return true;
+  return argv.slice(2).some(arg =>
+    FILTER_FLAGS.some(f => arg === f || arg.startsWith(f + "="))
+    || /\.(spec|test)\.[cm]?[jt]sx?:\d+/.test(arg));
+}
+
+function gitBranch(): string | undefined {
+  return process.env.GITHUB_HEAD_REF || process.env.GITHUB_REF_NAME || process.env.GIT_BRANCH
+    || process.env.CI_COMMIT_BRANCH || process.env.BRANCH_NAME || undefined;
+}
+
+function gitCommit(): string | undefined {
+  return (process.env.GITHUB_SHA ?? process.env.GIT_COMMIT ?? process.env.CI_COMMIT_SHA)?.slice(0, 8) ?? undefined;
+}
 
 function projectName(test: TestCase): string | undefined {
   return test.parent.project()?.name || undefined;
@@ -279,6 +306,10 @@ export class GlossyPlaywrightReporter implements Reporter {
     this.rootSuiteTitle = suite.title;
     this.runStartedAt = new Date().toISOString();
     this.maxWorkers = config.workers;
+    // Behaviour Diff can compare with the previous run: keep its snapshot and screenshots before they are cleared.
+    if (this.config.behaviourDiff?.enabled) {
+      preservePreviousRun(path.resolve(process.cwd(), this.config.outputDir ?? defaultConfig.outputDir));
+    }
     // Attachments are copied into <outputDir>/spec-doc-data during the run; drop the previous run's copies.
     fs.rmSync(path.resolve(process.cwd(), this.config.outputDir ?? defaultConfig.outputDir, ARTIFACTS_DIR), { recursive: true, force: true });
     // In PW ≥1.52 rootDir = resolved testDir; derive project root from config file
@@ -442,7 +473,7 @@ export class GlossyPlaywrightReporter implements Reporter {
     this.tests.set(normalized.id, normalized);
   }
 
-  async onEnd(_result: FullResult): Promise<void> {
+  async onEnd(result: FullResult): Promise<{ status?: FullResult["status"] } | void> {
     this.runFinishedAt = new Date().toISOString();
 
     const uniqueById = new Map<string, NormalizedTestResult>();
@@ -540,6 +571,33 @@ export class GlossyPlaywrightReporter implements Reporter {
       }
     }
 
+    // Behaviour Diff: compare this run's living documentation with the baseline.
+    let behaviourDiff: BehaviourDiffResult | undefined;
+    if (this.config.behaviourDiff?.enabled) {
+      try {
+        behaviourDiff = runBehaviourDiff({
+          tests: finalizedTests,
+          config: this.config.behaviourDiff,
+          projectRoot: this.projectRoot,
+          outputDirAbs: path.resolve(process.cwd(), outputDir),
+          reportTitle: this.config.reportTitle,
+          branch: gitBranch(),
+          commit: gitCommit(),
+          filteredRun: isFilteredRun(this.globalConfig),
+        }).diff;
+        const s = behaviourDiff.summary;
+        if (behaviourDiff.baseline.kind === "none") {
+          console.log("[spec-doc-reporter] Behaviour Diff: no baseline yet; this run is now the baseline.");
+        } else {
+          console.log(`[spec-doc-reporter] Behaviour Diff vs ${behaviourDiff.baseline.source}: ${s.changedScenarios} changed scenario(s)` +
+            (s.changedScenarios ? ` (${s.broken} broken, ${s.removed} removed, ${s.added} new, ${s.behaviourChanges} behaviour edit(s), ${s.visualChanges} visual)` : "") +
+            (behaviourDiff.approved ? " — approved." : "."));
+        }
+      } catch (err) {
+        console.warn("[spec-doc-reporter] Behaviour Diff failed — skipping.", err);
+      }
+    }
+
     const report = await generateReport(
       finalizedTests,
       analyses,
@@ -551,11 +609,12 @@ export class GlossyPlaywrightReporter implements Reporter {
         workers: this.maxWorkers,
       },
       traceabilityIndexData,
-      healingSummary
+      healingSummary,
+      { behaviourDiff }
     );
 
-    await writePrComment(finalizedTests, report.summary, analyses, this.config);
-    await writeGithubSummary(finalizedTests, report.summary, analyses, this.config);
+    await writePrComment(finalizedTests, report.summary, analyses, this.config, behaviourDiff);
+    await writeGithubSummary(finalizedTests, report.summary, analyses, this.config, behaviourDiff);
     if (this.config.ctrf !== false) {
       await writeJson(
         `${outputDir}/ctrf.json`,
@@ -598,6 +657,15 @@ export class GlossyPlaywrightReporter implements Reporter {
         autofixConfig,
         cwd: this.projectRoot,
       });
+    }
+
+    // Behaviour Diff gate: fail the run on unapproved changes of the configured kinds.
+    if (behaviourDiff?.gateFailed && result.status === "passed") {
+      console.error(
+        `[spec-doc-reporter] Behaviour Diff: unapproved ${behaviourDiff.failOn.join("/")} change(s). ` +
+        `Review the Changes tab, then approve with: npx playwright-spec-doc-reporter approve --by "Your Name" --hash ${behaviourDiff.diffHash}`
+      );
+      return { status: "failed" };
     }
   }
 

@@ -19,6 +19,7 @@ import type {
   TraceabilityIndexData,
 } from "../types/index.js";
 import type { AgenticInsightsData } from "../types/agenticInsights.js";
+import type { BehaviourDiffResult } from "../behaviourDiff/types.js";
 import { healingPayloadsToMarkdown } from "../healing/payload.js";
 import { computeFlakinessScores } from "../utils/flakiness.js";
 import { buildTestSnapshots } from "../utils/rootCauseTrends.js";
@@ -131,7 +132,8 @@ export async function generateReport(
   config: GlossyReporterConfig,
   runMeta?: { startedAt?: string; finishedAt?: string; workers?: number },
   traceabilityIndex?: TraceabilityIndexData,
-  healingSummary?: HealingSummaryData
+  healingSummary?: HealingSummaryData,
+  extras?: { behaviourDiff?: BehaviourDiffResult }
 ): Promise<ReportData> {
   const outputDir = config.outputDir ?? defaultConfig.outputDir;
   await ensureDir(outputDir);
@@ -241,6 +243,7 @@ export async function generateReport(
     traceabilityIndex,
     healingSummary,
     agenticInsights,
+    behaviourDiff: extras?.behaviourDiff,
   };
 
   // Update and save history

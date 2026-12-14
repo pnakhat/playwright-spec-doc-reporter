@@ -52,6 +52,7 @@ npx playwright-spec-doc-reporter mcp --stdio --output spec-doc-report
 | `get_root_cause_trends` | Category-mix-over-time summary (locator_drift vs app_bug etc.), pre-aggregated |
 | `get_traceability` | Spec-to-test mapping and coverage stats |
 | `trigger_rerun` | Re-run the suite (optional `--grep`/`--project`), capture output |
+| `get_behaviour_diff` | What changed in product behaviour compared with the baseline (new, removed, renamed, broken scenarios, behaviour edits, visual changes), with the change-set hash and approval. Filter by `severity`, `kind`, `feature`, `limit`. Needs `behaviourDiff.enabled` |
 | `analyze_run` | **Agentic run analysis** — step-overlap groups, API-convertibility scores, timing/API correlations, prioritised refactoring recommendations |
 
 ## `analyze_run` — Agentic Run Analysis

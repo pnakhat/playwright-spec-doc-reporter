@@ -1,12 +1,22 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { LogLevel } from "./types.js";
+import {
+  BEHAVIOUR_DIFF_HELP,
+  runApproveCommand,
+  runBaselineCommand,
+  runDiffCommand,
+  type CliResult,
+} from "../behaviourDiff/cli.js";
 
 const HELP = `playwright-spec-doc-reporter
 
 Usage:
   playwright-spec-doc-reporter init
   playwright-spec-doc-reporter mcp [options]
+  playwright-spec-doc-reporter diff <baseline> [report] [options]
+  playwright-spec-doc-reporter baseline save [options]
+  playwright-spec-doc-reporter approve --by <name> [options]
 
 init: add the reporter to playwright.config.(ts|js|mjs|cjs) in the current directory.
 
@@ -25,7 +35,10 @@ Options:
 Examples:
   playwright-spec-doc-reporter mcp --stdio
   playwright-spec-doc-reporter mcp --port 7337 --token "$MCP_TOKEN"
-`;
+  playwright-spec-doc-reporter diff baseline-report --fail-on removed,broken
+  playwright-spec-doc-reporter approve --by "Jane Smith" --note "New MFA step is expected"
+
+${BEHAVIOUR_DIFF_HELP}`;
 
 interface ParsedFlags {
   stdio: boolean;
@@ -205,6 +218,18 @@ export async function runCli(argv: string[]): Promise<void> {
 
   if (command === "mcp") {
     await runMcpCommand(rest);
+    return;
+  }
+
+  const behaviourCommands: Record<string, (argv: string[]) => CliResult> = {
+    diff: runDiffCommand,
+    baseline: runBaselineCommand,
+    approve: runApproveCommand,
+  };
+  if (behaviourCommands[command]) {
+    const { message, exitCode } = behaviourCommands[command](rest);
+    console.log(message);
+    if (exitCode !== 0) process.exit(exitCode);
     return;
   }
 

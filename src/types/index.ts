@@ -198,6 +198,8 @@ export interface ReportData {
    * Present when `agenticAnalysis.enabled: true` is set in the reporter config.
    */
   agenticInsights?: import("./agenticInsights.js").AgenticInsightsData;
+  /** Behaviour Diff against a baseline run. Present when `behaviourDiff.enabled: true`. */
+  behaviourDiff?: import("../behaviourDiff/types.js").BehaviourDiffResult;
 }
 
 export interface AIAnalysisInput {
@@ -583,6 +585,16 @@ export interface GlossyReporterConfig {
      */
     minConversionScore?: number;
   };
+  /**
+   * Behaviour Diff: compare this run's living documentation with a baseline (the main branch,
+   * an approved baseline, or the previous run) and show what changed in what the product does.
+   *
+   * Example:
+   * ```ts
+   * behaviourDiff: { enabled: true, baseline: "baseline-report", failOn: ["removed", "broken"] }
+   * ```
+   */
+  behaviourDiff?: import("../behaviourDiff/types.js").BehaviourDiffConfig;
   providerFactory?: (config: AIProviderConfig) => AIProvider;
 }
 

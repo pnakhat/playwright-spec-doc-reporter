@@ -9,6 +9,8 @@ import type {
   PrCommentConfig,
   ReportSummary,
 } from "../types/index.js";
+import type { BehaviourDiffResult } from "../behaviourDiff/types.js";
+import { buildBehaviourDiffMarkdown } from "../behaviourDiff/markdown.js";
 
 export type { PrCommentConfig } from "../types/index.js";
 
@@ -77,7 +79,9 @@ export function buildPrCommentMarkdown(
   summary: ReportSummary,
   analyses: AIAnalysisResult[],
   prConfig: PrCommentConfig,
-  runMeta: PrCommentRunMeta = {}
+  runMeta: PrCommentRunMeta = {},
+  behaviourDiff?: BehaviourDiffResult,
+  behaviourDiffOptions: { maxScenarios?: number } = {}
 ): string {
   const artifactUrl = prConfig.artifactUrl ?? process.env.REPORT_ARTIFACT_URL;
   const maxFailures = prConfig.maxFailures ?? 10;
@@ -145,6 +149,9 @@ export function buildPrCommentMarkdown(
   const parts = [headerBlock, rows.join("\n")];
   if (failedSection) parts.push(failedSection);
   if (aiSection) parts.push(aiSection);
+  if (behaviourDiff) {
+    parts.push(buildBehaviourDiffMarkdown(behaviourDiff, { artifactUrl, maxScenarios: behaviourDiffOptions.maxScenarios }));
+  }
   if (footer) parts.push(footer);
 
   return parts.join("\n\n");
@@ -158,7 +165,8 @@ export async function writePrComment(
   tests: NormalizedTestResult[],
   summary: ReportSummary,
   analyses: AIAnalysisResult[],
-  config: GlossyReporterConfig
+  config: GlossyReporterConfig,
+  behaviourDiff?: BehaviourDiffResult
 ): Promise<void> {
   if (!config.prComment?.enabled) return;
 
@@ -171,7 +179,9 @@ export async function writePrComment(
     summary,
     analyses,
     config.prComment,
-    runMeta
+    runMeta,
+    behaviourDiff,
+    { maxScenarios: config.behaviourDiff?.maxInComment }
   );
   await writeText(outputPath, markdown);
 }
@@ -184,7 +194,8 @@ export async function writeGithubSummary(
   tests: NormalizedTestResult[],
   summary: ReportSummary,
   analyses: AIAnalysisResult[],
-  config: GlossyReporterConfig
+  config: GlossyReporterConfig,
+  behaviourDiff?: BehaviourDiffResult
 ): Promise<void> {
   const summaryFile = process.env.GITHUB_STEP_SUMMARY;
   if (!summaryFile || config.githubSummary === false) return;
@@ -193,7 +204,9 @@ export async function writeGithubSummary(
     summary,
     analyses,
     config.prComment ?? { enabled: true },
-    resolveRunMeta()
+    resolveRunMeta(),
+    behaviourDiff,
+    { maxScenarios: config.behaviourDiff?.maxInComment }
   );
   try {
     await fs.appendFile(summaryFile, markdown + "\n\n");

@@ -17,7 +17,7 @@
 Playwright's built-in HTML report is made for the engineer debugging a run. This one is also made for the people around them:
 
 - **Product owners and testers** read the Docs tab as a specification: every feature, scenario and behaviour, with what passed and what failed. Pick features, scenarios, tags or only passing tests from a searchable tree, then export a polished HTML guide (with step screenshots), Markdown or PDF.
-- **QA leads** get results in Jira/Xray, manual test results merged into the same report, and spec-to-test traceability.
+- **QA leads** get results in Jira/Xray, manual test results merged into the same report, spec-to-test traceability, and **Behaviour Diff**: what each pull request changed in what the product does, for a product owner to approve.
 - **Engineers** get AI root cause and a suggested fix for each failure, inline API request/response, flakiness history and locator-fix suggestions.
 
 It works with **no setup in your tests**: install it and you get the full report, and the Docs tab already reads as a specification (`test.describe` → feature, test → scenario, `test.step` → behaviour). Annotations add descriptions and wording for stakeholders.
@@ -30,6 +30,7 @@ You can keep both: add this reporter next to `html` in the `reporter` array.
 |---|:---:|:---:|
 | Screenshots, videos, traces, steps | ✅ | ✅ |
 | Living documentation view (feature → scenario → behaviour) | — | ✅ |
+| Behaviour Diff: what a PR changed in product behaviour, with before/after screenshots and approval | — | ✅ |
 | Export as HTML guide, Markdown or PDF for non-engineers | — | ✅ |
 | AI root cause and suggested fix per failure | — | ✅ |
 | Inline API request/response | — | ✅ |
@@ -61,6 +62,24 @@ export default defineConfig({
 ```
 
 Requires Node.js 18+ and `@playwright/test` 1.44+.
+
+## Behaviour Diff: review what a pull request changes in the product
+
+Turn on `behaviourDiff` and every run is compared with a baseline (your main branch, an approved baseline you commit, or the previous run). The **Changes** tab and the PR comment show, in plain English:
+
+- scenarios that are **new**, **removed** (with a warning that nothing tests that behaviour any more), **renamed**, newly **broken** or **fixed**
+- steps that were **added**, **removed** or **reworded**
+- screenshots that **look different**, before and after, with the changed area highlighted. No baseline images to maintain: it compares the screenshots your tests already take.
+
+A product owner approves the change set from the report or with `npx playwright-spec-doc-reporter approve --by "Name"`, and CI can fail until they do (`failOn: ["removed", "broken"]`).
+
+```ts
+["playwright-spec-doc-reporter", { behaviourDiff: { enabled: true } }]
+```
+
+![Behaviour Diff: before and after](https://raw.githubusercontent.com/pnakhat/playwright-spec-doc-reporter/main/docs/screenshots/behaviour-diff-visual.png)
+
+[Behaviour Diff guide](https://github.com/pnakhat/playwright-spec-doc-reporter/blob/main/docs/behaviour-diff.md) · [Live demo →](https://pnakhat.github.io/playwright-spec-doc-reporter/reports/latest/#/changes)
 
 ## Turn tests into documentation (optional)
 
@@ -121,6 +140,7 @@ The full option list is in the [configuration reference](https://github.com/pnak
 | `healing.json` | Playwright Healer changes found in `git diff` |
 | `pr-comment.md` | PR comment Markdown (when `prComment.enabled`) |
 | `traceability.json` | Spec-to-test map (when `specs/` exists) |
+| `behaviour-snapshot.json` / `behaviour-diff.json` | Behaviour snapshot of the run and the comparison with the baseline (when `behaviourDiff.enabled`) |
 | `glossy-bugs.json` | Jira bugs already raised, used for deduplication; keep it between runs |
 
 Locator-fix suggestions are written only where you set `healing.exportPath` (JSON) and `healing.exportMarkdownPath` (Markdown).
@@ -139,6 +159,7 @@ Locator-fix suggestions are written only where you set `healing.exportPath` (JSO
 | **Cucumber** | Enriches playwright-bdd tests; merges `@cucumber/cucumber` JSON reports | [Cucumber](https://github.com/pnakhat/playwright-spec-doc-reporter/blob/main/docs/cucumber.md) |
 | **Manual tests** | Merges manually executed results into the same report | [Manual tests](https://github.com/pnakhat/playwright-spec-doc-reporter/blob/main/docs/manual-tests.md) |
 | **Jira** | Posts results as issue comments; raises bugs for failures | [Jira](https://github.com/pnakhat/playwright-spec-doc-reporter/blob/main/docs/jira.md) |
+| **Behaviour Diff** | Compares the run with a baseline: new, removed, renamed, broken scenarios, reworded steps and changed screenshots; PO approval and an optional CI gate | [Behaviour Diff](https://github.com/pnakhat/playwright-spec-doc-reporter/blob/main/docs/behaviour-diff.md) |
 | **MCP server** | Exposes report data to AI agents such as Claude Code | [MCP](https://github.com/pnakhat/playwright-spec-doc-reporter/blob/main/docs/mcp.md) |
 
 ## CI in one step

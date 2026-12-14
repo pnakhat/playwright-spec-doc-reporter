@@ -31,6 +31,7 @@ export function getMarkup(): string {
   <button class="page-nav-btn" data-page="ai">&#129302; AI Insights</button>
   <button class="page-nav-btn" data-page="trends">&#128200; Trends</button>
   <button class="page-nav-btn" data-page="docs">&#128203; Docs</button>
+  <button class="page-nav-btn" id="navChanges" data-page="changes" style="display:none">&#128256; Changes <span class="nav-count"></span></button>
   <button class="page-nav-btn" id="navTraceability" data-page="traceability">&#128279; Traceability</button>
 </nav>
 
@@ -224,6 +225,11 @@ export function getMarkup(): string {
         </div>
       </section>
     </div>
+  </div>
+
+  <!-- Changes Page (Behaviour Diff) -->
+  <div class="page-panel" id="page-changes">
+    <div class="section bd-section" id="changes-section"></div>
   </div>
 
   <!-- Traceability Page -->
