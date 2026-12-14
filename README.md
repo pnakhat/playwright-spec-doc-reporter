@@ -6,6 +6,7 @@
 [![npm downloads](https://img.shields.io/npm/dm/playwright-spec-doc-reporter)](https://www.npmjs.com/package/playwright-spec-doc-reporter)
 [![CI](https://github.com/pnakhat/playwright-spec-doc-reporter/actions/workflows/ci.yml/badge.svg)](https://github.com/pnakhat/playwright-spec-doc-reporter/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/pnakhat/playwright-spec-doc-reporter/blob/main/LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/pnakhat/playwright-spec-doc-reporter?style=social)](https://github.com/pnakhat/playwright-spec-doc-reporter/stargazers)
 
 **[▶ Open the live report](https://pnakhat.github.io/playwright-spec-doc-reporter/reports/latest/)**, built by CI from the SauceDemo example on every push.
 
@@ -20,6 +21,23 @@ Playwright's built-in HTML report is made for the engineer debugging a run. This
 - **Engineers** get AI root cause and a suggested fix for each failure, inline API request/response, flakiness history and locator-fix suggestions.
 
 It works with **no setup in your tests**: install it and you get the full report, and the Docs tab already reads as a specification (`test.describe` → feature, test → scenario, `test.step` → behaviour). Annotations add descriptions and wording for stakeholders.
+
+### Compared with Playwright's built-in HTML reporter
+
+You can keep both: add this reporter next to `html` in the `reporter` array.
+
+| | Built-in `html` reporter | playwright-spec-doc-reporter |
+|---|:---:|:---:|
+| Screenshots, videos, traces, steps | ✅ | ✅ |
+| Living documentation view (feature → scenario → behaviour) | — | ✅ |
+| Export as HTML guide, Markdown or PDF for non-engineers | — | ✅ |
+| AI root cause and suggested fix per failure | — | ✅ |
+| Inline API request/response | — | ✅ |
+| Pass-rate trends and per-test flakiness score | — | ✅ |
+| Jira comments, bug creation and Xray JUnit | — | ✅ |
+| Cucumber / playwright-bdd enrichment, manual test merge | — | ✅ |
+| CTRF and JUnit output, PR comment, MCP server for AI agents | — | ✅ |
+| Self-contained static folder, no server or extra CLI needed | ✅ | ✅ |
 
 ## Quick start
 
@@ -144,6 +162,10 @@ For sharded runs, PR comments and keeping history between runs, see [CI integrat
 
 Runnable projects live in [`examples/`](https://github.com/pnakhat/playwright-spec-doc-reporter/tree/main/examples/). Good starting points: `basic-demo` (plain Playwright), `playwright-bdd-demo` (Gherkin) and `js-es6-demo` (UI and API tests; source of the live report).
 
+## Support the project
+
+If this reporter saves you time, a ⭐ on [GitHub](https://github.com/pnakhat/playwright-spec-doc-reporter) helps other Playwright users find it. Questions, ideas and show-and-tell are welcome in [Discussions](https://github.com/pnakhat/playwright-spec-doc-reporter/discussions); bugs go in [Issues](https://github.com/pnakhat/playwright-spec-doc-reporter/issues).
+
 ## License
 
-[MIT](https://github.com/pnakhat/playwright-spec-doc-reporter/blob/main/LICENSE). Built by [Pankaj Nakhat](https://www.pankajnakhat.com/).
+[MIT](https://github.com/pnakhat/playwright-spec-doc-reporter/blob/main/LICENSE). Built by [Pankaj Nakhat](https://pnakhat.com/).
