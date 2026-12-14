@@ -1,5 +1,5 @@
-## 🎭 Test Report — `feat/behaviour-diff` · Run #148
-commit `80993279`
+## 🎭 Test Report — `feat/behaviour-diff` · Run #149
+commit `a0639540`
 
 | | Result |
 |---|---|
@@ -7,7 +7,7 @@ commit `80993279`
 | ❌ Failed | 3 |
 | ⏭️ Skipped | 2 |
 | 📊 Total | 79 |
-| ⏱️ Duration | 24s |
+| ⏱️ Duration | 23s |
 
 ### ❌ Failed Tests
 - ❌ `Shopping Cart › Cart persists items after page refresh` — *Cart badge resets to 0 after hard refresh — session storage not persisted*
@@ -18,7 +18,7 @@ commit `80993279`
 
 ### 🔀 Behaviour changes
 
-Compared with `spec-doc-baseline` (main @ release-1.5): 💥 1 broken · 🗑️ 1 removed · 🆕 1 new · ✏️ 1 renamed · 🔀 2 behaviour edit(s) · 🖼️ 2 visual change(s) · ✅ 1 fixed
+Compared with `spec-doc-baseline` (main @ release-1.5): 💥 1 broken · 🗑️ 1 removed · 🆕 1 new · ✏️ 1 renamed · 🔀 2 behaviour edit(s) · 🖼️ 1 visual change(s) · ✅ 1 fixed
 
 ⏳ **Awaiting review**
 
@@ -31,10 +31,9 @@ Compared with `spec-doc-baseline` (main @ release-1.5): 💥 1 broken · 🗑️
 - **Product images load correctly on inventory page** — ✅ Fixed
 
 **Checkout Flow**
-- **complete checkout with one item @smoke @critical** `chromium` — 🔀 Behaviours changed · 🖼️ Looks different
+- **complete checkout with one item @smoke @critical** `chromium` — 🔀 Behaviours changed
   - ✏️ ~~User puts the first item to basket~~ → User adds the first item to cart
   - ➕ User fills in personal details
-  - 🖼️ scenario screenshot: 21% of the screen changed
 
 **Product Detail**
 - **back button on detail page returns to inventory @smoke** `chromium` — 🖼️ Looks different
@@ -42,6 +41,6 @@ Compared with `spec-doc-baseline` (main @ release-1.5): 💥 1 broken · 🗑️
 
 [Review the changes with screenshots →](https://pnakhat.github.io/playwright-spec-doc-reporter/reports/pr-54/#/changes)
 
-<sub>To approve, open the **Changes** tab of the report, or run `npx playwright-spec-doc-reporter approve --by "Your Name" --hash f8ca2c5160028a0d` and commit `spec-doc-approvals.json`.</sub>
+<sub>To approve, open the **Changes** tab of the report, or run `npx playwright-spec-doc-reporter approve --by "Your Name" --hash c17c1398fcc776cb` and commit `spec-doc-approvals.json`.</sub>
 
 [📊 Full Report →](https://pnakhat.github.io/playwright-spec-doc-reporter/reports/pr-54/)
