@@ -1,218 +1,218 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites name="Multi-Browser Stress Test Report" tests="79" failures="3" errors="0" skipped="2" time="17.677">
-  <testsuite name="tests/api/albums-api.spec.js" tests="13" failures="0" errors="0" skipped="0" time="0.469" timestamp="2026-12-12T11:44:52.965Z">
-    <testcase name=" › api › api/albums-api.spec.js › Albums API › GET /users/2/albums returns albums for user" classname="tests/api/albums-api.spec.js" time="0.071">
+<testsuites name="Multi-Browser Stress Test Report" tests="79" failures="3" errors="0" skipped="2" time="21.665">
+  <testsuite name="tests/api/albums-api.spec.js" tests="13" failures="0" errors="0" skipped="0" time="1.785" timestamp="2026-12-14T18:49:06.888Z">
+    <testcase name=" › api › api/albums-api.spec.js › Albums API › GET /users/1/albums returns albums for user" classname="tests/api/albums-api.spec.js" time="0.084">
       <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
     </testcase>
-    <testcase name=" › api › api/albums-api.spec.js › Albums API › GET /users/1/albums returns albums for user" classname="tests/api/albums-api.spec.js" time="0.069">
+    <testcase name=" › api › api/albums-api.spec.js › Albums API › GET /users/2/albums returns albums for user" classname="tests/api/albums-api.spec.js" time="0.175">
       <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
     </testcase>
-    <testcase name=" › api › api/albums-api.spec.js › Albums API › GET /users/3/albums returns albums for user" classname="tests/api/albums-api.spec.js" time="0.039">
+    <testcase name=" › api › api/albums-api.spec.js › Albums API › GET /users/3/albums returns albums for user" classname="tests/api/albums-api.spec.js" time="0.136">
       <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
     </testcase>
-    <testcase name=" › api › api/albums-api.spec.js › Albums API › GET /users/4/albums returns albums for user" classname="tests/api/albums-api.spec.js" time="0.034">
+    <testcase name=" › api › api/albums-api.spec.js › Albums API › GET /users/4/albums returns albums for user" classname="tests/api/albums-api.spec.js" time="0.131">
       <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
     </testcase>
-    <testcase name=" › api › api/albums-api.spec.js › Albums API › GET /users/5/albums returns albums for user" classname="tests/api/albums-api.spec.js" time="0.025">
+    <testcase name=" › api › api/albums-api.spec.js › Albums API › GET /users/5/albums returns albums for user" classname="tests/api/albums-api.spec.js" time="0.124">
       <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
     </testcase>
-    <testcase name=" › api › api/albums-api.spec.js › Albums API › GET /users/6/albums returns albums for user" classname="tests/api/albums-api.spec.js" time="0.027">
+    <testcase name=" › api › api/albums-api.spec.js › Albums API › GET /users/6/albums returns albums for user" classname="tests/api/albums-api.spec.js" time="0.124">
       <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
     </testcase>
-    <testcase name=" › api › api/albums-api.spec.js › Albums API › GET /users/7/albums returns albums for user" classname="tests/api/albums-api.spec.js" time="0.025">
+    <testcase name=" › api › api/albums-api.spec.js › Albums API › GET /users/7/albums returns albums for user" classname="tests/api/albums-api.spec.js" time="0.134">
       <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
     </testcase>
-    <testcase name=" › api › api/albums-api.spec.js › Albums API › GET /users/8/albums returns albums for user" classname="tests/api/albums-api.spec.js" time="0.029">
+    <testcase name=" › api › api/albums-api.spec.js › Albums API › GET /users/8/albums returns albums for user" classname="tests/api/albums-api.spec.js" time="0.133">
       <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
     </testcase>
-    <testcase name=" › api › api/albums-api.spec.js › Albums API › GET /users/9/albums returns albums for user" classname="tests/api/albums-api.spec.js" time="0.034">
+    <testcase name=" › api › api/albums-api.spec.js › Albums API › GET /users/9/albums returns albums for user" classname="tests/api/albums-api.spec.js" time="0.131">
       <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
     </testcase>
-    <testcase name=" › api › api/albums-api.spec.js › Albums API › GET /users/10/albums returns albums for user" classname="tests/api/albums-api.spec.js" time="0.027">
+    <testcase name=" › api › api/albums-api.spec.js › Albums API › GET /albums returns 100 albums" classname="tests/api/albums-api.spec.js" time="0.038">
       <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
     </testcase>
-    <testcase name=" › api › api/albums-api.spec.js › Albums API › GET /albums returns 100 albums" classname="tests/api/albums-api.spec.js" time="0.025">
+    <testcase name=" › api › api/albums-api.spec.js › Albums API › GET /users/10/albums returns albums for user" classname="tests/api/albums-api.spec.js" time="0.126">
       <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
     </testcase>
-    <testcase name=" › api › api/albums-api.spec.js › Albums API › GET /albums/1/photos returns photos for album" classname="tests/api/albums-api.spec.js" time="0.029">
+    <testcase name=" › api › api/albums-api.spec.js › Albums API › GET /albums/1/photos returns photos for album" classname="tests/api/albums-api.spec.js" time="0.138">
       <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
     </testcase>
-    <testcase name=" › api › api/albums-api.spec.js › Albums API › POST /albums creates a new album" classname="tests/api/albums-api.spec.js" time="0.035">
-      <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
-    </testcase>
-  </testsuite>
-  <testsuite name="tests/api/comments-api.spec.js" tests="13" failures="0" errors="0" skipped="0" time="0.356" timestamp="2026-12-12T11:44:52.965Z">
-    <testcase name=" › api › api/comments-api.spec.js › Comments API › GET /posts/1/comments returns comments for post" classname="tests/api/comments-api.spec.js" time="0.027">
-      <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
-    </testcase>
-    <testcase name=" › api › api/comments-api.spec.js › Comments API › GET /posts/2/comments returns comments for post" classname="tests/api/comments-api.spec.js" time="0.029">
-      <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
-    </testcase>
-    <testcase name=" › api › api/comments-api.spec.js › Comments API › GET /posts/3/comments returns comments for post" classname="tests/api/comments-api.spec.js" time="0.029">
-      <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
-    </testcase>
-    <testcase name=" › api › api/comments-api.spec.js › Comments API › GET /posts/4/comments returns comments for post" classname="tests/api/comments-api.spec.js" time="0.027">
-      <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
-    </testcase>
-    <testcase name=" › api › api/comments-api.spec.js › Comments API › GET /posts/5/comments returns comments for post" classname="tests/api/comments-api.spec.js" time="0.027">
-      <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
-    </testcase>
-    <testcase name=" › api › api/comments-api.spec.js › Comments API › GET /posts/10/comments returns comments for post" classname="tests/api/comments-api.spec.js" time="0.026">
-      <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
-    </testcase>
-    <testcase name=" › api › api/comments-api.spec.js › Comments API › GET /posts/15/comments returns comments for post" classname="tests/api/comments-api.spec.js" time="0.026">
-      <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
-    </testcase>
-    <testcase name=" › api › api/comments-api.spec.js › Comments API › GET /posts/20/comments returns comments for post" classname="tests/api/comments-api.spec.js" time="0.024">
-      <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
-    </testcase>
-    <testcase name=" › api › api/comments-api.spec.js › Comments API › GET /posts/30/comments returns comments for post" classname="tests/api/comments-api.spec.js" time="0.024">
-      <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
-    </testcase>
-    <testcase name=" › api › api/comments-api.spec.js › Comments API › GET /posts/50/comments returns comments for post" classname="tests/api/comments-api.spec.js" time="0.032">
-      <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
-    </testcase>
-    <testcase name=" › api › api/comments-api.spec.js › Comments API › GET /comments returns 500 comments" classname="tests/api/comments-api.spec.js" time="0.027">
-      <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
-    </testcase>
-    <testcase name=" › api › api/comments-api.spec.js › Comments API › GET /comments?postId=1 filters by post" classname="tests/api/comments-api.spec.js" time="0.028">
-      <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
-    </testcase>
-    <testcase name=" › api › api/comments-api.spec.js › Comments API › Each comment has a valid email format" classname="tests/api/comments-api.spec.js" time="0.030">
+    <testcase name=" › api › api/albums-api.spec.js › Albums API › POST /albums creates a new album" classname="tests/api/albums-api.spec.js" time="0.311">
       <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
     </testcase>
   </testsuite>
-  <testsuite name="tests/api/posts-api.spec.js" tests="5" failures="0" errors="0" skipped="0" time="0.136" timestamp="2026-12-12T11:44:52.965Z">
-    <testcase name=" › api › api/posts-api.spec.js › Posts API › GET /posts returns a list of posts" classname="tests/api/posts-api.spec.js" time="0.026">
+  <testsuite name="tests/api/comments-api.spec.js" tests="13" failures="0" errors="0" skipped="0" time="0.992" timestamp="2026-12-14T18:49:06.888Z">
+    <testcase name=" › api › api/comments-api.spec.js › Comments API › GET /posts/1/comments returns comments for post" classname="tests/api/comments-api.spec.js" time="0.037">
       <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
     </testcase>
-    <testcase name=" › api › api/posts-api.spec.js › Posts API › GET /posts/:id returns a single post" classname="tests/api/posts-api.spec.js" time="0.022">
+    <testcase name=" › api › api/comments-api.spec.js › Comments API › GET /posts/2/comments returns comments for post" classname="tests/api/comments-api.spec.js" time="0.038">
       <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
     </testcase>
-    <testcase name=" › api › api/posts-api.spec.js › Posts API › POST /posts creates a new resource" classname="tests/api/posts-api.spec.js" time="0.032">
+    <testcase name=" › api › api/comments-api.spec.js › Comments API › GET /posts/3/comments returns comments for post" classname="tests/api/comments-api.spec.js" time="0.043">
       <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
     </testcase>
-    <testcase name=" › api › api/posts-api.spec.js › Posts API › PUT /posts/:id updates an existing resource" classname="tests/api/posts-api.spec.js" time="0.030">
+    <testcase name=" › api › api/comments-api.spec.js › Comments API › GET /posts/4/comments returns comments for post" classname="tests/api/comments-api.spec.js" time="0.040">
       <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
     </testcase>
-    <testcase name=" › api › api/posts-api.spec.js › Posts API › DELETE /posts/:id removes a resource" classname="tests/api/posts-api.spec.js" time="0.026">
+    <testcase name=" › api › api/comments-api.spec.js › Comments API › GET /posts/5/comments returns comments for post" classname="tests/api/comments-api.spec.js" time="0.039">
       <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
     </testcase>
-  </testsuite>
-  <testsuite name="tests/api/todos-api.spec.js" tests="14" failures="0" errors="0" skipped="0" time="0.367" timestamp="2026-12-12T11:44:52.965Z">
-    <testcase name=" › api › api/todos-api.spec.js › Todos API › GET /todos/1 returns correct todo" classname="tests/api/todos-api.spec.js" time="0.024">
+    <testcase name=" › api › api/comments-api.spec.js › Comments API › GET /posts/10/comments returns comments for post" classname="tests/api/comments-api.spec.js" time="0.043">
       <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
     </testcase>
-    <testcase name=" › api › api/todos-api.spec.js › Todos API › GET /todos/5 returns correct todo" classname="tests/api/todos-api.spec.js" time="0.025">
+    <testcase name=" › api › api/comments-api.spec.js › Comments API › GET /posts/15/comments returns comments for post" classname="tests/api/comments-api.spec.js" time="0.140">
       <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
     </testcase>
-    <testcase name=" › api › api/todos-api.spec.js › Todos API › GET /todos/10 returns correct todo" classname="tests/api/todos-api.spec.js" time="0.031">
+    <testcase name=" › api › api/comments-api.spec.js › Comments API › GET /posts/20/comments returns comments for post" classname="tests/api/comments-api.spec.js" time="0.136">
       <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
     </testcase>
-    <testcase name=" › api › api/todos-api.spec.js › Todos API › GET /todos/25 returns correct todo" classname="tests/api/todos-api.spec.js" time="0.021">
+    <testcase name=" › api › api/comments-api.spec.js › Comments API › GET /posts/30/comments returns comments for post" classname="tests/api/comments-api.spec.js" time="0.125">
       <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
     </testcase>
-    <testcase name=" › api › api/todos-api.spec.js › Todos API › GET /todos/50 returns correct todo" classname="tests/api/todos-api.spec.js" time="0.030">
+    <testcase name=" › api › api/comments-api.spec.js › Comments API › GET /posts/50/comments returns comments for post" classname="tests/api/comments-api.spec.js" time="0.145">
       <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
     </testcase>
-    <testcase name=" › api › api/todos-api.spec.js › Todos API › GET /todos/75 returns correct todo" classname="tests/api/todos-api.spec.js" time="0.024">
+    <testcase name=" › api › api/comments-api.spec.js › Comments API › GET /comments returns 500 comments" classname="tests/api/comments-api.spec.js" time="0.045">
       <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
     </testcase>
-    <testcase name=" › api › api/todos-api.spec.js › Todos API › GET /todos/100 returns correct todo" classname="tests/api/todos-api.spec.js" time="0.025">
+    <testcase name=" › api › api/comments-api.spec.js › Comments API › GET /comments?postId=1 filters by post" classname="tests/api/comments-api.spec.js" time="0.037">
       <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
     </testcase>
-    <testcase name=" › api › api/todos-api.spec.js › Todos API › GET /todos/150 returns correct todo" classname="tests/api/todos-api.spec.js" time="0.027">
-      <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
-    </testcase>
-    <testcase name=" › api › api/todos-api.spec.js › Todos API › GET /todos/180 returns correct todo" classname="tests/api/todos-api.spec.js" time="0.030">
-      <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
-    </testcase>
-    <testcase name=" › api › api/todos-api.spec.js › Todos API › GET /todos/200 returns correct todo" classname="tests/api/todos-api.spec.js" time="0.024">
-      <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
-    </testcase>
-    <testcase name=" › api › api/todos-api.spec.js › Todos API › GET /todos returns 200 todos" classname="tests/api/todos-api.spec.js" time="0.024">
-      <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
-    </testcase>
-    <testcase name=" › api › api/todos-api.spec.js › Todos API › GET /todos?completed=true returns only completed todos" classname="tests/api/todos-api.spec.js" time="0.024">
-      <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
-    </testcase>
-    <testcase name=" › api › api/todos-api.spec.js › Todos API › GET /todos?userId=1 returns todos for user 1" classname="tests/api/todos-api.spec.js" time="0.024">
-      <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
-    </testcase>
-    <testcase name=" › api › api/todos-api.spec.js › Todos API › POST /todos creates a new todo" classname="tests/api/todos-api.spec.js" time="0.034">
+    <testcase name=" › api › api/comments-api.spec.js › Comments API › Each comment has a valid email format" classname="tests/api/comments-api.spec.js" time="0.124">
       <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
     </testcase>
   </testsuite>
-  <testsuite name="tests/api/users-api.spec.js" tests="3" failures="0" errors="0" skipped="0" time="0.068" timestamp="2026-12-12T11:44:52.965Z">
-    <testcase name=" › api › api/users-api.spec.js › Users API › GET /users returns a list of users" classname="tests/api/users-api.spec.js" time="0.022">
+  <testsuite name="tests/api/posts-api.spec.js" tests="5" failures="0" errors="0" skipped="0" time="0.590" timestamp="2026-12-14T18:49:06.888Z">
+    <testcase name=" › api › api/posts-api.spec.js › Posts API › GET /posts returns a list of posts" classname="tests/api/posts-api.spec.js" time="0.041">
       <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
     </testcase>
-    <testcase name=" › api › api/users-api.spec.js › Users API › GET /users/:id returns a single user" classname="tests/api/users-api.spec.js" time="0.022">
+    <testcase name=" › api › api/posts-api.spec.js › Posts API › GET /posts/:id returns a single post" classname="tests/api/posts-api.spec.js" time="0.033">
       <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
     </testcase>
-    <testcase name=" › api › api/users-api.spec.js › Users API › GET /users/:id/posts returns user's posts" classname="tests/api/users-api.spec.js" time="0.024">
+    <testcase name=" › api › api/posts-api.spec.js › Posts API › POST /posts creates a new resource" classname="tests/api/posts-api.spec.js" time="0.120">
+      <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
+    </testcase>
+    <testcase name=" › api › api/posts-api.spec.js › Posts API › DELETE /posts/:id removes a resource" classname="tests/api/posts-api.spec.js" time="0.116">
+      <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
+    </testcase>
+    <testcase name=" › api › api/posts-api.spec.js › Posts API › PUT /posts/:id updates an existing resource" classname="tests/api/posts-api.spec.js" time="0.280">
       <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
     </testcase>
   </testsuite>
-  <testsuite name="tests/ui/checkout.spec.js" tests="9" failures="0" errors="0" skipped="0" time="5.511" timestamp="2026-12-12T11:44:52.965Z">
-    <testcase name=" › chromium › ui/checkout.spec.js › Checkout Flow › checkout requires first name @validation" classname="tests/ui/checkout.spec.js" time="0.751">
+  <testsuite name="tests/api/todos-api.spec.js" tests="14" failures="0" errors="0" skipped="0" time="1.365" timestamp="2026-12-14T18:49:06.888Z">
+    <testcase name=" › api › api/todos-api.spec.js › Todos API › GET /todos/1 returns correct todo" classname="tests/api/todos-api.spec.js" time="0.033">
+      <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
+    </testcase>
+    <testcase name=" › api › api/todos-api.spec.js › Todos API › GET /todos/5 returns correct todo" classname="tests/api/todos-api.spec.js" time="0.038">
+      <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
+    </testcase>
+    <testcase name=" › api › api/todos-api.spec.js › Todos API › GET /todos/10 returns correct todo" classname="tests/api/todos-api.spec.js" time="0.036">
+      <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
+    </testcase>
+    <testcase name=" › api › api/todos-api.spec.js › Todos API › GET /todos/25 returns correct todo" classname="tests/api/todos-api.spec.js" time="0.126">
+      <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
+    </testcase>
+    <testcase name=" › api › api/todos-api.spec.js › Todos API › GET /todos/50 returns correct todo" classname="tests/api/todos-api.spec.js" time="0.126">
+      <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
+    </testcase>
+    <testcase name=" › api › api/todos-api.spec.js › Todos API › GET /todos/75 returns correct todo" classname="tests/api/todos-api.spec.js" time="0.124">
+      <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
+    </testcase>
+    <testcase name=" › api › api/todos-api.spec.js › Todos API › GET /todos/100 returns correct todo" classname="tests/api/todos-api.spec.js" time="0.133">
+      <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
+    </testcase>
+    <testcase name=" › api › api/todos-api.spec.js › Todos API › GET /todos/150 returns correct todo" classname="tests/api/todos-api.spec.js" time="0.128">
+      <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
+    </testcase>
+    <testcase name=" › api › api/todos-api.spec.js › Todos API › GET /todos/180 returns correct todo" classname="tests/api/todos-api.spec.js" time="0.131">
+      <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
+    </testcase>
+    <testcase name=" › api › api/todos-api.spec.js › Todos API › GET /todos returns 200 todos" classname="tests/api/todos-api.spec.js" time="0.037">
+      <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
+    </testcase>
+    <testcase name=" › api › api/todos-api.spec.js › Todos API › GET /todos/200 returns correct todo" classname="tests/api/todos-api.spec.js" time="0.139">
+      <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
+    </testcase>
+    <testcase name=" › api › api/todos-api.spec.js › Todos API › GET /todos?userId=1 returns todos for user 1" classname="tests/api/todos-api.spec.js" time="0.039">
+      <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
+    </testcase>
+    <testcase name=" › api › api/todos-api.spec.js › Todos API › GET /todos?completed=true returns only completed todos" classname="tests/api/todos-api.spec.js" time="0.140">
+      <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
+    </testcase>
+    <testcase name=" › api › api/todos-api.spec.js › Todos API › POST /todos creates a new todo" classname="tests/api/todos-api.spec.js" time="0.135">
+      <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
+    </testcase>
+  </testsuite>
+  <testsuite name="tests/api/users-api.spec.js" tests="3" failures="0" errors="0" skipped="0" time="0.106" timestamp="2026-12-14T18:49:06.888Z">
+    <testcase name=" › api › api/users-api.spec.js › Users API › GET /users returns a list of users" classname="tests/api/users-api.spec.js" time="0.034">
+      <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
+    </testcase>
+    <testcase name=" › api › api/users-api.spec.js › Users API › GET /users/:id returns a single user" classname="tests/api/users-api.spec.js" time="0.033">
+      <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
+    </testcase>
+    <testcase name=" › api › api/users-api.spec.js › Users API › GET /users/:id/posts returns user's posts" classname="tests/api/users-api.spec.js" time="0.039">
+      <properties><property name="tags" value="@cucumber"/><property name="project" value="api"/></properties>
+    </testcase>
+  </testsuite>
+  <testsuite name="tests/ui/checkout.spec.js" tests="9" failures="0" errors="0" skipped="0" time="5.796" timestamp="2026-12-14T18:49:06.888Z">
+    <testcase name=" › chromium › ui/checkout.spec.js › Checkout Flow › checkout requires first name @validation" classname="tests/ui/checkout.spec.js" time="0.807">
       <properties><property name="tags" value="@validation,@cucumber"/><property name="project" value="chromium"/></properties>
     </testcase>
-    <testcase name=" › chromium › ui/checkout.spec.js › Checkout Flow › complete checkout with one item @smoke @critical" classname="tests/ui/checkout.spec.js" time="0.777">
+    <testcase name=" › chromium › ui/checkout.spec.js › Checkout Flow › complete checkout with one item @smoke @critical" classname="tests/ui/checkout.spec.js" time="0.837">
       <properties><property name="tags" value="@smoke,@critical,@cucumber"/><property name="project" value="chromium"/></properties>
     </testcase>
-    <testcase name=" › chromium › ui/checkout.spec.js › Checkout Flow › checkout requires last name @validation" classname="tests/ui/checkout.spec.js" time="0.623">
+    <testcase name=" › chromium › ui/checkout.spec.js › Checkout Flow › checkout requires last name @validation" classname="tests/ui/checkout.spec.js" time="0.638">
       <properties><property name="tags" value="@validation,@cucumber"/><property name="project" value="chromium"/></properties>
     </testcase>
-    <testcase name=" › chromium › ui/checkout.spec.js › Checkout Flow › checkout requires postal code @validation" classname="tests/ui/checkout.spec.js" time="0.615">
+    <testcase name=" › chromium › ui/checkout.spec.js › Checkout Flow › checkout requires postal code @validation" classname="tests/ui/checkout.spec.js" time="0.608">
       <properties><property name="tags" value="@validation,@cucumber"/><property name="project" value="chromium"/></properties>
     </testcase>
-    <testcase name=" › chromium › ui/checkout.spec.js › Checkout Flow › cancel checkout returns to inventory @regression" classname="tests/ui/checkout.spec.js" time="0.599">
+    <testcase name=" › chromium › ui/checkout.spec.js › Checkout Flow › cancel checkout returns to inventory @regression" classname="tests/ui/checkout.spec.js" time="0.614">
       <properties><property name="tags" value="@regression,@cucumber"/><property name="project" value="chromium"/></properties>
     </testcase>
-    <testcase name=" › chromium › ui/checkout.spec.js › Checkout Flow › checkout with all 6 items shows correct count @regression" classname="tests/ui/checkout.spec.js" time="0.674">
+    <testcase name=" › chromium › ui/checkout.spec.js › Checkout Flow › checkout with all 6 items shows correct count @regression" classname="tests/ui/checkout.spec.js" time="0.734">
       <properties><property name="tags" value="@regression,@cucumber"/><property name="project" value="chromium"/></properties>
     </testcase>
-    <testcase name=" › chromium › ui/checkout.spec.js › Product Detail › clicking product name opens detail page @smoke" classname="tests/ui/checkout.spec.js" time="0.505">
+    <testcase name=" › chromium › ui/checkout.spec.js › Product Detail › clicking product name opens detail page @smoke" classname="tests/ui/checkout.spec.js" time="0.501">
       <properties><property name="tags" value="@smoke,@cucumber"/><property name="project" value="chromium"/></properties>
     </testcase>
-    <testcase name=" › chromium › ui/checkout.spec.js › Product Detail › back button on detail page returns to inventory @smoke" classname="tests/ui/checkout.spec.js" time="0.512">
+    <testcase name=" › chromium › ui/checkout.spec.js › Product Detail › back button on detail page returns to inventory @smoke" classname="tests/ui/checkout.spec.js" time="0.526">
       <properties><property name="tags" value="@smoke,@cucumber"/><property name="project" value="chromium"/></properties>
     </testcase>
-    <testcase name=" › chromium › ui/checkout.spec.js › Product Detail › add to cart from detail page updates badge @regression" classname="tests/ui/checkout.spec.js" time="0.455">
+    <testcase name=" › chromium › ui/checkout.spec.js › Product Detail › add to cart from detail page updates badge @regression" classname="tests/ui/checkout.spec.js" time="0.531">
       <properties><property name="tags" value="@regression,@cucumber"/><property name="project" value="chromium"/></properties>
     </testcase>
   </testsuite>
-  <testsuite name="tests/ui/saucedemo.spec.js" tests="7" failures="0" errors="0" skipped="1" time="7.508" timestamp="2026-12-12T11:44:52.965Z">
-    <testcase name=" › chromium › ui/saucedemo.spec.js › Shopping Cart › standard user can login and add item to cart @smoke @critical @SCRUM-1" classname="tests/ui/saucedemo.spec.js" time="0.462">
+  <testsuite name="tests/ui/saucedemo.spec.js" tests="7" failures="0" errors="0" skipped="1" time="7.726" timestamp="2026-12-14T18:49:06.888Z">
+    <testcase name=" › chromium › ui/saucedemo.spec.js › Shopping Cart › standard user can login and add item to cart @smoke @critical @SCRUM-1" classname="tests/ui/saucedemo.spec.js" time="0.530">
       <properties><property name="tags" value="@smoke,@critical,@SCRUM-1,@cucumber"/><property name="requirements" value="SCRUM-1"/><property name="project" value="chromium"/></properties>
     </testcase>
-    <testcase name=" › chromium › ui/saucedemo.spec.js › Shopping Cart › user can remove item from cart @smoke" classname="tests/ui/saucedemo.spec.js" time="0.429">
+    <testcase name=" › chromium › ui/saucedemo.spec.js › Shopping Cart › user can remove item from cart @smoke" classname="tests/ui/saucedemo.spec.js" time="0.443">
       <properties><property name="tags" value="@smoke,@cucumber"/><property name="project" value="chromium"/></properties>
     </testcase>
-    <testcase name=" › chromium › ui/saucedemo.spec.js › Shopping Cart › user can sort products by price @regression" classname="tests/ui/saucedemo.spec.js" time="0.360">
+    <testcase name=" › chromium › ui/saucedemo.spec.js › Shopping Cart › user can sort products by price @regression" classname="tests/ui/saucedemo.spec.js" time="0.428">
       <properties><property name="tags" value="@regression,@cucumber"/><property name="project" value="chromium"/></properties>
     </testcase>
-    <testcase name=" › chromium › ui/saucedemo.spec.js › Authentication › locked out user sees expected error @smoke @auth" classname="tests/ui/saucedemo.spec.js" time="0.295">
+    <testcase name=" › chromium › ui/saucedemo.spec.js › Authentication › locked out user sees expected error @smoke @auth" classname="tests/ui/saucedemo.spec.js" time="0.311">
       <properties><property name="tags" value="@smoke,@auth,@cucumber"/><property name="project" value="chromium"/></properties>
     </testcase>
-    <testcase name=" › chromium › ui/saucedemo.spec.js › Healer Simulation › cart icon navigates to cart page (auto-healed) @smoke @critical" classname="tests/ui/saucedemo.spec.js" time="0.353">
+    <testcase name=" › chromium › ui/saucedemo.spec.js › Healer Simulation › cart icon navigates to cart page (auto-healed) @smoke @critical" classname="tests/ui/saucedemo.spec.js" time="0.382">
       <properties><property name="tags" value="@smoke,@critical,@cucumber"/><property name="project" value="chromium"/></properties>
     </testcase>
-    <testcase name=" › chromium › ui/saucedemo.spec.js › Healer Simulation › checkout button is visible on cart page (skipped-app-broken) @regression" classname="tests/ui/saucedemo.spec.js" time="0.099">
+    <testcase name=" › chromium › ui/saucedemo.spec.js › Healer Simulation › checkout button is visible on cart page (skipped-app-broken) @regression" classname="tests/ui/saucedemo.spec.js" time="0.107">
       <properties><property name="tags" value="@regression,@cucumber"/><property name="project" value="chromium"/></properties>
       <skipped/>
     </testcase>
-    <testcase name=" › chromium › ui/saucedemo.spec.js › AI Failure Analysis › intentional failure for AI analysis demo @regression" classname="tests/ui/saucedemo.spec.js" time="5.510">
+    <testcase name=" › chromium › ui/saucedemo.spec.js › AI Failure Analysis › intentional failure for AI analysis demo @regression" classname="tests/ui/saucedemo.spec.js" time="5.525">
       <properties><property name="tags" value="@regression,@cucumber"/><property name="project" value="chromium"/></properties>
     </testcase>
   </testsuite>
-  <testsuite name="tests/ui/dedup-demo.spec.js" tests="1" failures="0" errors="0" skipped="0" time="3.262" timestamp="2026-12-12T11:44:52.965Z">
-    <testcase name=" › chromium › ui/dedup-demo.spec.js › Dedup Demo › broken selector always fails — dedup demo @regression" classname="tests/ui/dedup-demo.spec.js" time="3.262">
+  <testsuite name="tests/ui/dedup-demo.spec.js" tests="1" failures="0" errors="0" skipped="0" time="3.305" timestamp="2026-12-14T18:49:06.888Z">
+    <testcase name=" › chromium › ui/dedup-demo.spec.js › Dedup Demo › broken selector always fails — dedup demo @regression" classname="tests/ui/dedup-demo.spec.js" time="3.305">
       <properties><property name="tags" value="@regression,@cucumber"/><property name="project" value="chromium"/></properties>
     </testcase>
   </testsuite>
-  <testsuite name="tests/manual-results.md" tests="14" failures="3" errors="0" skipped="1" time="0.000" timestamp="2026-12-12T11:44:52.965Z">
+  <testsuite name="tests/manual-results.md" tests="14" failures="3" errors="0" skipped="1" time="0.000" timestamp="2026-12-14T18:49:06.888Z">
     <testcase name="Shopping Cart › Standard user can view the product catalogue" classname="tests/manual-results.md" time="0.000">
       <properties><property name="tags" value="@manual,@smoke,@SCRUM-1"/><property name="requirements" value="SCRUM-1"/></properties>
     </testcase>
