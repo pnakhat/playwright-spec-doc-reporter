@@ -40,6 +40,11 @@ export default defineConfig({
             createBackup: true,
           }
         },
+        // Behaviour Diff: compare with spec-doc-baseline/ (a hand-edited baseline that simulates an
+        // older version of this suite, so the published report's Changes tab has something to show).
+        behaviourDiff: {
+          enabled: true,
+        },
         prComment: {
           enabled: true,
           artifactUrl: process.env.REPORT_ARTIFACT_URL,  // set by CI to the GitHub Pages live report URL

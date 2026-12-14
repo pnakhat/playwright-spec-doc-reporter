@@ -79,6 +79,7 @@ Releases are **intentional, not automatic-per-merge** (publish-on-version-change
 | Jira | `jira/` | `jiraClient`, `commentBuilder`, `bugCreator` (ADF formatting) |
 | Manual tests | `manual/parser.ts` | merge hand-authored Gherkin/prose results |
 | PR comment | `prComment/generator.ts` | compact markdown summary for PR comments |
+| Behaviour Diff | `behaviourDiff/` | Compares a run with a baseline. `snapshot.ts` (run → behaviour snapshot, screenshot fingerprints), `png.ts` (zero-dep PNG decoder + 32×32 fingerprint), `diff.ts` (scenario/behaviour/visual diff, rename detection, change-set hash), `baseline.ts` (baseline lookup, previous-run copy), `approvals.ts`, `markdown.ts` (PR comment section), `cli.ts` (`diff`, `baseline save`, `approve`). UI in `generator/template/scriptChanges.ts`. |
 | MCP server | `mcp/` | MCP server over the reporter's artifacts. `server.ts` (stdio/SSE/watch), `cli.ts` + `bin/cli.js` (`mcp` command), `tools/` (one factory per tool), `loader.ts` (reads results/history/traceability JSON). Optional-dep, lazy-loaded. |
 | Utils | `utils/` | `report`, `flakiness`, `fs` |
 

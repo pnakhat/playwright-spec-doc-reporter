@@ -137,6 +137,18 @@ type GlossyReporterConfig = { // import type { GlossyReporterConfig } from "play
     };
   };
 
+  /** Behaviour Diff: compare with a baseline and show what changed. See docs/behaviour-diff.md */
+  behaviourDiff?: {
+    enabled: boolean;
+    baseline?: string;              // report folder, snapshot file or "previous"; default: $SPEC_DOC_BASELINE, spec-doc-baseline/, previous run
+    baselineDir?: string;           // default: "spec-doc-baseline"
+    approvalsFile?: string;         // default: "spec-doc-approvals.json"
+    screenshotThreshold?: number;   // share of a screenshot that must change, default: 0.02
+    compareScreenshots?: boolean;   // default: true
+    failOn?: string[];              // e.g. ["removed", "broken"] or ["any"]; default: [] (never fails)
+    maxInComment?: number;          // scenarios listed in the PR comment, default: 20
+  };
+
   /** Factory for a custom AI provider. */
   providerFactory?: (config: AIProviderConfig) => AIProvider;
 };

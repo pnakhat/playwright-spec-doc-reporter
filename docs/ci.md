@@ -33,6 +33,10 @@ curl -H "Authorization: Bearer $XRAY_TOKEN" -H "Content-Type: text/xml" \
 ```
 
 
+## Behaviour changes in the PR
+
+With `behaviourDiff` enabled, the PR comment and job summary also list what the pull request changed in the product's behaviour compared with main, and CI can wait for a product owner's approval. See [Behaviour Diff](behaviour-diff.md#compare-a-pull-request-with-main-in-ci) for the workflow.
+
 ## PR Comment Mode
 
 Instead of downloading a report artifact, engineers reviewing a PR get test results inline — right where they're already looking.

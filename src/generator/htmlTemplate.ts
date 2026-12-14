@@ -7,6 +7,7 @@ import {
   getScriptRenderers,
   getScriptInteractions,
   getScriptDocs,
+  getScriptChanges,
   getScriptInit,
 } from "./template/index.js";
 
@@ -87,6 +88,7 @@ ${getScriptUtils()}
 ${getScriptRenderers()}
 ${getScriptInteractions()}
 ${getScriptDocs()}
+${getScriptChanges()}
 ${getScriptInit()}
 </script>
 </body>

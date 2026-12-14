@@ -26,10 +26,11 @@ describe("MCP server integration", () => {
     await client.close();
   });
 
-  it("lists all nine tools", async () => {
+  it("lists all ten tools", async () => {
     const { tools } = await client.listTools();
     expect(tools.map(t => t.name).sort()).toEqual([
       "analyze_run",
+      "get_behaviour_diff",
       "get_failed_tests",
       "get_healing_payloads",
       "get_root_cause_trends",

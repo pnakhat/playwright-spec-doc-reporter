@@ -33,6 +33,29 @@ export type {
   NormalizedCucumberScenario,
   NormalizedCucumberStep,
 } from "./cucumber/types.js";
+export {
+  buildBehaviourSnapshot,
+  diffSnapshots,
+  compareWithBaseline,
+  runBehaviourDiff,
+  resolveBaseline,
+  loadSnapshotFrom,
+  copySnapshotWithImages,
+  addApproval,
+  findApproval,
+  readApprovals,
+  buildBehaviourDiffMarkdown,
+} from "./behaviourDiff/index.js";
+export type {
+  BehaviourDiffConfig,
+  BehaviourDiffResult,
+  BehaviourSnapshot,
+  ScenarioDiff,
+  ScenarioSnapshot,
+  BehaviourChange,
+  VisualChange,
+  ApprovalRecord,
+} from "./behaviourDiff/types.js";
 export type {
   AIAnalysisInput,
   AIAnalysisResult,

@@ -25,6 +25,7 @@ export function getScriptInit(): string {
   bindGalleryControls();
   bindDocPage();
   renderTraceability();
+  renderChanges();
   initPageNav();
   renderFooter();
   openFromLocationHash();
