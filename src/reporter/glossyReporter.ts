@@ -1,3 +1,4 @@
+import { resolveGitMeta } from "../utils/runMeta.js";
 import fs from "node:fs";
 import path from "node:path";
 import { execSync } from "node:child_process";
@@ -52,15 +53,6 @@ export function isFilteredRun(config: FullConfig | undefined, argv: string[] = p
   return argv.slice(2).some(arg =>
     FILTER_FLAGS.some(f => arg === f || arg.startsWith(f + "="))
     || /\.(spec|test)\.[cm]?[jt]sx?:\d+/.test(arg));
-}
-
-function gitBranch(): string | undefined {
-  return process.env.GITHUB_HEAD_REF || process.env.GITHUB_REF_NAME || process.env.GIT_BRANCH
-    || process.env.CI_COMMIT_BRANCH || process.env.BRANCH_NAME || undefined;
-}
-
-function gitCommit(): string | undefined {
-  return (process.env.GITHUB_SHA ?? process.env.GIT_COMMIT ?? process.env.CI_COMMIT_SHA)?.slice(0, 8) ?? undefined;
 }
 
 function projectName(test: TestCase): string | undefined {
@@ -581,8 +573,7 @@ export class GlossyPlaywrightReporter implements Reporter {
           projectRoot: this.projectRoot,
           outputDirAbs: path.resolve(process.cwd(), outputDir),
           reportTitle: this.config.reportTitle,
-          branch: gitBranch(),
-          commit: gitCommit(),
+          ...resolveGitMeta(process.env.GITHUB_HEAD_REF),
           filteredRun: isFilteredRun(this.globalConfig),
         }).diff;
         const s = behaviourDiff.summary;

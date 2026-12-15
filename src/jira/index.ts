@@ -15,6 +15,7 @@
  *  6. When commentOnStatusChange is true, only tests whose status differs from
  *     the previous run are commented on (read from spec-doc-history.json).
  */
+import { resolveRunMeta } from "../utils/runMeta.js";
 import { historyKeyFor } from "../utils/rootCauseTrends.js";
 import fs from "node:fs";
 import path from "node:path";
@@ -50,27 +51,6 @@ export interface JiraRunMeta {
   branch?: string;
   commit?: string;
   runNumber?: string;
-}
-
-function resolveRunMeta(): JiraRunMeta {
-  return {
-    branch:
-      process.env.GITHUB_HEAD_REF ??
-      process.env.GITHUB_REF_NAME ??
-      process.env.GIT_BRANCH ??
-      process.env.CI_COMMIT_BRANCH ??
-      process.env.BRANCH_NAME ??
-      undefined,
-    commit: (
-      process.env.GITHUB_SHA ??
-      process.env.GIT_COMMIT ??
-      process.env.CI_COMMIT_SHA
-    )?.slice(0, 8) ?? undefined,
-    runNumber:
-      process.env.GITHUB_RUN_NUMBER ??
-      process.env.CI_PIPELINE_IID ??
-      undefined,
-  };
 }
 
 /** Extract Jira issue keys from a test's tags array. */

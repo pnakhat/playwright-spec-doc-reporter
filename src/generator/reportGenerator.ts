@@ -1,3 +1,4 @@
+import { resolveGitMeta } from "../utils/runMeta.js";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -101,16 +102,7 @@ function buildRunSnapshot(
   return {
     runId,
     timestamp: new Date().toISOString(),
-    branch: process.env.GITHUB_REF_NAME
-      ?? process.env.GIT_BRANCH
-      ?? process.env.CI_COMMIT_BRANCH
-      ?? process.env.BRANCH_NAME
-      ?? undefined,
-    commit: (
-      process.env.GITHUB_SHA
-      ?? process.env.GIT_COMMIT
-      ?? process.env.CI_COMMIT_SHA
-    )?.slice(0, 8) ?? undefined,
+    ...resolveGitMeta(),
     passRate: summary.total > 0 ? Math.round((summary.passed / summary.total) * 100) : 0,
     playwrightVersion: env.playwrightVersion,
     summary: {
