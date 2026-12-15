@@ -91,6 +91,29 @@ function shouldComment(status: string, cfg: JiraConfig): boolean {
   return false;
 }
 
+function parseJiraUrl(value: string): URL | undefined {
+  try {
+    return new URL(value);
+  } catch {
+    return undefined;
+  }
+}
+
+export function resolveJiraBaseUrl(baseUrl?: string): string | undefined {
+  const envBaseUrl = process.env.JIRA_BASE_URL;
+  if (baseUrl || !envBaseUrl) return baseUrl;
+
+  const url = parseJiraUrl(envBaseUrl);
+  if (!url || url.username || url.password) return undefined;
+
+  const isLocalHttp = url.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname);
+  if (url.protocol !== "https:" && !isLocalHttp) return undefined;
+
+  url.search = "";
+  url.hash = "";
+  return url.href;
+}
+
 /**
  * Main entry point.  Call this at the end of a Playwright run to post
  * Jira comments for all tests tagged with a Jira issue key.
@@ -110,7 +133,12 @@ export async function postJiraTestResults(
     return;
   }
 
-  const client = new JiraClient({ baseUrl: cfg.baseUrl, email, apiToken });
+  const baseUrl = resolveJiraBaseUrl(cfg.baseUrl);
+  if (baseUrl === undefined) {
+    throw new TypeError("Set jira.baseUrl or JIRA_BASE_URL to post Jira comments.");
+  }
+
+  const client = new JiraClient({ baseUrl, email, apiToken });
   const includeApiTraffic = cfg.includeApiTraffic ?? true;
   const includeScreenshots = cfg.includeScreenshots ?? true;
   const cooldownMs = cfg.commentCooldownMs ?? 0;
@@ -141,6 +169,7 @@ export async function postJiraTestResults(
 
   if (issueMap.size === 0) return;
 
+  const origin = parseJiraUrl(baseUrl)?.origin;
   const results = await Promise.allSettled(
     [...issueMap.entries()].map(async ([issueKey, issueTests]) => {
       // Upload screenshots for each test and build a testId → attachments map
@@ -174,7 +203,7 @@ export async function postJiraTestResults(
 
       const adf = buildJiraCommentAdf(issueKey, issueTests, runMeta, includeApiTraffic, screenshotsByTestId);
       await client.addComment(issueKey, adf);
-      console.log(`[glossy-reporter] Jira comment posted → ${cfg.baseUrl}/browse/${issueKey} (${issueTests.length} test(s))`);
+      console.log(`[glossy-reporter] Jira comment posted for ${issueKey}${origin ? ` on ${origin}` : ""} (${issueTests.length} test(s))`);
     })
   );
 

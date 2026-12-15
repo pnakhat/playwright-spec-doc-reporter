@@ -108,7 +108,7 @@ type GlossyReporterConfig = { // import type { GlossyReporterConfig } from "play
   /** Jira issue commenting + auto-bug creation. */
   jira?: {
     enabled: boolean;
-    baseUrl: string;              // https://yourorg.atlassian.net
+    baseUrl?: string;             // falls back to JIRA_BASE_URL env var
     email?: string;               // falls back to JIRA_EMAIL env var
     apiToken?: string;            // falls back to JIRA_API_TOKEN env var
     commentOnPass?: boolean;         // default: true

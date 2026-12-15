@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -102,5 +102,64 @@ describe("reporter: retries, test.fail() and attachments", () => {
     for (const code of scripts) expect(() => new vm.Script(code)).not.toThrow();
     expect(html).not.toContain("supersecretvalue");
     expect(fs.readFileSync(path.join(outputDir, "junit.xml"), "utf8")).toContain('<failure message="boom on try 0"');
+  });
+});
+
+describe("reporter: Jira auto-bug creation", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+  });
+
+  it.each([
+    {
+      scenario: "uses the configured URL first",
+      baseUrl: "https://config.atlassian.net",
+      envUrl: "https://env.atlassian.net",
+      expectedRequests: ["https://config.atlassian.net/rest/api/3/issue"],
+    },
+    {
+      scenario: "uses the environment URL as a fallback",
+      baseUrl: undefined,
+      envUrl: "https://env.atlassian.net/",
+      expectedRequests: ["https://env.atlassian.net/rest/api/3/issue"],
+    },
+    {
+      scenario: "skips creation when neither URL is set",
+      baseUrl: undefined,
+      envUrl: undefined,
+      expectedRequests: [],
+    },
+    {
+      scenario: "skips creation when the environment URL contains credentials",
+      baseUrl: undefined,
+      envUrl: "https://jira-user:jira-password@env.atlassian.net",
+      expectedRequests: [],
+    },
+  ])("$scenario", async ({ baseUrl, envUrl, expectedRequests }) => {
+    vi.stubEnv("JIRA_BASE_URL", envUrl);
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ key: "QA-1" }) });
+    vi.stubGlobal("fetch", fetchMock);
+    const outputDir = fs.mkdtempSync(path.join(os.tmpdir(), "spec-doc-"));
+    const reporter = new GlossyPlaywrightReporter({
+      outputDir,
+      cucumber: { enhancePlaywrightBdd: false },
+      jira: {
+        enabled: false,
+        baseUrl,
+        email: "test@example.com",
+        apiToken: "test-token",
+        autoBugs: {
+          enabled: true,
+          projectKey: "QA",
+          onlyForAIAnalyzed: false,
+          deduplicateByTestName: false,
+        },
+      },
+    });
+    reporter.onTestEnd(fakeTest("checkout"), fakeResult("failed", 0));
+    await reporter.onEnd({ status: "failed" } as FullResult);
+
+    expect(fetchMock.mock.calls.map(([url]) => url)).toEqual(expectedRequests);
   });
 });
