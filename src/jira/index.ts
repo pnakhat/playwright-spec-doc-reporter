@@ -135,7 +135,8 @@ export async function postJiraTestResults(
 
   const baseUrl = resolveJiraBaseUrl(cfg.baseUrl);
   if (baseUrl === undefined) {
-    throw new TypeError("Set jira.baseUrl or JIRA_BASE_URL to post Jira comments.");
+    console.warn("[glossy-reporter] Jira integration enabled but jira.baseUrl / JIRA_BASE_URL is not set or invalid.");
+    return;
   }
 
   const client = new JiraClient({ baseUrl, email, apiToken });

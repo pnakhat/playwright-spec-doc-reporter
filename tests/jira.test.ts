@@ -191,11 +191,13 @@ describe("postJiraTestResults", () => {
     );
   });
 
-  it("rejects without posting when neither Jira base URL is set", async () => {
+  it("warns and skips posting when neither Jira base URL is set", async () => {
     vi.stubEnv("JIRA_BASE_URL", undefined);
-    await expect(postJiraTestResults([baseTest()], {
-      jira: baseJiraConfig({ baseUrl: undefined }),
-    })).rejects.toThrow(TypeError);
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+    await postJiraTestResults([baseTest()], { jira: baseJiraConfig({ baseUrl: undefined }) });
+
+    expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining("JIRA_BASE_URL"));
+    warnSpy.mockRestore();
 
     expect(fetchMock).not.toHaveBeenCalled();
   });
@@ -206,10 +208,11 @@ describe("postJiraTestResults", () => {
     { envUrl: "http://jira.example.com:8080/jira", baseUrl: undefined },
     { envUrl: "https://jira-user@env.atlassian.net", baseUrl: undefined },
     { envUrl: "https://:jira-password@env.atlassian.net", baseUrl: undefined },
-  ])("rejects without posting when JIRA_BASE_URL is $envUrl", async ({ envUrl, baseUrl }) => {
+  ])("skips posting when JIRA_BASE_URL is $envUrl", async ({ envUrl, baseUrl }) => {
     vi.stubEnv("JIRA_BASE_URL", envUrl);
-    await expect(postJiraTestResults([baseTest()], { jira: baseJiraConfig({ baseUrl }) }))
-      .rejects.toThrow("Set jira.baseUrl or JIRA_BASE_URL to post Jira comments.");
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+    await postJiraTestResults([baseTest()], { jira: baseJiraConfig({ baseUrl }) });
+    warnSpy.mockRestore();
 
     expect(fetchMock).not.toHaveBeenCalled();
   });
