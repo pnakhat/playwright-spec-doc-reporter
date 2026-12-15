@@ -17,10 +17,26 @@ Job summaries, PR comments, sharded runs and CTRF output.
   with: { name: blob-${{ matrix.shard }}, path: blob-report }
 
 # merge job (after downloading all blob-* artifacts into all-blob-reports/)
-- run: npx playwright merge-reports --reporter=playwright-spec-doc-reporter ./all-blob-reports
+- run: npx playwright merge-reports --config merge.config.ts ./all-blob-reports
 ```
 
-Screenshots, videos and traces are copied into `spec-doc-report/spec-doc-data/`, so publishing `spec-doc-report/` is enough.
+Create `merge.config.ts` in the merge job's working directory:
+
+```ts
+import { defineConfig } from "@playwright/test";
+
+export default defineConfig({
+  reporter: [
+    ["playwright-spec-doc-reporter", { outputDir: "merged-spec-doc-report" }],
+  ],
+});
+```
+
+Put any other reporter options, such as `ai` or `jira`, in the same options object.
+A bare `--reporter` argument selects the reporter with its defaults.
+Publish the configured output directory, `merged-spec-doc-report/` in this
+example. It also contains the copied screenshots, videos and traces under
+`spec-doc-data/`.
 
 **CTRF** — `spec-doc-report/ctrf.json` follows the [Common Test Report Format](https://ctrf.io), so CTRF tools (PR comments, Slack, dashboards) can read it directly.
 
