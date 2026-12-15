@@ -1,3 +1,4 @@
+import { resolveRunMeta } from "../utils/runMeta.js";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { stripVTControlCharacters } from "node:util";
@@ -47,27 +48,6 @@ function statusIcon(status: string): string {
 /** titlePath() includes empty root/project segments — drop them for display. */
 export function displayName(fullName: string): string {
   return fullName.split(" › ").filter((p) => p.trim()).join(" › ");
-}
-
-function resolveRunMeta(): PrCommentRunMeta {
-  return {
-    branch:
-      process.env.GITHUB_HEAD_REF ??
-      process.env.GITHUB_REF_NAME ??
-      process.env.GIT_BRANCH ??
-      process.env.CI_COMMIT_BRANCH ??
-      process.env.BRANCH_NAME ??
-      undefined,
-    commit: (
-      process.env.GITHUB_SHA ??
-      process.env.GIT_COMMIT ??
-      process.env.CI_COMMIT_SHA
-    )?.slice(0, 8) ?? undefined,
-    runNumber:
-      process.env.GITHUB_RUN_NUMBER ??
-      process.env.CI_PIPELINE_IID ??
-      undefined,
-  };
 }
 
 // ---------------------------------------------------------------------------
