@@ -1,0 +1,2543 @@
+{
+  "schemaVersion": "1",
+  "generatedAt": "2026-12-15T05:58:48.835Z",
+  "scenarios": [
+    {
+      "key": "api › api/albums-api.spec.js › Albums API › GET /albums returns 100 albums",
+      "testId": "2875d8f36b7e4d31c0",
+      "feature": "Albums API",
+      "scenario": "GET /albums returns 100 albums",
+      "file": "tests/api/albums-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client sends GET /albums",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Response is 200 with exactly 100 albums",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder albums endpoints",
+      "description": "Verifies the albums collection endpoint returns all 100 albums",
+      "project": "api"
+    },
+    {
+      "key": "api › api/albums-api.spec.js › Albums API › GET /albums/1/photos returns photos for album",
+      "testId": "2fd274bc3309fb35f1",
+      "feature": "Albums API",
+      "scenario": "GET /albums/1/photos returns photos for album",
+      "file": "tests/api/albums-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client sends GET /albums/1/photos",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Response is 200 and photos belong to album 1",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder albums endpoints",
+      "description": "Verifies photos sub-resource returns items for album 1",
+      "project": "api"
+    },
+    {
+      "key": "api › api/albums-api.spec.js › Albums API › GET /users/1/albums returns albums for user",
+      "testId": "c161539af5170d6dea",
+      "feature": "Albums API",
+      "scenario": "GET /users/1/albums returns albums for user",
+      "file": "tests/api/albums-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client sends GET /users/1/albums",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Response is 200 and albums belong to the correct user",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder albums endpoints",
+      "description": "Verifies albums sub-resource returns items for user #1",
+      "project": "api"
+    },
+    {
+      "key": "api › api/albums-api.spec.js › Albums API › GET /users/10/albums returns albums for user",
+      "testId": "15143e2c4d1c8036f8",
+      "feature": "Albums API",
+      "scenario": "GET /users/10/albums returns albums for user",
+      "file": "tests/api/albums-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client sends GET /users/10/albums",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Response is 200 and albums belong to the correct user",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder albums endpoints",
+      "description": "Verifies albums sub-resource returns items for user #10",
+      "project": "api"
+    },
+    {
+      "key": "api › api/albums-api.spec.js › Albums API › GET /users/2/albums returns albums for user",
+      "testId": "e0c4cf3af29a37c19d",
+      "feature": "Albums API",
+      "scenario": "GET /users/2/albums returns albums for user",
+      "file": "tests/api/albums-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client sends GET /users/2/albums",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Response is 200 and albums belong to the correct user",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder albums endpoints",
+      "description": "Verifies albums sub-resource returns items for user #2",
+      "project": "api"
+    },
+    {
+      "key": "api › api/albums-api.spec.js › Albums API › GET /users/3/albums returns albums for user",
+      "testId": "e396633887123e5e07",
+      "feature": "Albums API",
+      "scenario": "GET /users/3/albums returns albums for user",
+      "file": "tests/api/albums-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client sends GET /users/3/albums",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Response is 200 and albums belong to the correct user",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder albums endpoints",
+      "description": "Verifies albums sub-resource returns items for user #3",
+      "project": "api"
+    },
+    {
+      "key": "api › api/albums-api.spec.js › Albums API › GET /users/4/albums returns albums for user",
+      "testId": "b8291cf9a7f64fb3bd",
+      "feature": "Albums API",
+      "scenario": "GET /users/4/albums returns albums for user",
+      "file": "tests/api/albums-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client sends GET /users/4/albums",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Response is 200 and albums belong to the correct user",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder albums endpoints",
+      "description": "Verifies albums sub-resource returns items for user #4",
+      "project": "api"
+    },
+    {
+      "key": "api › api/albums-api.spec.js › Albums API › GET /users/5/albums returns albums for user",
+      "testId": "809f74ad3512c3e5bf",
+      "feature": "Albums API",
+      "scenario": "GET /users/5/albums returns albums for user",
+      "file": "tests/api/albums-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client sends GET /users/5/albums",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Response is 200 and albums belong to the correct user",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder albums endpoints",
+      "description": "Verifies albums sub-resource returns items for user #5",
+      "project": "api"
+    },
+    {
+      "key": "api › api/albums-api.spec.js › Albums API › GET /users/6/albums returns albums for user",
+      "testId": "029468b054a4047149",
+      "feature": "Albums API",
+      "scenario": "GET /users/6/albums returns albums for user",
+      "file": "tests/api/albums-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client sends GET /users/6/albums",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Response is 200 and albums belong to the correct user",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder albums endpoints",
+      "description": "Verifies albums sub-resource returns items for user #6",
+      "project": "api"
+    },
+    {
+      "key": "api › api/albums-api.spec.js › Albums API › GET /users/7/albums returns albums for user",
+      "testId": "79e126c9e5808a2e26",
+      "feature": "Albums API",
+      "scenario": "GET /users/7/albums returns albums for user",
+      "file": "tests/api/albums-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client sends GET /users/7/albums",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Response is 200 and albums belong to the correct user",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder albums endpoints",
+      "description": "Verifies albums sub-resource returns items for user #7",
+      "project": "api"
+    },
+    {
+      "key": "api › api/albums-api.spec.js › Albums API › GET /users/8/albums returns albums for user",
+      "testId": "ebae78fd8b92ae1d75",
+      "feature": "Albums API",
+      "scenario": "GET /users/8/albums returns albums for user",
+      "file": "tests/api/albums-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client sends GET /users/8/albums",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Response is 200 and albums belong to the correct user",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder albums endpoints",
+      "description": "Verifies albums sub-resource returns items for user #8",
+      "project": "api"
+    },
+    {
+      "key": "api › api/albums-api.spec.js › Albums API › GET /users/9/albums returns albums for user",
+      "testId": "0ca707fc70871fdea4",
+      "feature": "Albums API",
+      "scenario": "GET /users/9/albums returns albums for user",
+      "file": "tests/api/albums-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client sends GET /users/9/albums",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Response is 200 and albums belong to the correct user",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder albums endpoints",
+      "description": "Verifies albums sub-resource returns items for user #9",
+      "project": "api"
+    },
+    {
+      "key": "api › api/albums-api.spec.js › Albums API › POST /albums creates a new album",
+      "testId": "e012b126f68e6e946a",
+      "feature": "Albums API",
+      "scenario": "POST /albums creates a new album",
+      "file": "tests/api/albums-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client sends POST /albums with title and userId",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Response is 201 with the new album and an id",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder albums endpoints",
+      "description": "Verifies a new album can be created via POST",
+      "project": "api"
+    },
+    {
+      "key": "api › api/comments-api.spec.js › Comments API › Each comment has a valid email format",
+      "testId": "e1c60322c93579932d",
+      "feature": "Comments API",
+      "scenario": "Each comment has a valid email format",
+      "file": "tests/api/comments-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client fetches 10 comments",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "All email fields match a basic email pattern",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder comments endpoints",
+      "description": "Verifies comment emails are valid RFC-style addresses",
+      "project": "api"
+    },
+    {
+      "key": "api › api/comments-api.spec.js › Comments API › GET /comments returns 500 comments",
+      "testId": "8d702c75798f66d61a",
+      "feature": "Comments API",
+      "scenario": "GET /comments returns 500 comments",
+      "file": "tests/api/comments-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client sends GET /comments",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Response is 200 with 500 comment objects",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder comments endpoints",
+      "description": "Verifies the full comments collection is returned",
+      "project": "api"
+    },
+    {
+      "key": "api › api/comments-api.spec.js › Comments API › GET /comments?postId=1 filters by post",
+      "testId": "8d1c6b723feea4fbd5",
+      "feature": "Comments API",
+      "scenario": "GET /comments?postId=1 filters by post",
+      "file": "tests/api/comments-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client sends GET /comments?postId=1",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "All returned comments have postId=1",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder comments endpoints",
+      "description": "Verifies filtering comments by postId query param works",
+      "project": "api"
+    },
+    {
+      "key": "api › api/comments-api.spec.js › Comments API › GET /posts/1/comments returns comments for post",
+      "testId": "6d0ea00ec0925634b9",
+      "feature": "Comments API",
+      "scenario": "GET /posts/1/comments returns comments for post",
+      "file": "tests/api/comments-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client sends GET /posts/1/comments",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Response is 200 and comments belong to the correct post",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder comments endpoints",
+      "description": "Verifies comments sub-resource returns items for post #1",
+      "project": "api"
+    },
+    {
+      "key": "api › api/comments-api.spec.js › Comments API › GET /posts/10/comments returns comments for post",
+      "testId": "aed2084f3ca5a8f64c",
+      "feature": "Comments API",
+      "scenario": "GET /posts/10/comments returns comments for post",
+      "file": "tests/api/comments-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client sends GET /posts/10/comments",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Response is 200 and comments belong to the correct post",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder comments endpoints",
+      "description": "Verifies comments sub-resource returns items for post #10",
+      "project": "api"
+    },
+    {
+      "key": "api › api/comments-api.spec.js › Comments API › GET /posts/15/comments returns comments for post",
+      "testId": "f33c887fd62e60dc3a",
+      "feature": "Comments API",
+      "scenario": "GET /posts/15/comments returns comments for post",
+      "file": "tests/api/comments-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client sends GET /posts/15/comments",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Response is 200 and comments belong to the correct post",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder comments endpoints",
+      "description": "Verifies comments sub-resource returns items for post #15",
+      "project": "api"
+    },
+    {
+      "key": "api › api/comments-api.spec.js › Comments API › GET /posts/2/comments returns comments for post",
+      "testId": "f19a6b302223cc16cc",
+      "feature": "Comments API",
+      "scenario": "GET /posts/2/comments returns comments for post",
+      "file": "tests/api/comments-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client sends GET /posts/2/comments",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Response is 200 and comments belong to the correct post",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder comments endpoints",
+      "description": "Verifies comments sub-resource returns items for post #2",
+      "project": "api"
+    },
+    {
+      "key": "api › api/comments-api.spec.js › Comments API › GET /posts/20/comments returns comments for post",
+      "testId": "7fc4de97840e8f96d8",
+      "feature": "Comments API",
+      "scenario": "GET /posts/20/comments returns comments for post",
+      "file": "tests/api/comments-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client sends GET /posts/20/comments",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Response is 200 and comments belong to the correct post",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder comments endpoints",
+      "description": "Verifies comments sub-resource returns items for post #20",
+      "project": "api"
+    },
+    {
+      "key": "api › api/comments-api.spec.js › Comments API › GET /posts/3/comments returns comments for post",
+      "testId": "896e3d9dd0b110f100",
+      "feature": "Comments API",
+      "scenario": "GET /posts/3/comments returns comments for post",
+      "file": "tests/api/comments-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client sends GET /posts/3/comments",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Response is 200 and comments belong to the correct post",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder comments endpoints",
+      "description": "Verifies comments sub-resource returns items for post #3",
+      "project": "api"
+    },
+    {
+      "key": "api › api/comments-api.spec.js › Comments API › GET /posts/30/comments returns comments for post",
+      "testId": "cd93a3332d9a55b573",
+      "feature": "Comments API",
+      "scenario": "GET /posts/30/comments returns comments for post",
+      "file": "tests/api/comments-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client sends GET /posts/30/comments",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Response is 200 and comments belong to the correct post",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder comments endpoints",
+      "description": "Verifies comments sub-resource returns items for post #30",
+      "project": "api"
+    },
+    {
+      "key": "api › api/comments-api.spec.js › Comments API › GET /posts/4/comments returns comments for post",
+      "testId": "19ae615ad2e9b174f1",
+      "feature": "Comments API",
+      "scenario": "GET /posts/4/comments returns comments for post",
+      "file": "tests/api/comments-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client sends GET /posts/4/comments",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Response is 200 and comments belong to the correct post",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder comments endpoints",
+      "description": "Verifies comments sub-resource returns items for post #4",
+      "project": "api"
+    },
+    {
+      "key": "api › api/comments-api.spec.js › Comments API › GET /posts/5/comments returns comments for post",
+      "testId": "ea223882d7bcc6ce0c",
+      "feature": "Comments API",
+      "scenario": "GET /posts/5/comments returns comments for post",
+      "file": "tests/api/comments-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client sends GET /posts/5/comments",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Response is 200 and comments belong to the correct post",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder comments endpoints",
+      "description": "Verifies comments sub-resource returns items for post #5",
+      "project": "api"
+    },
+    {
+      "key": "api › api/comments-api.spec.js › Comments API › GET /posts/50/comments returns comments for post",
+      "testId": "e0625e9beb6aeddbe3",
+      "feature": "Comments API",
+      "scenario": "GET /posts/50/comments returns comments for post",
+      "file": "tests/api/comments-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client sends GET /posts/50/comments",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Response is 200 and comments belong to the correct post",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder comments endpoints",
+      "description": "Verifies comments sub-resource returns items for post #50",
+      "project": "api"
+    },
+    {
+      "key": "api › api/posts-api.spec.js › Posts API › DELETE /posts/:id removes a resource",
+      "testId": "b8ecebaab8447e1a83",
+      "feature": "Posts API",
+      "scenario": "DELETE /posts/:id removes a resource",
+      "file": "tests/api/posts-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client sends DELETE request to /posts/1",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Response is 200 indicating successful deletion",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder posts endpoints",
+      "description": "Verifies a post can be deleted",
+      "project": "api"
+    },
+    {
+      "key": "api › api/posts-api.spec.js › Posts API › GET /posts returns a list of posts",
+      "testId": "e1f7b721b55aabcd32",
+      "feature": "Posts API",
+      "scenario": "GET /posts returns a list of posts",
+      "file": "tests/api/posts-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client sends GET request to /posts",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Response is 200 with an array of 100 posts",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder posts endpoints",
+      "description": "Verifies the posts collection endpoint returns valid data",
+      "project": "api"
+    },
+    {
+      "key": "api › api/posts-api.spec.js › Posts API › GET /posts/:id returns a single post",
+      "testId": "fd5759d56f18a270a5",
+      "feature": "Posts API",
+      "scenario": "GET /posts/:id returns a single post",
+      "file": "tests/api/posts-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client sends GET request to /posts/1",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Response is 200 with the post object",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder posts endpoints",
+      "description": "Verifies a specific post can be fetched by ID",
+      "project": "api"
+    },
+    {
+      "key": "api › api/posts-api.spec.js › Posts API › POST /posts creates a new resource",
+      "testId": "7226e7402101c6e319",
+      "feature": "Posts API",
+      "scenario": "POST /posts creates a new resource",
+      "file": "tests/api/posts-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client sends POST request with post data",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Response is 201 with the new resource including an id",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder posts endpoints",
+      "description": "Verifies a new post is created and returned with an id",
+      "project": "api"
+    },
+    {
+      "key": "api › api/posts-api.spec.js › Posts API › PUT /posts/:id updates an existing resource",
+      "testId": "e9acd76ead4663d4b3",
+      "feature": "Posts API",
+      "scenario": "PUT /posts/:id updates an existing resource",
+      "file": "tests/api/posts-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client sends PUT request to /posts/1 with updated data",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Response is 200 with the updated resource",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder posts endpoints",
+      "description": "Verifies a post can be fully updated via PUT",
+      "project": "api"
+    },
+    {
+      "key": "api › api/todos-api.spec.js › Todos API › GET /todos returns 200 todos",
+      "testId": "f5f1810e10b3c3b5d3",
+      "feature": "Todos API",
+      "scenario": "GET /todos returns 200 todos",
+      "file": "tests/api/todos-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client sends GET /todos",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Response is 200 with exactly 200 todos",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder todos endpoints",
+      "description": "Verifies the todos collection returns the full 200 items",
+      "project": "api"
+    },
+    {
+      "key": "api › api/todos-api.spec.js › Todos API › GET /todos?completed=true returns only completed todos",
+      "testId": "3c8d57c1376b533682",
+      "feature": "Todos API",
+      "scenario": "GET /todos?completed=true returns only completed todos",
+      "file": "tests/api/todos-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client sends GET /todos?completed=true",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "All returned todos have completed=true",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder todos endpoints",
+      "description": "Verifies filtering by completed=true works",
+      "project": "api"
+    },
+    {
+      "key": "api › api/todos-api.spec.js › Todos API › GET /todos?userId=1 returns todos for user 1",
+      "testId": "f2ffd2c7d05c60a8f8",
+      "feature": "Todos API",
+      "scenario": "GET /todos?userId=1 returns todos for user 1",
+      "file": "tests/api/todos-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client sends GET /todos?userId=1",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "All returned todos belong to user 1",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder todos endpoints",
+      "description": "Verifies filtering by userId returns the right subset",
+      "project": "api"
+    },
+    {
+      "key": "api › api/todos-api.spec.js › Todos API › GET /todos/1 returns correct todo",
+      "testId": "8e86cae7d2aa857e0e",
+      "feature": "Todos API",
+      "scenario": "GET /todos/1 returns correct todo",
+      "file": "tests/api/todos-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client sends GET /todos/1",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Response is 200 with a valid todo object",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder todos endpoints",
+      "description": "Verifies todo #1 can be fetched and has required fields",
+      "project": "api"
+    },
+    {
+      "key": "api › api/todos-api.spec.js › Todos API › GET /todos/10 returns correct todo",
+      "testId": "8b6243a934201158e5",
+      "feature": "Todos API",
+      "scenario": "GET /todos/10 returns correct todo",
+      "file": "tests/api/todos-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client sends GET /todos/10",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Response is 200 with a valid todo object",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder todos endpoints",
+      "description": "Verifies todo #10 can be fetched and has required fields",
+      "project": "api"
+    },
+    {
+      "key": "api › api/todos-api.spec.js › Todos API › GET /todos/100 returns correct todo",
+      "testId": "3b4e1abaa8822628c5",
+      "feature": "Todos API",
+      "scenario": "GET /todos/100 returns correct todo",
+      "file": "tests/api/todos-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client sends GET /todos/100",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Response is 200 with a valid todo object",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder todos endpoints",
+      "description": "Verifies todo #100 can be fetched and has required fields",
+      "project": "api"
+    },
+    {
+      "key": "api › api/todos-api.spec.js › Todos API › GET /todos/150 returns correct todo",
+      "testId": "c62cdb6886e4c4873e",
+      "feature": "Todos API",
+      "scenario": "GET /todos/150 returns correct todo",
+      "file": "tests/api/todos-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client sends GET /todos/150",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Response is 200 with a valid todo object",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder todos endpoints",
+      "description": "Verifies todo #150 can be fetched and has required fields",
+      "project": "api"
+    },
+    {
+      "key": "api › api/todos-api.spec.js › Todos API › GET /todos/180 returns correct todo",
+      "testId": "b92ae4a5e00c12f96b",
+      "feature": "Todos API",
+      "scenario": "GET /todos/180 returns correct todo",
+      "file": "tests/api/todos-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client sends GET /todos/180",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Response is 200 with a valid todo object",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder todos endpoints",
+      "description": "Verifies todo #180 can be fetched and has required fields",
+      "project": "api"
+    },
+    {
+      "key": "api › api/todos-api.spec.js › Todos API › GET /todos/200 returns correct todo",
+      "testId": "e2026097cbe8b3e7c0",
+      "feature": "Todos API",
+      "scenario": "GET /todos/200 returns correct todo",
+      "file": "tests/api/todos-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client sends GET /todos/200",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Response is 200 with a valid todo object",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder todos endpoints",
+      "description": "Verifies todo #200 can be fetched and has required fields",
+      "project": "api"
+    },
+    {
+      "key": "api › api/todos-api.spec.js › Todos API › GET /todos/25 returns correct todo",
+      "testId": "618028bd72c316dc5d",
+      "feature": "Todos API",
+      "scenario": "GET /todos/25 returns correct todo",
+      "file": "tests/api/todos-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client sends GET /todos/25",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Response is 200 with a valid todo object",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder todos endpoints",
+      "description": "Verifies todo #25 can be fetched and has required fields",
+      "project": "api"
+    },
+    {
+      "key": "api › api/todos-api.spec.js › Todos API › GET /todos/5 returns correct todo",
+      "testId": "9dd7abe7e0623f3801",
+      "feature": "Todos API",
+      "scenario": "GET /todos/5 returns correct todo",
+      "file": "tests/api/todos-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client sends GET /todos/5",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Response is 200 with a valid todo object",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder todos endpoints",
+      "description": "Verifies todo #5 can be fetched and has required fields",
+      "project": "api"
+    },
+    {
+      "key": "api › api/todos-api.spec.js › Todos API › GET /todos/50 returns correct todo",
+      "testId": "3c6adeac95267236d7",
+      "feature": "Todos API",
+      "scenario": "GET /todos/50 returns correct todo",
+      "file": "tests/api/todos-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client sends GET /todos/50",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Response is 200 with a valid todo object",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder todos endpoints",
+      "description": "Verifies todo #50 can be fetched and has required fields",
+      "project": "api"
+    },
+    {
+      "key": "api › api/todos-api.spec.js › Todos API › GET /todos/75 returns correct todo",
+      "testId": "9c7c32d6f7a615d33f",
+      "feature": "Todos API",
+      "scenario": "GET /todos/75 returns correct todo",
+      "file": "tests/api/todos-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client sends GET /todos/75",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Response is 200 with a valid todo object",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder todos endpoints",
+      "description": "Verifies todo #75 can be fetched and has required fields",
+      "project": "api"
+    },
+    {
+      "key": "api › api/todos-api.spec.js › Todos API › POST /todos creates a new todo",
+      "testId": "1ff86073a100b0fe52",
+      "feature": "Todos API",
+      "scenario": "POST /todos creates a new todo",
+      "file": "tests/api/todos-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client sends POST /todos with payload",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Response is 201 with the created todo",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder todos endpoints",
+      "description": "Verifies a new todo can be created",
+      "project": "api"
+    },
+    {
+      "key": "api › api/users-api.spec.js › Users API › GET /users returns a list of users",
+      "testId": "7bb4068bd032ba2549",
+      "feature": "Users API",
+      "scenario": "GET /users returns a list of users",
+      "file": "tests/api/users-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client sends GET request to /users",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Response is 200 with 10 user objects",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder users endpoints",
+      "description": "Verifies the users collection endpoint returns 10 users",
+      "project": "api"
+    },
+    {
+      "key": "api › api/users-api.spec.js › Users API › GET /users/:id returns a single user",
+      "testId": "ab11d4c2990f17a765",
+      "feature": "Users API",
+      "scenario": "GET /users/:id returns a single user",
+      "file": "tests/api/users-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client sends GET request to /users/1",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Response is 200 with user profile including address and company",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder users endpoints",
+      "description": "Verifies a user can be fetched by ID with full profile data",
+      "project": "api"
+    },
+    {
+      "key": "api › api/users-api.spec.js › Users API › GET /users/:id/posts returns user's posts",
+      "testId": "3065590043908ed378",
+      "feature": "Users API",
+      "scenario": "GET /users/:id/posts returns user's posts",
+      "file": "tests/api/users-api.spec.js",
+      "tags": [
+        "@cucumber"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Client sends GET request to /users/1/posts",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Response is 200 with posts belonging to user 1",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "featureDescription": "As a developer I want to validate the JSONPlaceholder users endpoints",
+      "description": "Verifies the user sub-resource posts endpoint returns related posts",
+      "project": "api"
+    },
+    {
+      "key": "Authentication › Login error clears when user starts retyping",
+      "testId": "7db84086f2e4",
+      "feature": "Authentication",
+      "scenario": "Login error clears when user starts retyping",
+      "file": "tests/manual-results.md",
+      "tags": [
+        "@SCRUM-2",
+        "@manual",
+        "@regression"
+      ],
+      "outcome": "failed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Given I have submitted invalid credentials and see the error message",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "When I start typing in the username field",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Then the error message should be dismissed automatically",
+          "status": "failed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "description": "Tested on Chrome 124; the X dismiss button works but auto-clear does not"
+    },
+    {
+      "key": "Authentication › Login page shows password field as masked",
+      "testId": "ea679a1e6065",
+      "feature": "Authentication",
+      "scenario": "Login page shows password field as masked",
+      "file": "tests/manual-results.md",
+      "tags": [
+        "@manual",
+        "@regression"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Given I open the login page",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "When I inspect the password input field",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Then the input type is \"password\" and characters are masked",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "description": "Confirmed via browser devtools"
+    },
+    {
+      "key": "Authentication › Standard user login with correct credentials",
+      "testId": "290e9f23479f",
+      "feature": "Authentication",
+      "scenario": "Standard user login with correct credentials",
+      "file": "tests/manual-results.md",
+      "tags": [
+        "@auth",
+        "@manual",
+        "@smoke"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Given I am on the Saucedemo login page",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "When I enter username \"standard_user\" and password \"secret_sauce\"",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Then I am redirected to /inventory.html",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "And the page title shows \"Products\"",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": []
+    },
+    {
+      "key": "Authentication › User can sort products by name Z-A",
+      "testId": "8e6b16f34992",
+      "feature": "Authentication",
+      "scenario": "User can sort products by name Z-A",
+      "file": "tests/manual-results.md",
+      "tags": [
+        "@manual",
+        "@regression"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Given I am on the inventory page",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "When I select \"Name (Z to A)\" from the sort dropdown",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Then the products are reordered alphabetically in reverse",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "And \"Test.allTheThings() T-Shirt\" appears last",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": []
+    },
+    {
+      "key": "Checkout Flow › Checkout requires all three address fields",
+      "testId": "66290e2ed529",
+      "feature": "Checkout Flow",
+      "scenario": "Checkout requires all three address fields",
+      "file": "tests/manual-results.md",
+      "tags": [
+        "@manual",
+        "@validation"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Given I am on checkout step one",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "When I submit the form with only First Name filled in",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Then I see \"Last Name is required\"",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "When I fill Last Name and resubmit",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Then I see \"Postal Code is required\"",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "When I fill all fields",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Then I proceed to checkout step two",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": []
+    },
+    {
+      "key": "Checkout Flow › Complete checkout happy path — exploratory session",
+      "testId": "6efa6a187a42",
+      "feature": "Checkout Flow",
+      "scenario": "Complete checkout happy path — exploratory session",
+      "file": "tests/manual-results.md",
+      "tags": [
+        "@critical",
+        "@manual",
+        "@smoke"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [],
+      "shots": [],
+      "description": "Full end-to-end checkout completed manually. Added Sauce Labs Backpack, proceeded through checkout steps, entered name and zip, confirmed order. Order confirmation page displayed correctly with \"Thank you for your order!\" message."
+    },
+    {
+      "key": "Checkout Flow › Order summary shows correct item price before finishing",
+      "testId": "8d7cd4d9a141",
+      "feature": "Checkout Flow",
+      "scenario": "Order summary shows correct item price before finishing",
+      "file": "tests/manual-results.md",
+      "tags": [
+        "@manual",
+        "@regression"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Given I have added \"Sauce Labs Bolt T-Shirt\" ($15.99) to the cart",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "When I reach checkout step two",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Then the item subtotal shows $15.99",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "And the tax amount is shown separately",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "And the total equals subtotal plus tax",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "description": "Prices verified against the product listing page"
+    },
+    {
+      "key": "Checkout Flow › Performance glitch user experiences delayed page load",
+      "testId": "01f5e85ebc2e",
+      "feature": "Checkout Flow",
+      "scenario": "Performance glitch user experiences delayed page load",
+      "file": "tests/manual-results.md",
+      "tags": [
+        "@manual",
+        "@regression"
+      ],
+      "outcome": "skipped",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Given I log in as performance_glitch_user",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "When the inventory page loads",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Then it should load within 3 seconds",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "description": "Skipped — test environment has unstable network; will revisit in next sprint"
+    },
+    {
+      "key": "chromium › ui/checkout.spec.js › Checkout Flow › cancel checkout returns to inventory @regression",
+      "testId": "07f0339a6de7d099ce",
+      "feature": "Checkout Flow",
+      "scenario": "cancel checkout returns to inventory @regression",
+      "file": "tests/ui/checkout.spec.js",
+      "tags": [
+        "@cucumber",
+        "@regression"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "User reaches checkout step 1",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "User clicks Cancel",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "User is returned to the cart page",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [
+        {
+          "path": "spec-doc-data/af7942d245e735cd0f81.png",
+          "sha1": "1c914c58672c0bdc8e50cf2dd72fb2802ab68188",
+          "width": 1280,
+          "height": 720,
+          "grid": "/f/////////////////5//v/////////////////79vk/////////////////+PK2eT////////////////p5v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+7Nnh4NvY9f/////////////////////////////////9+vv7+/r+//////////////////////////////////7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////7+/v7+/v7+/v7+/v///////////////////////////////////////////////////////////////////////v/////////////////////////////////////////z7f////////////////////////////////////////7+/v7+/v7+/v7/////////////////////////////8+3////////////////////////////////////////+/v7+/v7+/v7+//////////////////////////////f39///////////////////////////////////////9/b2/v7+/v7+/v/////////////////////////////////////////////////////////////////////////////////////////////////////////////////+/v7+/v7+/v7+/v7///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v////////////////////////////////////////////f19fX19f//////////////////////////4Nvb29vp9v/r4v/5//////////////////////////+vpI6UpMb39fX19fX//////////////////////////93X19fX5/////////////////////////////////////////////////////////////////////////////////////+ZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmQ=="
+        }
+      ],
+      "featureDescription": "As a customer I want to complete a purchase end-to-end",
+      "description": "Verifies cancel button on checkout step 1 navigates back to inventory",
+      "project": "chromium"
+    },
+    {
+      "key": "chromium › ui/checkout.spec.js › Checkout Flow › checkout requires first name @validation",
+      "testId": "20eee914fd033a7e31",
+      "feature": "Checkout Flow",
+      "scenario": "checkout requires first name @validation",
+      "file": "tests/ui/checkout.spec.js",
+      "tags": [
+        "@cucumber",
+        "@validation"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "User logs in, adds item, goes to checkout step 1",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "User submits without filling any fields",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Validation error is shown for first name",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [
+        {
+          "path": "spec-doc-data/733e1a1b8012148f4ee9.png",
+          "sha1": "ff73d805397022eaa3d6a3399157988584b7d4b7",
+          "width": 1280,
+          "height": 720,
+          "grid": "/f/////////////////5//v/////////////////79vk/////////////////+PK2eT////////////////p5v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+7Nnh4NvY9f/////////////////////////////////9+vv7+/r+//////////////////////////////////7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////7+/v7+/v7+/v7+/v///////////////////////////////////////////////////////////////////////v//////////+v/////////////////////////////y6v/////////c//////////////////////////////n4+Pj4+Pj4+Pn/////////////////////////////8er/////////2P/////////////////////////////5+Pj4+Pj4+Pj5//////////////////////////////b19v///////+7/////////////////////////////8e7u+Pj4+Pj44v////////////////////////////+PaW1wcG1ubGmU/////////////////////////////4RbZXB1cnhnW4T////////////////////////////+9PDw8PDw8PDw9P7///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v////////////////////////////////////////////f19fX19f//////////////////////////4Nvb29vp9v/r4v/5//////////////////////////+vpI6UpMb39fX19fX//////////////////////////93X19fX5/////////////////////////////////////////////////////////////////////////////////////+ZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmQ=="
+        }
+      ],
+      "featureDescription": "As a customer I want to complete a purchase end-to-end",
+      "description": "Verifies that leaving first name blank shows a validation error",
+      "project": "chromium"
+    },
+    {
+      "key": "chromium › ui/checkout.spec.js › Checkout Flow › checkout requires last name @validation",
+      "testId": "11f57bd10e6375bcf9",
+      "feature": "Checkout Flow",
+      "scenario": "checkout requires last name @validation",
+      "file": "tests/ui/checkout.spec.js",
+      "tags": [
+        "@cucumber",
+        "@validation"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "User logs in, adds item, goes to checkout step 1",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "User fills only first name and submits",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Validation error is shown for last name",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [
+        {
+          "path": "spec-doc-data/6ebfd391b084ac8106df.png",
+          "sha1": "633917d08f311eabde31ae7c10d05c5415477a93",
+          "width": 1280,
+          "height": 720,
+          "grid": "/f/////////////////5//v/////////////////79vk/////////////////+PK2eT////////////////p5v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+7Nnh4NvY9f/////////////////////////////////9+vv7+/r+//////////////////////////////////7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////7+/v7+/v7+/v7+/v///////////////////////////////////////////////////////////////////////v//////////+v/////////////////////////////w///////////c//////////////////////////////n4+Pj4+Pj4+Pn/////////////////////////////8er/////////2P/////////////////////////////5+Pj4+Pj4+Pj5//////////////////////////////b19v///////+7/////////////////////////////8e7u+Pj4+Pj44v////////////////////////////+PaW1tb21ubGmU/////////////////////////////4RbZXB2cnhmW4T////////////////////////////+9PDw8PDw8PDw9P7///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v////////////////////////////////////////////f19fX19f//////////////////////////4Nvb29vp9v/r4v/5//////////////////////////+vpI6UpMb39fX19fX//////////////////////////93X19fX5/////////////////////////////////////////////////////////////////////////////////////+ZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmQ=="
+        }
+      ],
+      "featureDescription": "As a customer I want to complete a purchase end-to-end",
+      "description": "Verifies that leaving last name blank shows a validation error",
+      "project": "chromium"
+    },
+    {
+      "key": "chromium › ui/checkout.spec.js › Checkout Flow › checkout requires postal code @validation",
+      "testId": "42e24ee718a00a7c93",
+      "feature": "Checkout Flow",
+      "scenario": "checkout requires postal code @validation",
+      "file": "tests/ui/checkout.spec.js",
+      "tags": [
+        "@cucumber",
+        "@validation"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "User logs in, adds item, goes to checkout step 1",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "User fills first and last name but not postal code",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Validation error is shown for postal code",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [
+        {
+          "path": "spec-doc-data/727c73e30d7e13b1c014.png",
+          "sha1": "a239c4e9e8b657d5d36143e978bba4c41039357a",
+          "width": 1280,
+          "height": 720,
+          "grid": "/f/////////////////5//v/////////////////79vk/////////////////+PK2eT////////////////p5v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+7Nnh4NvY9f/////////////////////////////////9+vv7+/r+//////////////////////////////////7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////7+/v7+/v7+/v7+/v///////////////////////////////////////////////////////////////////////v//////////+v/////////////////////////////w///////////c//////////////////////////////n4+Pj4+Pj4+Pn/////////////////////////////7v//////////2P/////////////////////////////5+Pj4+Pj4+Pj5//////////////////////////////b19v///////+7/////////////////////////////8e7u+Pj4+Pj44v////////////////////////////+PaW5vcW5ubWmU/////////////////////////////4RbaHFzdndpW4T////////////////////////////+9PDw8PDw8PDw9P7///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v////////////////////////////////////////////f19fX19f//////////////////////////4Nvb29vp9v/r4v/5//////////////////////////+vpI6UpMb39fX19fX//////////////////////////93X19fX5/////////////////////////////////////////////////////////////////////////////////////+ZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmQ=="
+        }
+      ],
+      "featureDescription": "As a customer I want to complete a purchase end-to-end",
+      "description": "Verifies that leaving postal code blank shows a validation error",
+      "project": "chromium"
+    },
+    {
+      "key": "chromium › ui/checkout.spec.js › Checkout Flow › checkout with all 6 items shows correct count @regression",
+      "testId": "fd2a6548dbccf297b0",
+      "feature": "Checkout Flow",
+      "scenario": "checkout with all 6 items shows correct count @regression",
+      "file": "tests/ui/checkout.spec.js",
+      "tags": [
+        "@cucumber",
+        "@regression"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "User logs in and adds all available products",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Cart badge shows 6 items",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Cart page lists 6 items",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [
+        {
+          "path": "spec-doc-data/6b8baa0456d1c5e16504.png",
+          "sha1": "95a8b1b51d5241aca399b2902d0ab7ea66c0d522",
+          "width": 1280,
+          "height": 720,
+          "grid": "/f/////////////////5//v/////////////////797k/////////////////+PK2eT////////////////p5/7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+7OHs///////////////////////////////////////9+/3///////////////////////////////////////7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+7Pzr4fD//////////////////////////////////////v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+//7+/v/+/f///////////////////////////////////vvf4tre1Nv////////////////////////////////+/uvj4eTn5ePj5OTk6eLj5Obh4ubh+P//////////////6OT////////////////////////////////////////+/v///////////////////////////////////////+Pe/f/////////////////////////////16uz4+///7O////////////////////////////////bw7/j8/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+7vHs6u/u8f///////////////////////////////vvw8e3x8en4///////////////////////////////+/ung4uHj593m6OLm3+Tm4eXf5OLi4vv/////////////7eLp6f/////////////////////////////////////+/v//////////////////////////////+Pj4+P7//9bY///////////////////////////////76+r/+v////////////////////////////////////j4+Pj9/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v773+Tb3ubj2/v//////////////////////////////v7w7ezr7e3q8Ovt7Ovr6+vq7uvt7evx/////////////+bd6/b4+vf39vr5+vf1+Pf19/f4+Pb////////////////////////////////////////////////////////y8v//////////////////////////////9/b4+Pz//9/c/f/////////////////////////////15OL4+g=="
+        }
+      ],
+      "featureDescription": "As a customer I want to complete a purchase end-to-end",
+      "description": "Verifies cart badge shows 6 when all items are added",
+      "project": "chromium"
+    },
+    {
+      "key": "chromium › ui/checkout.spec.js › Checkout Flow › complete checkout with one item @smoke @critical",
+      "testId": "43d2a3ef84314cc313",
+      "feature": "Checkout Flow",
+      "scenario": "complete checkout with one item @smoke @critical",
+      "file": "tests/ui/checkout.spec.js",
+      "tags": [
+        "@critical",
+        "@cucumber",
+        "@smoke"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "User logs in and navigates to inventory",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "User adds the first item to cart",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "User opens the cart",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "User proceeds to checkout step 1",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "User fills in personal details",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "User reviews order summary and confirms",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Order confirmation page is shown",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [
+        {
+          "path": "spec-doc-data/7ad90d98d8ebc9777f8c.png",
+          "sha1": "14fecd9aca3ad7b65226635d39a14103f13c52f4",
+          "width": 1280,
+          "height": 720,
+          "grid": "/f/////////////////5//v/////////////////7/jk/////////////////+PK2eT////////////////p9f7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+7Nni29f////////////////////////////////////9+vr4+/////////////////////////////////////7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+///////////////////////////////////////////////////////////////8+////////////////////////////////////////+nk////////////////////////////////////////5eX////////////////////////////////////////s7f////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////HW6ujf7eXq2Pf//////////////////////////////Onv7urx6fDn/P////////////////////////////nx7e7u7fDt7/Dv+f///////////////////////////fX19eLg3OXz9fX8/////////////////////////////////v78////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////9cTExM7z7evt+v/////////////////////////////vnI6StPfa2fP5//////////////////////////////S8vLzI9O7o9fr/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////R0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0ceMS0nLR4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh5yUFNRHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHiIiHiEgHx8fHyAfIB4eHh4eHh4eHh4eHh4eHh4eHh4eMTw4PEA9ODk6ODs6Hx4eHh4eHh4eHh4eHh4eHh4eHg=="
+        }
+      ],
+      "featureDescription": "As a customer I want to complete a purchase end-to-end",
+      "description": "Verifies a standard user can add one item and complete checkout",
+      "project": "chromium"
+    },
+    {
+      "key": "chromium › ui/checkout.spec.js › Product Detail › add to cart from detail page updates badge @regression",
+      "testId": "5af7b0bf576dec09fd",
+      "feature": "Product Detail",
+      "scenario": "add to cart from detail page updates badge @regression",
+      "file": "tests/ui/checkout.spec.js",
+      "tags": [
+        "@cucumber",
+        "@regression"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "User opens a product detail page",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "User clicks Add to cart from the detail page",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Cart badge updates to 1",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [
+        {
+          "path": "spec-doc-data/7feb988159ad0ba9e528.png",
+          "sha1": "d614c46c6beced2911111aea89ffe54f8fed0868",
+          "width": 1280,
+          "height": 720,
+          "grid": "/f/////////////////5//v/////////////////79vk/////////////////+PK2eT////////////////p5v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/N7j3/n///////////////////////////////////////7///////////////////////////////////////7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/////f39/f39/f39/f7+/v7+/v7+/v7+/v7+/v7///////vy8vLy8vLy8vLz////////////////////////////+/Ly8vLy8vLy8vPh2NzY1M36///////////////////78vLy8/Pz8/Pz8/nv8PLv8/Pv8fHx+v////////////vy8/T09PT09PT07Nva2d/a2dvd3drz////////////+/Lz9PT09PT09PT8+vn4/Pn6+Pr5+f3////////////78vLz8eD09PT09P////////////////////////////vy8uDNeM709PT06OHx////////////////////////+/LAWLKauPT09PTx8vr////////////////////////tfCg38Jeo9PT09P///////////////////////////8cZGs3NWlze9PT0+O3g8vj/////////////////////ww+t8IM/MZH09PT5+Pj4+v/////////////////////l1e/wU0U6fPT09P////////////////////////////vw8e87S0Fy9PT0////////////////////////////+/Hw2ClKTGvy8/T////////////////////////////67e3HMTo6XPHy8/////////////////////////////jo6r4uKDVE8PHz////////////////////////////9+bmwSUlJUrv8PH////////////////////////////45ubQJSAvWu/w8P////////////////////////////fk5+czMz1n7vDv////////////////////////////9+Pp66QnPsHu7u/////////////////////////////24+rt7Nrq7u7u7/////////////////////////////bi6u7t4e7u7u7u////////////////////////////9eHq7u7u7u7u7u3////////////////////////////13unt7u7u7u7t7f////////////////////////////Ta5u3u7u7u7Ozr/////////////////////////w=="
+        }
+      ],
+      "featureDescription": "As a customer I want to view product details before buying",
+      "description": "Verifies Add to cart button on product detail page works",
+      "project": "chromium"
+    },
+    {
+      "key": "chromium › ui/checkout.spec.js › Product Detail › back button on detail page returns to inventory @smoke",
+      "testId": "727a2d29fa5263badf",
+      "feature": "Product Detail",
+      "scenario": "back button on detail page returns to inventory @smoke",
+      "file": "tests/ui/checkout.spec.js",
+      "tags": [
+        "@cucumber",
+        "@smoke"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "User opens a product detail page",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "User clicks Back to Products",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "User is back on the inventory page",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [
+        {
+          "path": "spec-doc-data/68ff4ae2bb6ae0b71d8d.png",
+          "sha1": "ee655afdca3d88f6714f47d977a15df3029039c3",
+          "width": 1280,
+          "height": 720,
+          "grid": "/f/////////////////5//v/////////////////7/jk/////////////////+PK2eT////////////////p9f7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/O/x7/z///////////////////////////////////////7///////////////////////////////////////7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/////f39/f39/f39/f7+/v7+/v7+/v7+/v7+/v7///////vy8vLy8vLy8vLz////////////////////////////+/Ly8vLy8vLy8vPh2NzY1M36///////////////////78vLy8/Pz8/Pz8/nv8PLv8/Pv8fHx+v////////////vy8/T09PT09PT07Nva2d/a2dvd3drz////////////+/Lz9PT09PT09PT8+vn4/Pn6+Pr5+f3////////////78vLz8eD09PT09P////////////////////////////vy8uDNeM709PT06OHx////////////////////////+/LAWLKauPT09PTx8vr////////////////////////tfCg38Jeo9PT09P///////////////////////////8cZGs3NWlze9PT09d3Y4vb/////////////////////ww+t8IM/MZH09PT39fX1+P/////////////////////l1e/wU0U6fPT09P////////////////////////////vw8e87S0Fy9PT0////////////////////////////+/Hw2ClKTGvy8/T////////////////////////////67e3HMTo6XPHy8/////////////////////////////jo6r4uKDVE8PHz////////////////////////////9+bmwSUlJUrv8PH////////////////////////////45ubQJSAvWu/w8P////////////////////////////fk5+czMz1n7vDv////////////////////////////9+Pp66QnPsHu7u/////////////////////////////24+rt7Nrq7u7u7/////////////////////////////bi6u7t4e7u7u7u////////////////////////////9eHq7u7u7u7u7u3////////////////////////////13unt7u7u7u7t7f////////////////////////////Ta5u3u7u7u7Ozr/////////////////////////w=="
+        }
+      ],
+      "featureDescription": "As a customer I want to view product details before buying",
+      "description": "Verifies the Back button on a product detail page navigates back",
+      "project": "chromium"
+    },
+    {
+      "key": "chromium › ui/checkout.spec.js › Product Detail › clicking product name opens detail page @smoke",
+      "testId": "373e2ec0b6203a5981",
+      "feature": "Product Detail",
+      "scenario": "clicking product name opens detail page @smoke",
+      "file": "tests/ui/checkout.spec.js",
+      "tags": [
+        "@cucumber",
+        "@smoke"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "User logs in and clicks the first product name",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Product detail page is shown with name, description and price",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [
+        {
+          "path": "spec-doc-data/0c15c696d5c267ceb08c.png",
+          "sha1": "bddecfe9f70c10270624f109d42ecea74c88f8f5",
+          "width": 1280,
+          "height": 720,
+          "grid": "/f/////////////////5//v/////////////////7/jk/////////////////+PK2eT////////////////p9f7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/N7j3/n///////////////////////////////////////7///////////////////////////////////////7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/////f39/f39/f39/f7+/v7+/v7+/v7+/v7+/v7///////vy8vLy8vLy8vLz////////////////////////////+/Ly8vLy8vLy8vPh2NzY1M36///////////////////78vLy8/Pz8/Pz8/nv8PLv8/Pv8fHx+v////////////vy8/T09PT09PT07Nva2d/a2dvd3drz////////////+/Lz9PT09PT09PT8+vn4/Pn6+Pr5+f3////////////78vLz8eD09PT09P////////////////////////////vy8uDNeM709PT06OHx////////////////////////+/LAWLKauPT09PTx8vr////////////////////////tfCg38Jeo9PT09P///////////////////////////8cZGs3NWlze9PT09d3Y4vb/////////////////////ww+t8IM/MZH09PT39fX1+P/////////////////////l1e/wU0U6fPT09P////////////////////////////vw8e87S0Fy9PT0////////////////////////////+/Hw2ClKTGvy8/T////////////////////////////67e3HMTo6XPHy8/////////////////////////////jo6r4uKDVE8PHz////////////////////////////9+bmwSUlJUrv8PH////////////////////////////45ubQJSAvWu/w8P////////////////////////////fk5+czMz1n7vDv////////////////////////////9+Pp66QnPsHu7u/////////////////////////////24+rt7Nrq7u7u7/////////////////////////////bi6u7t4e7u7u7u////////////////////////////9eHq7u7u7u7u7u3////////////////////////////13unt7u7u7u7t7f////////////////////////////Ta5u3u7u7u7Ozr/////////////////////////w=="
+        }
+      ],
+      "featureDescription": "As a customer I want to view product details before buying",
+      "description": "Verifies product name link navigates to the product detail page",
+      "project": "chromium"
+    },
+    {
+      "key": "chromium › ui/dedup-demo.spec.js › Dedup Demo › broken selector always fails — dedup demo @regression",
+      "testId": "e188c6b2cdcddd200d",
+      "feature": "Dedup Demo",
+      "scenario": "broken selector always fails — dedup demo @regression",
+      "file": "tests/ui/dedup-demo.spec.js",
+      "tags": [
+        "@cucumber",
+        "@regression"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Navigate to saucedemo login page",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Assert against a selector that does not exist — this will always fail",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [
+        {
+          "path": "spec-doc-data/415e58f43c16aa6216a6.png",
+          "sha1": "8bbbe1982ba75777d9a4a3d3acec270fc8a627bc",
+          "width": 1280,
+          "height": 720,
+          "grid": "9/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f32MbQ3/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pf39/f39/f39/f3+///////////////////////////+/f39/f39/f39/f7///////////////////////////79/f39/f39/f39/v////////y7f////////////////v39/f39/f39/f3+/////////7+/v7+/v7+////////+/f39/f39/f39/f7/////////f7////////////////79/f39/f39/f39/v////////07v7+/v7+/v////////v39/f39/f39/f3+///////////////////////////+/f39/f39/f39/f7///////////////////////////79/f39/f39/f39/v////////cycnJycnJ3P////////v39/f39/f39/f3+////////8SkpJuZpKTE////////+/f39/f39/f39/f7////////3MnJycnJydz////////79/f39/f39/f39/v///////////////////////////v39/f39/f39/f31ra2tra2tra2tra2tra2tra2tra21vf39/f39/f39/eKHh4eHh4eHh4eHh4eHh4eHh4eHh6K9/f39/f39/f394pDU0ZRSEoeHh4eUlZCQ0Q6Hh4eHor39/f39/f39/f3ih4gHh4eHh4eHh4eHiEeHh4eHh4eivf39/f39/f39/eKMz01Hh4eHh4eHjs3Kh4eHh4eHh6K9/f39/f39/f394ozNzYkHh4eHh4eHh4eHh4eHh4eHor39/f39/f39/f3ijEzLh4eHh4eHh4eHh4eHh4eHh4eivf39/f39/f39/eKMzgyLC0eHh4eHh4eHh4eHh4eHh6K9/f39/f39/f394owMC4mJh4eHh4eHh4eHh4eHh4eHor39/f39/f39/f3ii80JR4eHh4eHh4eHh4eHh4eHh4eivf39/f39/f39/eKKzEnHh4eHh4eHh4eHh4eHh4eHh6K9/f39/f39/f395s6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Opv39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39w=="
+        }
+      ],
+      "featureDescription": "Verifies cross-run Jira deduplication via local state file",
+      "description": "This test is intentionally broken to trigger Jira bug creation",
+      "project": "chromium"
+    },
+    {
+      "key": "chromium › ui/saucedemo.spec.js › AI Failure Analysis › intentional failure for AI analysis demo @regression",
+      "testId": "77ea260b2660251b68",
+      "feature": "AI Failure Analysis",
+      "scenario": "intentional failure for AI analysis demo @regression",
+      "file": "tests/ui/saucedemo.spec.js",
+      "tags": [
+        "@cucumber",
+        "@regression"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Standard user logs in successfully",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Page contains a heading that does not exist — assertion fails intentionally",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [
+        {
+          "path": "spec-doc-data/bd11db7f7146605475f3.png",
+          "sha1": "382cd933698a030dfdc01fcb96dffd799733ad60",
+          "width": 1280,
+          "height": 720,
+          "grid": "/f/////////////////5//v/////////////////7/jk/////////////////+PK2eT////////////////p9f7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+7Nrv///////////////////////////////q8eju/vj++f3///////////////////////////////z8+/r+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/////f39/f7+/v7+/v7+//367/b9/v7+/v7+/v7///////zy8vL4/P7++/7+////9N6xr+D9/v75/v3//////////PP09Pnb5Nri1+X////04N56x9no29/o2Pf////////81LH0+ebg3uXk7v////Th4YLA5eDn4OHn3/b//////9lXlND54+Pk5eP6////9Md8mK3o4+Xj5uXn////////7uROnfnl4+Dj5eDh9P/101tBpeLi4+Lh4Ob+///////65zeR+OXh5PH///////bVUR+o4ufr//////////////jjJon3////////////9uaaSLr/////////////////+OiIw/b+/v/////////de04/s/7////////////////36ezu9tHc//Xh2eL1/8ZLU2Oz1+f/9N3a5vf///////Xl7u318/j/+PPw8/j/zJGfmc/0/P/28vHz+f//////+fD29vn+/v7+/v7+/v/vyLCi3P7+/v7+/v7+///////+/Pn3+v7+/v7+/v7+/skwIcb8/v7+/v7+/v7+//////78ze761uLX3+Te4f//uhswsfnV5tnf2OXX/f///////qVPW+3l5uXi6+Tl9f+5ITmc+ufo5ubn5/H////////+UC01zuLp4+Xj4un//+JqnM364d/k4uPl3fz///////4pLDS65N/o5OTl4/n/5YGWwPrl4OTk6N/s/////////nAqNdjl4vv////////omZS77eLn5eXn5v/////////+hyk5+v///////////+mih7fn//////////////////6BJzf6/v7/////////85SGr+b+/v///////////////nUoNPrj6P/36+fs9//5oI2Z4OPo//Xp6O74///////+djc4+ubt//bp4+n2//uGOSzc5e//9ebk7Pj////////8+/f7/v7+/v7+/v7+/KFpYOP+/v7+/v7+/v//////+N3i5fL+/v7+/v7+/v7359rj9f7+/v7+/v7+///////14uPq8Njj2ePZ+v////Pgz9zx2eXb19vt9P////////z29Pj87/Lz8fL1////87CRkO3V6dL1/P3//////w=="
+        }
+      ],
+      "featureDescription": "As a developer I want failed tests to be analysed by AI",
+      "description": "Demonstrates AI analysis on an intentionally failing assertion",
+      "project": "chromium"
+    },
+    {
+      "key": "chromium › ui/saucedemo.spec.js › Authentication › locked out user sees expected error @smoke @auth",
+      "testId": "c228c04c9c2a38eb08",
+      "feature": "Authentication",
+      "scenario": "locked out user sees expected error @smoke @auth",
+      "file": "tests/ui/saucedemo.spec.js",
+      "tags": [
+        "@auth",
+        "@cucumber",
+        "@smoke"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Locked-out user submits credentials on the login page",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "An error message is displayed explaining the account is locked",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [
+        {
+          "path": "spec-doc-data/2795bb42841ead716be8.png",
+          "sha1": "4840c7de754971ec56dad8ad3acebcf763135c14",
+          "width": 1280,
+          "height": 720,
+          "grid": "9/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f32MbQ3/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pf39/f39/f39/f3+///////////////////////////+/f39/f39/f39/f7///////////////////////////79/f39/f39/f39/v////////v6uv+////3f////////v39/f39/f39/f3+/////////r4+Pj4+Pjz////////+/f39/f39/f39/f7//////////////////X////////79/f39/f39/f39/v////////y7Pj4+Pj43P////////v39/f39/f39/f3+////////6iUnZWVlpGu////////+/f39/f39/f39/f7////////lFxpeHxmW5T////////79/f39/f39/f39/v////////Jq6urq6uryf////////v39/f39/f39/f3+////////8SkpJuZpKTE////////+/f39/f39/f39/f7////////3MnJycnJydz////////79/f39/f39/f39/v///////////////////////////v39/f39/f39/f31ra2tra2tra2tra2tra2tra2tra21vf39/f39/f39/eKHh4eHh4eHh4eHh4eHh4eHh4eHh6K9/f39/f39/f394pDU0ZRSEoeHh4eUlZCQ0Q6Hh4eHor39/f39/f39/f3ih4gHh4eHh4eHh4eHiEeHh4eHh4eivf39/f39/f39/eKMz01Hh4eHh4eHjs3Kh4eHh4eHh6K9/f39/f39/f394ozNzYkHh4eHh4eHh4eHh4eHh4eHor39/f39/f39/f3ijEzLh4eHh4eHh4eHh4eHh4eHh4eivf39/f39/f39/eKMzgyLC0eHh4eHh4eHh4eHh4eHh6K9/f39/f39/f394owMC4mJh4eHh4eHh4eHh4eHh4eHor39/f39/f39/f3ii80JR4eHh4eHh4eHh4eHh4eHh4eivf39/f39/f39/eKKzEnHh4eHh4eHh4eHh4eHh4eHh6K9/f39/f39/f395s6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Opv39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39w=="
+        }
+      ],
+      "featureDescription": "As a system I want to prevent locked-out users from accessing the app",
+      "description": "Verifies that a locked-out user sees a clear error message on login",
+      "project": "chromium"
+    },
+    {
+      "key": "chromium › ui/saucedemo.spec.js › Healer Simulation › cart icon navigates to cart page (auto-healed) @smoke @critical",
+      "testId": "c419f0672bff1ecbb1",
+      "feature": "Healer Simulation",
+      "scenario": "cart icon navigates to cart page (auto-healed) @smoke @critical",
+      "file": "tests/ui/saucedemo.spec.js",
+      "tags": [
+        "@critical",
+        "@cucumber",
+        "@smoke"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Standard user logs in",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "User clicks the cart icon — healer patched the locator",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "User lands on the cart page",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [
+        {
+          "path": "spec-doc-data/1ff1387b88a72b1c156e.png",
+          "sha1": "382cd933698a030dfdc01fcb96dffd799733ad60",
+          "width": 1280,
+          "height": 720,
+          "grid": "/f/////////////////5//v/////////////////7/jk/////////////////+PK2eT////////////////p9f7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+7Nrv///////////////////////////////q8eju/vj++f3///////////////////////////////z8+/r+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/////f39/f7+/v7+/v7+//367/b9/v7+/v7+/v7///////zy8vL4/P7++/7+////9N6xr+D9/v75/v3//////////PP09Pnb5Nri1+X////04N56x9no29/o2Pf////////81LH0+ebg3uXk7v////Th4YLA5eDn4OHn3/b//////9lXlND54+Pk5eP6////9Md8mK3o4+Xj5uXn////////7uROnfnl4+Dj5eDh9P/101tBpeLi4+Lh4Ob+///////65zeR+OXh5PH///////bVUR+o4ufr//////////////jjJon3////////////9uaaSLr/////////////////+OiIw/b+/v/////////de04/s/7////////////////36ezu9tHc//Xh2eL1/8ZLU2Oz1+f/9N3a5vf///////Xl7u318/j/+PPw8/j/zJGfmc/0/P/28vHz+f//////+fD29vn+/v7+/v7+/v/vyLCi3P7+/v7+/v7+///////+/Pn3+v7+/v7+/v7+/skwIcb8/v7+/v7+/v7+//////78ze761uLX3+Te4f//uhswsfnV5tnf2OXX/f///////qVPW+3l5uXi6+Tl9f+5ITmc+ufo5ubn5/H////////+UC01zuLp4+Xj4un//+JqnM364d/k4uPl3fz///////4pLDS65N/o5OTl4/n/5YGWwPrl4OTk6N/s/////////nAqNdjl4vv////////omZS77eLn5eXn5v/////////+hyk5+v///////////+mih7fn//////////////////6BJzf6/v7/////////85SGr+b+/v///////////////nUoNPrj6P/36+fs9//5oI2Z4OPo//Xp6O74///////+djc4+ubt//bp4+n2//uGOSzc5e//9ebk7Pj////////8+/f7/v7+/v7+/v7+/KFpYOP+/v7+/v7+/v//////+N3i5fL+/v7+/v7+/v7359rj9f7+/v7+/v7+///////14uPq8Njj2ePZ+v////Pgz9zx2eXb19vt9P////////z29Pj87/Lz8fL1////87CRkO3V6dL1/P3//////w=="
+        }
+      ],
+      "featureDescription": "As a QA engineer I want the Playwright Healer to auto-fix stale locators",
+      "description": "Verifies that clicking the cart icon lands on the cart page",
+      "project": "chromium"
+    },
+    {
+      "key": "chromium › ui/saucedemo.spec.js › Healer Simulation › checkout button is visible on cart page (skipped-app-broken) @regression",
+      "testId": "2a34fad3f5b4bc0999",
+      "feature": "Healer Simulation",
+      "scenario": "checkout button is visible on cart page (skipped-app-broken) @regression",
+      "file": "tests/ui/saucedemo.spec.js",
+      "tags": [
+        "@cucumber",
+        "@regression"
+      ],
+      "outcome": "skipped",
+      "flaky": false,
+      "behaviours": [],
+      "shots": [
+        {
+          "path": "spec-doc-data/8cf9603825e85056b216.png",
+          "sha1": "78485ad26ab49de2007fe98b0854715a58aaf5b6",
+          "width": 1280,
+          "height": 720,
+          "grid": "/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////w=="
+        }
+      ],
+      "featureDescription": "As a QA engineer I want the Playwright Healer to auto-fix stale locators",
+      "description": "Verifies that the Proceed to Checkout button is visible on the cart page",
+      "project": "chromium"
+    },
+    {
+      "key": "chromium › ui/saucedemo.spec.js › Shopping Cart › standard user can login and add item to cart @smoke @critical @SCRUM-1",
+      "testId": "e79246489167f4fba3",
+      "feature": "Shopping Cart",
+      "scenario": "standard user can login and add item to cart @smoke @critical @SCRUM-1",
+      "file": "tests/ui/saucedemo.spec.js",
+      "tags": [
+        "@SCRUM-1",
+        "@critical",
+        "@cucumber",
+        "@smoke"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "User navigates to the login page and submits valid credentials",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "User adds the first product to the cart",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Cart badge updates to reflect one item",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [
+        {
+          "path": "spec-doc-data/c7daf57fb2272de6db44.png",
+          "sha1": "0bccaa88d47b3883f5c673f769276162ef574d50",
+          "width": 1280,
+          "height": 720,
+          "grid": "/f/////////////////5//v/////////////////79vk/////////////////+PK2eT////////////////p5v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+7Nrv///////////////////////////////q8eju/vj++f3///////////////////////////////z8+/r+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/////f39/f7+/v7+/v7+//367/b9/v7+/v7+/v7///////zy8vL4/P7++/7+////9N6xr+D9/v75/v3//////////PP09Pnb5Nri1+X////04N56x9no29/o2Pf////////81LH0+ebg3uXk7v////Th4YLA5eDn4OHn3/b//////9lXlND54+Pk5eP6////9Md8mK3o4+Xj5uXn////////7uROnfnl4+Dj5eDh9P/101tBpeLi4+Lh4Ob+///////65zeR+OXh5PH///////bVUR+o4ufr//////////////jjJon3////////////9uaaSLr/////////////////+OiIw/b+/v/////////de04/s/7////////////////36ezu9tHc//jv4PL4/8ZLU2Oz1+f/9N3a5vf///////Xl7u318/j/+vf19/r/zJGfmc/0/P/28vHz+f//////+fD29vn+/v7+/v7+/v/vyLCi3P7+/v7+/v7+///////+/Pn3+v7+/v7+/v7+/skwIcb8/v7+/v7+/v7+//////78ze761uLX3+Te4f//uhswsfnV5tnf2OXX/f///////qVPW+3l5uXi6+Tl9f+5ITmc+ufo5ubn5/H////////+UC01zuLp4+Xj4un//+JqnM364d/k4uPl3fz///////4pLDS65N/o5OTl4/n/5YGWwPrl4OTk6N/s/////////nAqNdjl4vv////////omZS77eLn5eXn5v/////////+hyk5+v///////////+mih7fn//////////////////6BJzf6/v7/////////85SGr+b+/v///////////////nUoNPrj6P/36+fs9//5oI2Z4OPo//Xp6O74///////+djc4+ubt//bp4+n2//uGOSzc5e//9ebk7Pj////////8+/f7/v7+/v7+/v7+/KFpYOP+/v7+/v7+/v//////+N3i5fL+/v7+/v7+/v7359rj9f7+/v7+/v7+///////14uPq8Njj2ePZ+v////Pgz9zx2eXb19vt9P////////z29Pj87/Lz8fL1////87CRkO3V6dL1/P3//////w=="
+        }
+      ],
+      "featureDescription": "As a customer I want to browse and add products to my cart",
+      "description": "Verifies that a standard user can log in and add the first product to the cart",
+      "project": "chromium"
+    },
+    {
+      "key": "chromium › ui/saucedemo.spec.js › Shopping Cart › user can remove item from cart @smoke",
+      "testId": "d90e8a065ec4ed2162",
+      "feature": "Shopping Cart",
+      "scenario": "user can remove item from cart @smoke",
+      "file": "tests/ui/saucedemo.spec.js",
+      "tags": [
+        "@cucumber",
+        "@smoke"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "User logs in and navigates to inventory",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "User adds the first product to the cart",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "User removes the item — cart badge disappears",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [
+        {
+          "path": "spec-doc-data/9b5755e2541b530990f6.png",
+          "sha1": "34d55b918db845b423d2789b52c408eeb82c88b4",
+          "width": 1280,
+          "height": 720,
+          "grid": "/f/////////////////5//v/////////////////7/jk/////////////////+PK2eT////////////////p9f7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+7Nrv///////////////////////////////q8eju/vj++f3///////////////////////////////z8+/r+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/////f39/f7+/v7+/v7+//367/b9/v7+/v7+/v7///////zy8vL4/P7++/7+////9N6xr+D9/v75/v3//////////PP09Pnb5Nri1+X////04N56x9no29/o2Pf////////81LH0+ebg3uXk7v////Th4YLA5eDn4OHn3/b//////9lXlND54+Pk5eP6////9Md8mK3o4+Xj5uXn////////7uROnfnl4+Dj5eDh9P/101tBpeLi4+Lh4Ob+///////65zeR+OXh5PH///////bVUR+o4ufr//////////////jjJon3////////////9uaaSLr/////////////////+OiIw/b+/v/////////de04/s/7////////////////36ezu9tHc//Xh2eL1/8ZLU2Oz1+f/9N3a5vf///////Xl7u318/j/+PPw8/j/zJGfmc/0/P/28vHz+f//////+fD29vn+/v7+/v7+/v/vyLCi3P7+/v7+/v7+///////+/Pn3+v7+/v7+/v7+/skwIcb8/v7+/v7+/v7+//////78ze761uLX3+Te4f//uhswsfnV5tnf2OXX/f///////qVPW+3l5uXi6+Tl9f+5ITmc+ufo5ubn5/H////////+UC01zuLp4+Xj4un//+JqnM364d/k4uPl3fz///////4pLDS65N/o5OTl4/n/5YGWwPrl4OTk6N/s/////////nAqNdjl4vv////////omZS77eLn5eXn5v/////////+hyk5+v///////////+mih7fn//////////////////6BJzf6/v7/////////85SGr+b+/v///////////////nUoNPrj6P/36+fs9//5oI2Z4OPo//Xp6O74///////+djc4+ubt//bp4+n2//uGOSzc5e//9ebk7Pj////////8+/f7/v7+/v7+/v7+/KFpYOP+/v7+/v7+/v//////+N3i5fL+/v7+/v7+/v7359rj9f7+/v7+/v7+///////14uPq8Njj2ePZ+v////Pgz9zx2eXb19vt9P////////z29Pj87/Lz8fL1////87CRkO3V6dL1/P3//////w=="
+        }
+      ],
+      "featureDescription": "As a customer I want to browse and add products to my cart",
+      "description": "Verifies that an item added to the cart can be removed",
+      "project": "chromium"
+    },
+    {
+      "key": "chromium › ui/saucedemo.spec.js › Shopping Cart › user can sort products by price @regression",
+      "testId": "35bab596ed092a9293",
+      "feature": "Shopping Cart",
+      "scenario": "user can sort products by price @regression",
+      "file": "tests/ui/saucedemo.spec.js",
+      "tags": [
+        "@cucumber",
+        "@regression"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "User logs in and lands on the inventory page",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "User selects 'Price (low to high)' from the sort dropdown",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "First product price is the lowest available",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [
+        {
+          "path": "spec-doc-data/83c9fcfd03bb225b2440.png",
+          "sha1": "021ac5e7de6c6ea515737c066303aa1d5e7c5154",
+          "width": 1280,
+          "height": 720,
+          "grid": "/f/////////////////5//v/////////////////7/jk/////////////////+PK2eT////////////////p9f7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+7Nrv///////////////////////////////q6+nn+vj++f3///////////////////////////////z7+/f9/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+///++Pn6/P7+/v7+/v7+//367/b9/v7+/v7+/v7///////XT2dzu/P7+/P7/////9N6xr+D9/v75/v3/////////+O7s9fbb5Nrm2/r////04N56x9no29/o2Pf////////79vb4++Li5eLl6/////Th4YLA5eDn4OHn3/b///////Pq9vfw5eTf6eDl////9Md8mK3o4+Xj5uXn////////7+f39+vf5eTj5efy///101tBpeLi4+Lh4Ob+///////26vf32uHk5OLm4+n///bVUR+o4ufr//////////////br9/bu5fn/////////9uaaSLr/////////////////8Oj39e7+///////////de04/s/7////////////////x2vXr7N/g//Xh2eL1/8ZLU2Oz1+f/9N3a5vf///////TW7uDu9/r/+PPw8/j/zJGfmc/0/P/28vHz+f//////++vu7fb+/v7+/v7+/v/vyLCi3P7+/v7+/v7+///////+/Pn3+v7+/v7+/v7+/vXh097z/v7+/v7+/v7+//////78ze761uLX3+Te4f//89zN0/HX49nV1urz/////////qVPW+3l5uXi6+Tl9f/zpoSG69fr1Pf////////////+UC01zuLp4+Xj4un///KNg3fg5OPk5ebj5v////////4pLDS65N/o5OTl4/n/8n59dNLm6ODp5+Hr/////////nAqNdjl4vv////////xeXZgw+Lm4+Tn4uf7///////+hyk5+v////////////FiaFfF4Ojk5v////////////6BJzf6/v7/////////8FhkU8X+/v///////////////nUoNPrj6P/36+fs9//uZV1XwOfo//Xp6O74///////+djc4+ubt//bp4+n2/++QjZ3M5+//9ebk7Pj////////8+/f7/v7+/v7+/v7+9eTc5vT+/v7+/v7+/v///////fX19fn+/v7+/v7+/v7WWkvQ/f7+/v7+/v7+///////88/Pz+djj2d/X5P///7sbKbf51+fa4Nnm2f3///////zx1fT59O3w8fD4////txkznvvy9PL08/T5/////w=="
+        }
+      ],
+      "featureDescription": "As a customer I want to browse and add products to my cart",
+      "description": "Verifies that sorting by price low-to-high reorders the product list",
+      "project": "chromium"
+    },
+    {
+      "key": "Product Detail › Adding product from detail page updates cart badge",
+      "testId": "4672735c06dd",
+      "feature": "Product Detail",
+      "scenario": "Adding product from detail page updates cart badge",
+      "file": "tests/manual-results.md",
+      "tags": [
+        "@manual",
+        "@regression"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Given I am on a product detail page",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "When I click \"Add to cart\"",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Then the cart badge in the top-right updates to show 1",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "And the button text changes to \"Remove\"",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": []
+    },
+    {
+      "key": "Product Detail › Checkout cancel on step 2 returns to inventory",
+      "testId": "3370689af04a",
+      "feature": "Product Detail",
+      "scenario": "Checkout cancel on step 2 returns to inventory",
+      "file": "tests/manual-results.md",
+      "tags": [
+        "@manual",
+        "@regression"
+      ],
+      "outcome": "failed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Given I am on checkout step two (order overview)",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "When I click the \"Cancel\" button",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Then I should be returned to the cart page",
+          "status": "failed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "description": "May be intentional UX but contradicts the \"cancel checkout\" expectation; raised with product team Updated assertion: Cancel on step 2 navigates to /cart.html — assertion updated to expect /cart.html"
+    },
+    {
+      "key": "Product Detail › Product detail page shows all required information",
+      "testId": "9a660f68e8e0",
+      "feature": "Product Detail",
+      "scenario": "Product detail page shows all required information",
+      "file": "tests/manual-results.md",
+      "tags": [
+        "@manual",
+        "@smoke"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Given I am on the inventory page",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "When I click on the \"Sauce Labs Backpack\" product name",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Then I see the product detail page with name, price, description and image",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "And an \"Add to cart\" button is visible",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": []
+    },
+    {
+      "key": "Shopping Cart › Cart persists items after page refresh",
+      "testId": "4d875d14986b",
+      "feature": "Shopping Cart",
+      "scenario": "Cart persists items after page refresh",
+      "file": "tests/manual-results.md",
+      "tags": [
+        "@SCRUM-1",
+        "@manual",
+        "@regression"
+      ],
+      "outcome": "failed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Given I am logged in and have added 2 items to the cart",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "When I refresh the browser",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Then the cart badge should still show 2",
+          "status": "failed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "description": "Reproduced consistently on Chrome and Safari"
+    },
+    {
+      "key": "Shopping Cart › Product images load correctly on inventory page",
+      "testId": "5593efb3bb6d",
+      "feature": "Shopping Cart",
+      "scenario": "Product images load correctly on inventory page",
+      "file": "tests/manual-results.md",
+      "tags": [
+        "@manual",
+        "@regression"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Given I am logged in as standard_user",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "When I view the inventory page",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Then all product images are visible and not broken",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "description": "Spot-checked on Chrome; one image took ~2s on slow connection but loaded"
+    },
+    {
+      "key": "Shopping Cart › Standard user can view the product catalogue",
+      "testId": "1ccb9a952719",
+      "feature": "Shopping Cart",
+      "scenario": "Standard user can view the product catalogue",
+      "file": "tests/manual-results.md",
+      "tags": [
+        "@SCRUM-1",
+        "@manual",
+        "@smoke"
+      ],
+      "outcome": "passed",
+      "flaky": false,
+      "behaviours": [
+        {
+          "name": "Given I open the Saucedemo login page",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "When I enter standard_user credentials",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "Then I am redirected to the inventory page",
+          "status": "passed",
+          "shots": []
+        },
+        {
+          "name": "And I can see at least 6 products listed",
+          "status": "passed",
+          "shots": []
+        }
+      ],
+      "shots": [],
+      "description": "Verified manually on Chrome 124 and Firefox 125"
+    }
+  ],
+  "reportTitle": "Multi-Browser Stress Test Report",
+  "branch": "fix/jira-missing-baseurl-warn",
+  "commit": "ec583006"
+}
